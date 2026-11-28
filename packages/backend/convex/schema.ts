@@ -619,7 +619,9 @@ export default defineSchema({
     .index("by_candidateId", ["candidateId"])
     .index("by_candidateId_and_sentAt", ["candidateId", "sentAt"])
     .index("by_token", ["token"])
-    .index("by_expiresAt", ["expiresAt"]),
+    // Only rows still open are in the `revokedAt === undefined` range, so the
+    // expiry cron never rereads rows it already closed.
+    .index("by_revokedAt_and_expiresAt", ["revokedAt", "expiresAt"]),
 
   // Daily view counters for listings and job offers ("listing:<id>" or
   // "job:<id>"), kept apart from the publications so a view never
