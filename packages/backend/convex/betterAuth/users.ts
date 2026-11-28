@@ -27,7 +27,9 @@ export const getUserBySlug = query({
     const user = await ctx.db
       .query("user")
       .withIndex("by_slug", (q) => q.eq("slug", slug))
-      .unique();
+      // Slugs end with a short random suffix, so two sign-ups can collide;
+      // `.first()` keeps the older profile reachable instead of throwing.
+      .first();
 
     return user ? projectPublicUser(user, { viewerId }) : null;
   },

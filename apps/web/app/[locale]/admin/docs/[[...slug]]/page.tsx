@@ -1,11 +1,13 @@
 import { docsMdxComponents } from "@/components/docs/mdx-components";
 import { docsSource } from "@/lib/docs-source";
+import { requireAdmin } from "@/lib/require-admin";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 type Props = { params: Promise<{ locale: string; slug?: string[] }> };
 
 export default async function DocPage({ params }: Props) {
+  await requireAdmin();
   const { slug } = await params;
   const page = docsSource.getPage(slug);
   if (!page) notFound();
@@ -47,6 +49,7 @@ export default async function DocPage({ params }: Props) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await requireAdmin();
   const { slug } = await params;
   const page = docsSource.getPage(slug);
   if (!page) return {};
