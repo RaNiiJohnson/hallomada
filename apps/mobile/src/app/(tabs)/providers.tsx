@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { IconButton } from '@/components/button';
 import { ProviderCard } from '@/components/provider-card';
 import { ScreenHeader } from '@/components/screen-header';
 import { SearchBar } from '@/components/search-bar';
@@ -47,15 +47,11 @@ export default function ProvidersScreen() {
       header={
         <ScreenHeader
           title="Prestataires"
-          subtitle="Traiteurs, photographes, coiffeurs… de la communauté">
+          subtitle="Traiteurs, photographes, coiffeurs… de la communauté"
+          actions={<IconButton icon="add" tone="primary" label="Créer ma page prestataire" onPress={create} />}>
           <View style={styles.filters}>
-            <View style={styles.searchRow}>
-              <View style={styles.flex}>
-                <SearchBar value={input} onChangeText={setInput} placeholder="Service, nom, ville…" />
-              </View>
-              <Button label="Ma page" icon="add" primary onPress={create} />
-            </View>
-            <Segmented scroll options={categoryOptions} value={category} onChange={setCategory} />
+            <SearchBar value={input} onChangeText={setInput} placeholder="Service, nom, ville…" />
+            <Segmented scroll bleed options={categoryOptions} value={category} onChange={setCategory} />
           </View>
         </ScreenHeader>
       }
@@ -76,6 +72,4 @@ export default function ProvidersScreen() {
 
 const styles = StyleSheet.create({
   filters: { gap: Spacing.two },
-  searchRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
-  flex: { flex: 1, minWidth: 0 },
 });

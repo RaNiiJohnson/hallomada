@@ -203,7 +203,7 @@ function Publish() {
   return (
     <View style={styles.section}>
       <SectionHeader title="Publier" />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chips}>
         {publishActions.map((action) => (
           <Pressable
             key={action.label}
@@ -258,7 +258,7 @@ function LatestListings() {
     <View style={styles.section}>
       <SectionHeader title="Logements récents" action="Tout voir" href="/listings" />
       <Preview loading={status === 'LoadingFirstPage'} empty={results.length === 0}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.carousel}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.carousel}>
           {results.slice(0, 6).map((listing) => (
             <View key={listing._id} style={styles.slide}>
               <ListingCard listing={listing} />
@@ -292,7 +292,7 @@ function LatestProviders() {
     <View style={styles.section}>
       <SectionHeader title="Prestataires" action="Tout voir" href="/providers" />
       <Preview loading={status === 'LoadingFirstPage'} empty={results.length === 0}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.carousel}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.carousel}>
           {results.slice(0, 6).map((provider) => (
             <View key={provider._id} style={styles.providerSlide}>
               <ProviderCard compact provider={provider} />
@@ -344,15 +344,15 @@ const styles = StyleSheet.create({
   logoText: { fontSize: 22, lineHeight: 26, fontWeight: 800 },
   hero: { gap: Spacing.three, paddingVertical: Spacing.two },
   heroTitle: { fontSize: 32, lineHeight: 38, fontWeight: 700, letterSpacing: -0.8 },
-  // One natural-width call to action, sign-in as a quiet link next to it.
-  heroButtons: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, marginTop: Spacing.one },
-  joinButton: { paddingHorizontal: Spacing.four },
+  // One natural-width call to action, sign-in as a quiet link next to it (wraps on very narrow phones).
+  heroButtons: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.two, marginTop: Spacing.one },
+  joinButton: { paddingHorizontal: Spacing.three + Spacing.one },
   signIn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.one,
     minHeight: 48,
-    paddingHorizontal: Spacing.three + Spacing.one,
+    paddingHorizontal: Spacing.three,
     borderRadius: Radius.full,
     borderWidth: 1,
   },
@@ -377,7 +377,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: Spacing.one,
   },
-  chips: { gap: Spacing.two, paddingRight: Spacing.three },
+  // Horizontal rows run to the screen edges instead of being cut at the page padding.
+  bleed: { marginHorizontal: -Spacing.three },
+  chips: { gap: Spacing.two, paddingHorizontal: Spacing.three },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -388,7 +390,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   stack: { gap: Spacing.three },
-  carousel: { gap: Spacing.three, paddingRight: Spacing.three, paddingBottom: Spacing.one },
+  carousel: { gap: Spacing.three, paddingHorizontal: Spacing.three, paddingBottom: Spacing.one },
   slide: { width: 260 },
   providerSlide: { width: 230 },
   loader: { marginVertical: Spacing.three },

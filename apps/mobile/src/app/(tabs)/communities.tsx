@@ -1,10 +1,10 @@
 import { api } from '@convex/_generated/api';
 import { useConvexAuth, usePaginatedQuery, useQuery } from 'convex/react';
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { IconButton } from '@/components/button';
 import { CommunityCard } from '@/components/community-card';
 import { CommunityStrip } from '@/components/community-strip';
 import { Icon } from '@/components/icon';
@@ -51,6 +51,11 @@ function Feed({ onExplore, onCreate }: { onExplore: () => void; onCreate: () => 
   const shuffled = useQuery(api.posts.queries.getShuffledPosts, sort === 'shuffle' ? { seed, ...page } : 'skip');
   const bookmarked = useQuery(api.posts.queries.getBookmarkedPosts, sort === 'bookmarked' ? page : 'skip');
   const feed = { recent: sorted, oldest: sorted, top, shuffle: shuffled, bookmarked }[sort];
+  // useQuery returns undefined again each time `count` grows: keep showing the
+  // previous page meanwhile, so the list does not collapse to a spinner and jump to the top.
+  const [last, setLast] = useState<{ sort: Sort; feed: NonNullable<typeof feed> }>();
+  if (feed !== undefined && (last?.feed !== feed || last.sort !== sort)) setLast({ sort, feed });
+  const visible = feed ?? (last?.sort === sort ? last.feed : undefined);
 
   const sorts: { value: Sort; label: string }[] = [
     { value: 'recent', label: 'Récentes' },
@@ -64,7 +69,7 @@ function Feed({ onExplore, onCreate }: { onExplore: () => void; onCreate: () => 
     <ScreenHeader
       title="Communautés"
       subtitle="Échangez et entraidez-vous entre Malagasy d’Allemagne"
-      actions={<Button label="Publier" icon="create-outline" primary onPress={onCreate} />}>
+      actions={<IconButton icon="create-outline" tone="primary" label="Publier un message" onPress={onCreate} />}>
       <CommunityStrip onExplore={onExplore} />
       <View style={styles.feedHeader}>
         <ThemedText style={styles.feedTitle}>Publications</ThemedText>
@@ -84,10 +89,11 @@ function Feed({ onExplore, onCreate }: { onExplore: () => void; onCreate: () => 
   return (
     <TabList
       flat
-      data={feed?.posts ?? []}
+      data={visible?.posts ?? []}
       renderItem={(post) => <PostCard post={post} />}
       header={header}
-      loading={feed === undefined}
+      loading={visible === undefined}
+      loadingMore={feed === undefined && visible !== undefined}
       onEndReached={() => {
         if (feed?.hasMore && feed.posts.length >= count) setCount((n) => n + FEED_PAGE);
       }}
@@ -118,6 +124,16 @@ function CommunityList({ onBack, onCreate }: { onBack: () => void; onCreate: () 
     {},
     { initialNumItems: COMMUNITY_PAGE },
   );
+  // Android back button: return to the feed instead of leaving the tab or the app.
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        onBack();
+        return true;
+      });
+      return () => subscription.remove();
+    }, [onBack]),
+  );
 
   return (
     <TabList
@@ -126,7 +142,7 @@ function CommunityList({ onBack, onCreate }: { onBack: () => void; onCreate: () 
       header={
         <ScreenHeader
           title="Toutes les communautés"
-          actions={<Button label="Créer" icon="add" primary onPress={onCreate} />}>
+          actions={<IconButton icon="add" tone="primary" label="Créer une communauté" onPress={onCreate} />}>
           <Pressable
             accessibilityRole="button"
             onPress={onBack}
