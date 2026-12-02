@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { IconButton } from '@/components/button';
 import { ListingCard } from '@/components/listing-card';
 import { ScreenHeader } from '@/components/screen-header';
 import { SearchBar } from '@/components/search-bar';
@@ -93,16 +93,12 @@ export default function ListingsScreen() {
       header={
         <ScreenHeader
           title="Immobilier"
-          subtitle="Logements et colocations à louer ou à vendre">
+          subtitle="Logements et colocations à louer ou à vendre"
+          actions={<IconButton icon="add" tone="primary" label="Publier une annonce" onPress={publish} />}>
           <View style={styles.filters}>
-            <View style={styles.searchRow}>
-              <View style={styles.flex}>
-                <SearchBar value={input} onChangeText={setInput} placeholder="Ville, quartier, titre…" />
-              </View>
-              <Button label="Publier" icon="add" primary onPress={publish} />
-            </View>
+            <SearchBar value={input} onChangeText={setInput} placeholder="Ville, quartier, titre…" />
             <Segmented options={modeOptions} value={listingMode} onChange={setListingMode} />
-            <Segmented scroll options={typeOptions} value={propertyType} onChange={setPropertyType} />
+            <Segmented scroll bleed options={typeOptions} value={propertyType} onChange={setPropertyType} />
             <View style={styles.toolbar}>
               <FilterToggle open={showFilters} count={extraCount} onPress={() => setShowFilters((v) => !v)} />
               {isAuthenticated ? (

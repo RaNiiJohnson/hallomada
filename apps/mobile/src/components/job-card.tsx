@@ -40,7 +40,7 @@ export function JobCard({ job }: { job: Job }) {
         accessibilityLabel={job.title}
         onPress={() => router.push({ pathname: '/jobs/[slug]', params: { slug: job.slug } })}
         style={({ pressed }) => [styles.body, pressed && styles.pressed]}>
-        <ThemedText numberOfLines={1} style={styles.title}>
+        <ThemedText numberOfLines={2} style={styles.title}>
           {job.title}
         </ThemedText>
         {job.salary !== undefined ? (
@@ -76,7 +76,7 @@ export function JobCard({ job }: { job: Job }) {
         </View>
       </Pressable>
       <View style={styles.side} pointerEvents="box-none">
-        <ThemedText type="caption" themeColor="textSecondary" numberOfLines={1}>
+        <ThemedText type="caption" themeColor="textSecondary" numberOfLines={1} pointerEvents="none">
           {timeAgo(job._creationTime)}
         </ThemedText>
         <BookmarkIcon resourceType="job" resourceId={job._id} isBookmarked={job.isBookmarked} />

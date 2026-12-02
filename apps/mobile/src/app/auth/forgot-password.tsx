@@ -22,17 +22,29 @@ export default function ForgotPasswordScreen() {
       setError('Adresse e-mail invalide.');
       return;
     }
+    if (pending) return;
     setPending(true);
     setError(null);
-    // The reset link opens the website's reset page; the new password then
-    // works in the app too.
-    const { error } = await authClient.requestPasswordReset({
-      email: email.trim(),
-      redirectTo: '/fr/reset-password',
-    });
-    setPending(false);
-    if (error) setError(error.message ?? "Échec de l'envoi du lien.");
-    else setSent(true);
+    try {
+      // The reset link opens the website's reset page; the new password then
+      // works in the app too.
+      const { error } = await authClient.requestPasswordReset({
+        email: email.trim(),
+        redirectTo: '/fr/reset-password',
+      });
+      // Better Auth messages are in English: only show French text.
+      if (error) {
+        setError(
+          error.status === 429
+            ? 'Trop de demandes. Réessayez dans quelques minutes.'
+            : "Échec de l'envoi du lien. Réessayez.",
+        );
+      } else setSent(true);
+    } catch {
+      setError('Connexion impossible. Vérifiez votre réseau et réessayez.');
+    } finally {
+      setPending(false);
+    }
   }
 
   return (

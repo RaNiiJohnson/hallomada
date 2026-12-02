@@ -19,7 +19,7 @@ import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { providerCategoryLabels, serviceModeLabels } from '@/lib/provider-labels';
-import { safeExternalUrl, webUrl } from '@/lib/web';
+import { mailtoUrl, safeExternalUrl, telUrl, webUrl } from '@/lib/web';
 
 const WHATSAPP = '#25D366';
 const SHOWCASE_RADIUS = 28;
@@ -219,9 +219,11 @@ function ContactCard({ provider, onWhatsApp }: { provider: Provider; onWhatsApp:
     { label: 'TikTok', icon: 'logo-tiktok', url: safeExternalUrl(provider.tiktok) },
   ];
   const website = safeExternalUrl(provider.website);
+  const phoneUrl = telUrl(provider.phone);
+  const emailUrl = mailtoUrl(provider.email);
   const links: { label: string; icon: IconName; url: string }[] = [
-    ...(provider.phone ? [{ label: provider.phone, icon: 'call-outline' as const, url: `tel:${provider.phone}` }] : []),
-    ...(provider.email ? [{ label: provider.email, icon: 'mail-outline' as const, url: `mailto:${provider.email}` }] : []),
+    ...(phoneUrl && provider.phone ? [{ label: provider.phone, icon: 'call-outline' as const, url: phoneUrl }] : []),
+    ...(emailUrl && provider.email ? [{ label: provider.email, icon: 'mail-outline' as const, url: emailUrl }] : []),
     ...(website ? [{ label: hostname(website), icon: 'globe-outline' as const, url: website }] : []),
   ];
 

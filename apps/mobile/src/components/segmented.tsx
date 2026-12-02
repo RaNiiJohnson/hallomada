@@ -40,17 +40,23 @@ export function Chip({
   );
 }
 
-/** Row of filter chips; one value is selected. `scroll` keeps them on one line. */
+/**
+ * Row of filter chips; one value is selected. `scroll` keeps them on one line;
+ * `bleed` lets that line run to the screen edges of a page padded by
+ * `Spacing.three`, instead of being cut at the padding.
+ */
 export function Segmented<Value extends string | undefined>({
   options,
   value,
   onChange,
   scroll,
+  bleed,
 }: {
   options: { value: Value; label: string }[];
   value: Value;
   onChange: (value: Value) => void;
   scroll?: boolean;
+  bleed?: boolean;
 }) {
   const chips = options.map((option) => (
     <Chip
@@ -65,7 +71,8 @@ export function Segmented<Value extends string | undefined>({
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.scroll}>
+        style={bleed && styles.bleed}
+        contentContainerStyle={[styles.scroll, bleed && styles.bleedContent]}>
         {chips}
       </ScrollView>
     );
@@ -106,6 +113,8 @@ export function MultiSegmented<Value extends string>({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   scroll: { gap: Spacing.two, paddingRight: Spacing.three },
+  bleed: { marginHorizontal: -Spacing.three },
+  bleedContent: { paddingHorizontal: Spacing.three },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',

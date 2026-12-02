@@ -24,3 +24,12 @@ export function safeExternalUrl(value?: string) {
     return null;
   }
 }
+
+/** `tel:` link holding only dialable characters, or null when nothing is left. */
+export function telUrl(phone?: string | null) {
+  const digits = phone?.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
+  return digits && /\d/.test(digits) ? `tel:${digits}` : null;
+}
+
+/** `mailto:` link for one plain address (shared with the web and the backend check). */
+export { mailtoHref as mailtoUrl } from '@hallomada/shared/email';
