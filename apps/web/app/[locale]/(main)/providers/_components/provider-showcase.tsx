@@ -5,6 +5,7 @@ import { ReportDialog } from "@/components/report-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { mailtoHref } from "@hallomada/shared/email";
 import { whatsappLink } from "@hallomada/shared/providers";
 import { api } from "@convex/_generated/api";
 import { useMutation } from "convex/react";
@@ -198,14 +199,16 @@ function ContactCard({
   ].filter((social): social is typeof social & { href: string } =>
     Boolean(social.href),
   );
+  const emailHref = mailtoHref(provider.email);
   const links = [
     provider.phone && {
       href: `tel:${provider.phone}`,
       label: provider.phone,
       icon: Phone,
     },
-    provider.email && {
-      href: `mailto:${provider.email}`,
+    provider.email &&
+      emailHref && {
+      href: emailHref,
       label: provider.email,
       icon: Mail,
     },

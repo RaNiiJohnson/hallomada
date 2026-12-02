@@ -1,3 +1,4 @@
+import { isPlainEmail } from "@hallomada/shared/email";
 import { v } from "convex/values";
 import { generatedSlug } from "@hallomada/shared/slug";
 import {
@@ -171,7 +172,7 @@ function assertValidJobInput(args: {
   if (options.requireContactEmail && !args.contactEmail?.trim()) {
     throwValidationError("Application contact email is required");
   }
-  if (args.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(args.contactEmail.trim())) {
+  if (args.contactEmail && !isPlainEmail(args.contactEmail.trim())) {
     throwValidationError("Invalid application contact email");
   }
 }

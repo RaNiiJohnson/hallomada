@@ -1,3 +1,4 @@
+import { isPlainEmail } from "@hallomada/shared/email";
 import { consumePublicationQuota } from "../publicationQuotas";
 import { v } from "convex/values";
 import type { Doc } from "../_generated/dataModel";
@@ -117,7 +118,7 @@ function normalizeProviderInput(input: ProviderInput) {
     (value) => {
       const normalized = value.trim().toLowerCase();
       return normalized.length <= MAX_LENGTH.email &&
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)
+        isPlainEmail(normalized)
         ? normalized
         : null;
     },
