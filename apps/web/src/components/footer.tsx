@@ -128,6 +128,9 @@ export default async function Footer() {
             <Link href="/legal-notice" className="hover:text-primary transition-colors">
               {t("legal.notice")}
             </Link>
+            <Link href="/delete-account" className="hover:text-primary transition-colors">
+              {t("legal.deleteAccount")}
+            </Link>
             <Link href="/contact" className="hover:text-primary transition-colors">
               {t("legal.contact")}
             </Link>

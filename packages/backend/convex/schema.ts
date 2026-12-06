@@ -455,7 +455,9 @@ export default defineSchema({
     authorName: v.optional(v.string()),
     content: v.string(),
     editedAt: v.optional(v.number()),
-  }).index("by_communityId", ["communityId"]),
+  })
+    .index("by_communityId", ["communityId"])
+    .index("by_authorId", ["authorId"]),
 
   notifications: defineTable({
     userId: v.string(),
