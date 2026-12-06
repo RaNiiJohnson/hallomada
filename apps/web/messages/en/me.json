@@ -63,7 +63,23 @@
     "privateCv": "Your CV is private and is never shown on your public profile.",
     "editProfile": "Edit my profile",
     "profileVisibility": "Public profile",
-    "profileVisibilityHint": "Show my profile with my active content."
+    "profileVisibilityHint": "Show my profile with my active content.",
+    "deleteAccount": {
+      "heading": "Delete my account",
+      "hint": "Deletion is permanent: your account and your content will be erased.",
+      "trigger": "Delete my account",
+      "title": "Permanently delete your account?",
+      "description": "This cannot be undone. The following will be deleted:",
+      "itemContent": "your posts, listings, comments, likes, saved items and applications;",
+      "itemCommunities": "the communities you created, with their posts;",
+      "itemFiles": "your profile, your CV, your rental file and your files.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently",
+      "pending": "Deleting…",
+      "successToast": "Your account has been deleted.",
+      "errorToast": "Deletion failed. Please try again in a moment.",
+      "lastAdminError": "You are the last administrator: appoint another administrator before deleting your account."
+    }
   },
   "status": {
     "pending": "Pending",

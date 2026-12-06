@@ -119,6 +119,36 @@ async function profileCvKey(
 }
 
 /**
+ * Deletes the stored CV of an application that no longer needs it, unless
+ * another live application or the candidate's profile still uses the same key.
+ * One-off application CVs belong to the application alone; profile CVs are
+ * only removed once the candidate no longer has them as current CV.
+ */
+export async function releaseApplicationCv(
+  ctx: MutationCtx,
+  application: Doc<"jobApplications">,
+) {
+  const sharers = await ctx.db
+    .query("jobApplications")
+    .withIndex("by_cvKey", (q) => q.eq("cvKey", application.cvKey))
+    .take(PURGE_BATCH);
+  const stillUsed = sharers.some(
+    (other) => other._id !== application._id && other.cvPurgedAt === undefined,
+  );
+  if (stillUsed) return;
+
+  if (!application.cvKey.startsWith("applicationCv/")) {
+    const current = await profileCvKey(ctx, application.candidateId);
+    if (current === undefined || current === application.cvKey) return;
+  }
+  try {
+    await r2.deleteObject(ctx, application.cvKey);
+  } catch (error) {
+    console.error("Unable to delete application CV", error);
+  }
+}
+
+/**
  * Ends access to CVs whose retention window has passed. The stored file is
  * deleted unless another live application or the candidate's profile still
  * uses the same key.
@@ -143,27 +173,7 @@ export const purgeExpiredApplicationCvs = internalMutation({
         cvExpiresAt: undefined,
       });
 
-      const sharers = await ctx.db
-        .query("jobApplications")
-        .withIndex("by_cvKey", (q) => q.eq("cvKey", application.cvKey))
-        .take(PURGE_BATCH);
-      const stillUsed = sharers.some(
-        (other) =>
-          other._id !== application._id && other.cvPurgedAt === undefined,
-      );
-      if (stillUsed) continue;
-
-      // One-off application CVs belong to the application alone. Profile CVs
-      // are only removed once the candidate no longer has them as current CV.
-      if (!application.cvKey.startsWith("applicationCv/")) {
-        const current = await profileCvKey(ctx, application.candidateId);
-        if (current === undefined || current === application.cvKey) continue;
-      }
-      try {
-        await r2.deleteObject(ctx, application.cvKey);
-      } catch (error) {
-        console.error("Unable to delete expired application CV", error);
-      }
+      await releaseApplicationCv(ctx, application);
     }
 
     if (expired.length === PURGE_BATCH) {
