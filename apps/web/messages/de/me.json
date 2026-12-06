@@ -63,7 +63,23 @@
     "privateCv": "Ihr Lebenslauf ist privat und erscheint nie in Ihrem öffentlichen Profil.",
     "editProfile": "Mein Profil bearbeiten",
     "profileVisibility": "Öffentliches Profil",
-    "profileVisibilityHint": "Mein Profil mit aktiven Inhalten sichtbar machen."
+    "profileVisibilityHint": "Mein Profil mit aktiven Inhalten sichtbar machen.",
+    "deleteAccount": {
+      "heading": "Mein Konto löschen",
+      "hint": "Die Löschung ist endgültig: Ihr Konto und Ihre Inhalte werden entfernt.",
+      "trigger": "Mein Konto löschen",
+      "title": "Konto endgültig löschen?",
+      "description": "Dies kann nicht rückgängig gemacht werden. Folgendes wird gelöscht:",
+      "itemContent": "Ihre Beiträge, Anzeigen, Kommentare, Likes, Favoriten und Bewerbungen;",
+      "itemCommunities": "die von Ihnen erstellten Communities mit ihren Beiträgen;",
+      "itemFiles": "Ihr Profil, Ihr Lebenslauf, Ihre Mietunterlagen und Ihre Dateien.",
+      "cancel": "Abbrechen",
+      "confirm": "Endgültig löschen",
+      "pending": "Wird gelöscht…",
+      "successToast": "Ihr Konto wurde gelöscht.",
+      "errorToast": "Die Löschung ist fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal.",
+      "lastAdminError": "Sie sind der letzte Administrator: Ernennen Sie zuerst einen weiteren Administrator."
+    }
   },
   "status": {
     "pending": "Ausstehend",

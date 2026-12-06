@@ -40,10 +40,14 @@ vi.mock("./cascadeDeletes", async (importOriginal) => {
             }
           }
 
-          await ctx.runMutation(internal.cascadeHelpers.deleteDocument, {
-            table: targetTable,
-            id: targetId,
-          });
+          // Same as the real deleter: the user lives in the Better Auth
+          // component and is deleted separately.
+          if (targetTable !== "user") {
+            await ctx.runMutation(internal.cascadeHelpers.deleteDocument, {
+              table: targetTable,
+              id: targetId,
+            });
+          }
           counts[targetTable] = (counts[targetTable] ?? 0) + 1;
         };
 

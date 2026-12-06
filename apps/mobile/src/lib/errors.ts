@@ -13,6 +13,7 @@ const knownMessages: [RegExp, string][] = [
   [/Too many upload requests/i, 'Trop d’envois de fichiers. Réessayez dans quelques minutes.'],
   [/application deadline must be before/i, 'La date limite doit précéder la date de début.'],
   [/cannot exceed|too long/i, 'Un des textes est trop long.'],
+  [/last administrator/i, 'Vous êtes le dernier administrateur : nommez-en un autre avant de supprimer votre compte.'],
 ];
 
 /** French message for a failed Convex call, falling back to `fallback`. */

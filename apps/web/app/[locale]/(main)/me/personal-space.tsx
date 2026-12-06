@@ -26,6 +26,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { DeleteAccountDialog } from "./delete-account-dialog";
 import { RentalFilePanel } from "./rental-file-panel";
 
 const validTabs = [
@@ -509,6 +510,13 @@ function ProfilePanel() {
         <Button className="min-h-11 rounded-full" variant="outline" asChild>
           <Link href={`/hl/${user.slug}`}>{t("publicProfile")}</Link>
         </Button>
+      </div>
+      <div className="mt-6 rounded-xl border border-destructive/30 p-4">
+        <p className="font-medium">{t("deleteAccount.heading")}</p>
+        <p className="mt-1 mb-4 text-sm text-muted-foreground">
+          {t("deleteAccount.hint")}
+        </p>
+        <DeleteAccountDialog />
       </div>
     </section>
   );

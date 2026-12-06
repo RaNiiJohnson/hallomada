@@ -1,7 +1,7 @@
 import { SUPPORT_EMAIL } from "@/lib/site-config";
 import { getTranslations } from "next-intl/server";
 
-type Page = "privacy" | "terms" | "notice" | "contact";
+type Page = "privacy" | "terms" | "notice" | "contact" | "deleteAccount";
 
 type LegalSection = { h: string; p?: string | string[]; items?: string[] };
 

@@ -98,6 +98,7 @@
         "h": "12. Your rights",
         "p": [
           "You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to withdraw your consent at any time. To exercise them, write to us via the Contact page.",
+          "You can delete your account yourself at any time, on the website or in the app: the “Delete my account” page explains how and what is erased.",
           "You may also lodge a complaint with a data protection authority, for example the one of the German state where you live or the one responsible for Hallomada: [To be completed]."
         ]
       },
@@ -150,5 +151,55 @@
     "intro": "A question, a problem or a report? Write to us. To report content, prefer the report button available on each publication.",
     "emailLabel": "Support email",
     "responseTime": "We reply as soon as possible, with no guaranteed delay during the beta."
+  },
+  "deleteAccount": {
+    "title": "Delete your Hallomada account",
+    "sections": [
+      {
+        "h": "1. On the website",
+        "items": [
+          "Sign in on the Hallomada website.",
+          "Open “My space”, then the “Profile” tab.",
+          "Click “Delete my account” and confirm."
+        ]
+      },
+      {
+        "h": "2. In the mobile app",
+        "items": [
+          "Sign in to the Hallomada app.",
+          "Open “My account”.",
+          "Tap “Delete my account” at the bottom of the screen and confirm."
+        ]
+      },
+      {
+        "h": "3. What is deleted",
+        "p": "Deletion is immediate and permanent: your account cannot be restored.",
+        "items": [
+          "Your account, your sessions and your sign-in details.",
+          "Your profile, your photo, your cover photo and your CV.",
+          "Your job offers, housing listings, provider pages, posts, comments, replies, likes and saved items.",
+          "The communities you created, with all their posts and messages.",
+          "Your applications, your rental file and its documents.",
+          "Your notifications and your view statistics."
+        ]
+      },
+      {
+        "h": "4. What is kept",
+        "items": [
+          "Your reports stay in the moderation history, without your name or identifier.",
+          "Copies already sent to other people, such as the application e-mail a recruiter received or documents a landlord downloaded, cannot be erased by Hallomada.",
+          "Notifications other members already received may still show your name.",
+          "Technical logs are kept for a limited time, as needed for the security of the service."
+        ]
+      },
+      {
+        "h": "5. Cannot sign in?",
+        "p": "Write to us through the Contact page from your account's e-mail address and ask for deletion. We delete the account within 30 days after verifying your request."
+      },
+      {
+        "h": "6. Administrators",
+        "p": "The last administrator cannot delete their account: they must appoint another administrator first."
+      }
+    ]
   }
 }
