@@ -27,6 +27,14 @@ describe("email locale", () => {
     ).toBe("en");
   });
 
+  it("writes links requested from the mobile app in French", () => {
+    expect(
+      localeFromAuthUrl(
+        "https://x.convex.site/api/auth/verify-email?token=a&callbackURL=hallomada%3A%2F%2F%2F",
+      ),
+    ).toBe("fr");
+  });
+
   it("falls back to English for unknown locales", () => {
     expect(toEmailLocale("fr")).toBe("fr");
     expect(toEmailLocale("es")).toBe("en");

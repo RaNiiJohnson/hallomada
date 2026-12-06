@@ -24,11 +24,12 @@ export default function ForgotPasswordScreen() {
     }
     setPending(true);
     setError(null);
-    // The reset link opens the website's reset page; the new password then
-    // works in the app too.
+    // The e-mail link lands on the website's reset page. "from=app" makes that
+    // page hand the token back to this app (hallomada://auth/reset-password);
+    // opened on a computer, the page lets the user reset there instead.
     const { error } = await authClient.requestPasswordReset({
       email: email.trim(),
-      redirectTo: '/fr/reset-password',
+      redirectTo: '/fr/reset-password?from=app',
     });
     setPending(false);
     if (error) setError(error.message ?? "Échec de l'envoi du lien.");
