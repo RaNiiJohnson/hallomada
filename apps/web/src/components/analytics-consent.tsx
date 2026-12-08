@@ -9,6 +9,7 @@ import {
   writeConsent,
 } from "@/lib/analytics-consent";
 import { disableAnalytics, enableAnalytics } from "@/lib/analytics";
+import { redactSensitiveUrl } from "@/lib/analytics-redact";
 import { Analytics } from "@vercel/analytics/next";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -62,7 +63,9 @@ export function AnalyticsConsentManager() {
 
   return (
     <>
-      {consent === "granted" && <Analytics />}
+      {consent === "granted" && (
+        <Analytics beforeSend={(event) => ({ ...event, url: redactSensitiveUrl(event.url) })} />
+      )}
       {visible && (
         <div
           role="dialog"

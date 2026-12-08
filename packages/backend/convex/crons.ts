@@ -13,9 +13,10 @@ crons.interval(
 );
 
 // Ends landlord access to rental dossiers once their access window is over.
+// The dossier page reads only `revokedAt`, so this sets how late a link closes.
 crons.interval(
   "expire rental dossier access",
-  { hours: 1 },
+  { minutes: 15 },
   internal.rentalFiles.send.expireAccess,
   {},
 );

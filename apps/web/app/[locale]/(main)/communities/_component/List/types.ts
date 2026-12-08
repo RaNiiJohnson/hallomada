@@ -15,7 +15,6 @@ export type Comment = {
   authorId?: string;
   authorName?: string;
   content: string;
-  likes: { userId: string }[];
   likesCount: number;
   userHasLiked?: boolean;
   replies: ({
@@ -24,7 +23,6 @@ export type Comment = {
     authorId?: string;
     authorName?: string;
     content: string;
-    likes: { userId: string }[];
     likesCount: number;
     userHasLiked?: boolean;
   } | null)[];

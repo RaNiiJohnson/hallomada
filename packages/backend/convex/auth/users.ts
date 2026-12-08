@@ -18,9 +18,10 @@ async function resolveProfileImages(user: UserType): Promise<UserType> {
   return { ...user, image, coverImage };
 }
 
+// The slug is set once at sign-up and is not editable: a member who could pick
+// another member's slug would take over or break that member's profile URL.
 const editableUserFields = userValidator.pick(
   "name",
-  "slug",
   "headline",
   "bio",
   "city",

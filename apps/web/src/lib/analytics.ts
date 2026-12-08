@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import { redactSensitiveValues } from "./analytics-redact";
 
 let initialized = false;
 
@@ -20,6 +21,14 @@ export function enableAnalytics() {
     api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST!,
     defaults: "2026-01-30",
     capture_exceptions: true,
+    // URLs such as `/dossier/<token>` open private data for whoever has them.
+    before_send: (event) => {
+      if (!event) return event;
+      event.properties = redactSensitiveValues(event.properties);
+      if (event.$set) event.$set = redactSensitiveValues(event.$set);
+      if (event.$set_once) event.$set_once = redactSensitiveValues(event.$set_once);
+      return event;
+    },
     debug: process.env.NODE_ENV === "development",
   });
   initialized = true;

@@ -10,7 +10,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { postSlug, locale } = await params;
   const notFound = await getTranslations({ locale, namespace: "notFound" });
-  const post = await fetchQuery(api.posts.queries.getPostWithMeta, {
+  const post = await fetchQuery(api.posts.queries.getPostMetadata, {
     slug: postSlug,
   });
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const title = post.title;
   const socialTitle = `${title} | Hallomada`;
-  const description = post.content?.substring(0, 160) || "";
+  const description = post.excerpt;
 
   return {
     title,
