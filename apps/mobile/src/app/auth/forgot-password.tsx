@@ -22,18 +22,30 @@ export default function ForgotPasswordScreen() {
       setError('Adresse e-mail invalide.');
       return;
     }
+    if (pending) return;
     setPending(true);
     setError(null);
-    // The e-mail link lands on the website's reset page. "from=app" makes that
-    // page hand the token back to this app (hallomada://auth/reset-password);
-    // opened on a computer, the page lets the user reset there instead.
-    const { error } = await authClient.requestPasswordReset({
-      email: email.trim(),
-      redirectTo: '/fr/reset-password?from=app',
-    });
-    setPending(false);
-    if (error) setError(error.message ?? "Échec de l'envoi du lien.");
-    else setSent(true);
+    try {
+      // The e-mail link lands on the website's reset page. "from=app" makes that
+      // page hand the token back to this app (hallomada://auth/reset-password);
+      // opened on a computer, the page lets the user reset there instead.
+      const { error } = await authClient.requestPasswordReset({
+        email: email.trim(),
+        redirectTo: '/fr/reset-password?from=app',
+      });
+      // Better Auth messages are in English: only show French text.
+      if (error) {
+        setError(
+          error.status === 429
+            ? 'Trop de demandes. Réessayez dans quelques minutes.'
+            : "Échec de l'envoi du lien. Réessayez.",
+        );
+      } else setSent(true);
+    } catch {
+      setError('Connexion impossible. Vérifiez votre réseau et réessayez.');
+    } finally {
+      setPending(false);
+    }
   }
 
   return (

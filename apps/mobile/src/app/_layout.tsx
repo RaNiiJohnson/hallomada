@@ -9,6 +9,7 @@ import { ThemedView } from '@/components/themed-view';
 import { Colors, Spacing } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { backend } from '@/lib/backend';
+import '@/lib/web-alert';
 
 SplashScreen.preventAutoHideAsync();
 

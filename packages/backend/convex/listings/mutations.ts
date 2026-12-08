@@ -1,3 +1,4 @@
+import { isPlainEmail } from "@hallomada/shared/email";
 import { v } from "convex/values";
 import { generatedSlug } from "@hallomada/shared/slug";
 import {
@@ -90,7 +91,7 @@ function normalizeContact(contact: ListingContactInput | undefined) {
   if ((email?.length ?? 0) > MAX_LENGTH.email || (phone?.length ?? 0) > 30) {
     throwValidationError("Invalid contact details");
   }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email && !isPlainEmail(email)) {
     throwValidationError("Invalid contact email");
   }
   if (phone && !/^\+?[0-9 ()-]{6,30}$/.test(phone)) {

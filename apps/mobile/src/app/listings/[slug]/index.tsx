@@ -30,7 +30,7 @@ import {
   propertyTypeLabel,
 } from '@/lib/listing-labels';
 import { resendVerificationEmail } from '@/lib/verify-email';
-import { webUrl } from '@/lib/web';
+import { mailtoUrl, webUrl } from '@/lib/web';
 
 type Listing = NonNullable<
   ReturnType<typeof useQuery<typeof api.listings.queries.getListingWithContact>>
@@ -290,7 +290,7 @@ function OwnerSection({ listing }: { listing: Listing }) {
           empty="Aucun dossier reçu pour le moment."
           closedHint="Accès retiré par le candidat ou expiré."
           rows={dossiers?.map((row) => {
-            const url = row.token ? webUrl(`/dossier/${row.token}`) : undefined;
+            const url = row.token ? webUrl(`/dossier/${encodeURIComponent(row.token)}`) : undefined;
             return {
               _id: row._id,
               name: row.candidateName,
@@ -358,8 +358,13 @@ function ContactSection({ listing }: { listing: Listing }) {
           onPress={() => Linking.openURL(`https://wa.me/${phone.replace(/\D/g, '')}`)}
         />
       ) : null}
-      {email ? (
-        <Button label="Envoyer un e-mail" icon="mail-outline" variant="outline" onPress={() => Linking.openURL(`mailto:${email}`)} />
+      {mailtoUrl(email) ? (
+        <Button
+          label="Envoyer un e-mail"
+          icon="mail-outline"
+          variant="outline"
+          onPress={() => Linking.openURL(mailtoUrl(email)!)}
+        />
       ) : null}
       {listing.contactAccessRequired ? (
         listing.contactVerificationRequired ? (
