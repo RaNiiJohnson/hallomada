@@ -15,6 +15,7 @@ import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { requireAuthClient } from '@/lib/backend';
 import { errorMessage } from '@/lib/errors';
+import { resendVerificationEmail } from '@/lib/verify-email';
 import { openWeb } from '@/lib/web';
 
 export default function AccountScreen() {
@@ -174,9 +175,9 @@ function PersonalSpace() {
       {user && !user.emailVerified ? (
         <ListRow
           icon="mail-unread-outline"
-          title="Vérifier mon adresse e-mail"
+          title="Renvoyer l’e-mail de vérification"
           subtitle="Nécessaire pour voir certaines coordonnées"
-          onPress={() => openWeb('/verify-email')}
+          onPress={() => void resendVerificationEmail()}
         />
       ) : null}
 
