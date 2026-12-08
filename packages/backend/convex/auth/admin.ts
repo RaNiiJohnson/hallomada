@@ -9,6 +9,7 @@ import type {
 import { adminAction, adminMutation, adminQuery } from "../functions";
 import { throwForbidden } from "../utils/errors";
 import { authComponent, createAuth } from "./auth";
+import { assertAnotherAdministratorRemains } from "./lastAdministrator";
 
 const roleValidator = v.union(v.literal("admin"), v.literal("user"));
 const userTypeValidator = v.union(
@@ -128,22 +129,7 @@ async function assertNotLastAdministrator(
 ) {
   const target = await auth.api.getUser({ query: { id: userId }, headers });
   if (target.role !== "admin") return target;
-
-  const administrators = await auth.api.listUsers({
-    query: {
-      limit: 1,
-      offset: 0,
-      filterField: "role",
-      filterValue: "admin",
-      filterOperator: "eq",
-    },
-    headers,
-  });
-
-  if (administrators.total <= 1) {
-    throwForbidden("The last administrator cannot be demoted or deleted.");
-  }
-
+  await assertAnotherAdministratorRemains(auth, headers);
   return target;
 }
 

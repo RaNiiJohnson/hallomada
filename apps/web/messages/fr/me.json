@@ -63,7 +63,23 @@
     "privateCv": "Votre CV est privé et n’est jamais visible sur votre profil public.",
     "editProfile": "Modifier mon profil",
     "profileVisibility": "Profil public",
-    "profileVisibilityHint": "Rendre mon profil visible avec mes contenus actifs."
+    "profileVisibilityHint": "Rendre mon profil visible avec mes contenus actifs.",
+    "deleteAccount": {
+      "heading": "Supprimer mon compte",
+      "hint": "La suppression est définitive : votre compte et vos contenus seront effacés.",
+      "trigger": "Supprimer mon compte",
+      "title": "Supprimer définitivement votre compte ?",
+      "description": "Cette action est irréversible. Les éléments suivants seront supprimés :",
+      "itemContent": "vos publications, annonces, commentaires, likes, favoris et candidatures ;",
+      "itemCommunities": "les communautés que vous avez créées, avec leurs publications ;",
+      "itemFiles": "votre profil, votre CV, votre dossier de location et vos fichiers.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer définitivement",
+      "pending": "Suppression…",
+      "successToast": "Votre compte a été supprimé.",
+      "errorToast": "La suppression a échoué. Réessayez dans un instant.",
+      "lastAdminError": "Vous êtes le dernier administrateur : nommez un autre administrateur avant de supprimer votre compte."
+    }
   },
   "status": {
     "pending": "En attente",

@@ -98,6 +98,7 @@
         "h": "12. Vos droits",
         "p": [
           "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité et d'opposition, ainsi que du droit de retirer votre consentement à tout moment. Pour les exercer, écrivez-nous via la page Contact.",
+          "Vous pouvez supprimer vous-même votre compte à tout moment, sur le site comme dans l'application : la page « Supprimer mon compte » explique la marche à suivre et ce qui est effacé.",
           "Vous pouvez aussi introduire une réclamation auprès d'une autorité de protection des données, par exemple celle du Land où vous résidez ou celle compétente pour Hallomada : [À compléter]."
         ]
       },
@@ -150,5 +151,55 @@
     "intro": "Une question, un problème ou un signalement ? Écrivez-nous. Pour signaler un contenu, utilisez de préférence le bouton de signalement présent sur chaque publication.",
     "emailLabel": "E-mail de support",
     "responseTime": "Nous répondons dès que possible, sans délai garanti pendant la phase bêta."
+  },
+  "deleteAccount": {
+    "title": "Supprimer votre compte Hallomada",
+    "sections": [
+      {
+        "h": "1. Depuis le site",
+        "items": [
+          "Connectez-vous sur le site Hallomada.",
+          "Ouvrez « Mon espace », puis l'onglet « Profil ».",
+          "Cliquez sur « Supprimer mon compte » et confirmez."
+        ]
+      },
+      {
+        "h": "2. Depuis l'application mobile",
+        "items": [
+          "Connectez-vous dans l'application Hallomada.",
+          "Ouvrez « Mon compte ».",
+          "Touchez « Supprimer mon compte » en bas de l'écran et confirmez."
+        ]
+      },
+      {
+        "h": "3. Ce qui est supprimé",
+        "p": "La suppression est immédiate et définitive : votre compte ne peut pas être restauré.",
+        "items": [
+          "Votre compte, vos sessions et vos informations de connexion.",
+          "Votre profil, votre photo, votre photo de couverture et votre CV.",
+          "Vos offres d'emploi, annonces immobilières, pages prestataires, publications, commentaires, réponses, likes et favoris.",
+          "Les communautés que vous avez créées, avec toutes leurs publications et leurs messages.",
+          "Vos candidatures, votre dossier de location et ses documents.",
+          "Vos notifications et vos statistiques de vues."
+        ]
+      },
+      {
+        "h": "4. Ce qui est conservé",
+        "items": [
+          "Vos signalements restent pour l'historique de modération, sans votre nom ni votre identifiant.",
+          "Les copies déjà transmises à d'autres personnes, par exemple l'e-mail de candidature reçu par un recruteur ou les documents téléchargés par un propriétaire, ne peuvent pas être effacées par Hallomada.",
+          "Les notifications déjà reçues par d'autres membres peuvent encore mentionner votre nom.",
+          "Les journaux techniques sont conservés pour une durée limitée, nécessaire à la sécurité du service."
+        ]
+      },
+      {
+        "h": "5. Vous ne pouvez pas vous connecter ?",
+        "p": "Écrivez-nous via la page Contact depuis l'adresse e-mail de votre compte en demandant la suppression. Nous supprimons le compte dans un délai de 30 jours après avoir vérifié votre demande."
+      },
+      {
+        "h": "6. Administrateurs",
+        "p": "Le dernier administrateur ne peut pas supprimer son compte : il doit d'abord nommer un autre administrateur."
+      }
+    ]
   }
 }

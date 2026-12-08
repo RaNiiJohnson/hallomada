@@ -98,6 +98,7 @@
         "h": "12. Ihre Rechte",
         "p": [
           "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine Einwilligung jederzeit zu widerrufen. Schreiben Sie uns dazu über die Kontaktseite.",
+          "Sie können Ihr Konto jederzeit selbst löschen, auf der Website oder in der App: Die Seite „Mein Konto löschen“ erklärt, wie das geht und was gelöscht wird.",
           "Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, etwa bei der Behörde Ihres Bundeslandes oder der für Hallomada zuständigen Behörde: [Zu ergänzen]."
         ]
       },
@@ -150,5 +151,55 @@
     "intro": "Eine Frage, ein Problem oder eine Meldung? Schreiben Sie uns. Zum Melden von Inhalten nutzen Sie bitte bevorzugt den Melden-Button bei jeder Veröffentlichung.",
     "emailLabel": "Support-E-Mail",
     "responseTime": "Wir antworten so schnell wie möglich, ohne garantierte Frist während der Beta."
+  },
+  "deleteAccount": {
+    "title": "Ihr Hallomada-Konto löschen",
+    "sections": [
+      {
+        "h": "1. Auf der Website",
+        "items": [
+          "Melden Sie sich auf der Hallomada-Website an.",
+          "Öffnen Sie „Mein Bereich“ und dann den Tab „Profil“.",
+          "Klicken Sie auf „Mein Konto löschen“ und bestätigen Sie."
+        ]
+      },
+      {
+        "h": "2. In der mobilen App",
+        "items": [
+          "Melden Sie sich in der Hallomada-App an.",
+          "Öffnen Sie „Mein Konto“.",
+          "Tippen Sie unten auf „Mein Konto löschen“ und bestätigen Sie."
+        ]
+      },
+      {
+        "h": "3. Was gelöscht wird",
+        "p": "Die Löschung erfolgt sofort und endgültig: Ihr Konto kann nicht wiederhergestellt werden.",
+        "items": [
+          "Ihr Konto, Ihre Sitzungen und Ihre Anmeldedaten.",
+          "Ihr Profil, Ihr Foto, Ihr Titelbild und Ihr Lebenslauf.",
+          "Ihre Stellenangebote, Wohnungsanzeigen, Dienstleisterseiten, Beiträge, Kommentare, Antworten, Likes und Favoriten.",
+          "Die von Ihnen erstellten Communities mit allen Beiträgen und Nachrichten.",
+          "Ihre Bewerbungen, Ihre Mietunterlagen und deren Dokumente.",
+          "Ihre Benachrichtigungen und Ihre Aufrufstatistiken."
+        ]
+      },
+      {
+        "h": "4. Was erhalten bleibt",
+        "items": [
+          "Ihre Meldungen bleiben im Moderationsverlauf, ohne Ihren Namen oder Ihre Kennung.",
+          "Bereits an andere weitergegebene Kopien, etwa die Bewerbungs-E-Mail an einen Arbeitgeber oder von einem Vermieter heruntergeladene Dokumente, kann Hallomada nicht löschen.",
+          "Benachrichtigungen, die andere Mitglieder bereits erhalten haben, können noch Ihren Namen zeigen.",
+          "Technische Protokolle werden für eine begrenzte, für die Sicherheit des Dienstes nötige Dauer aufbewahrt."
+        ]
+      },
+      {
+        "h": "5. Sie können sich nicht anmelden?",
+        "p": "Schreiben Sie uns über die Kontaktseite von der E-Mail-Adresse Ihres Kontos und bitten Sie um Löschung. Wir löschen das Konto innerhalb von 30 Tagen nach Prüfung Ihrer Anfrage."
+      },
+      {
+        "h": "6. Administratoren",
+        "p": "Der letzte Administrator kann sein Konto nicht löschen: Er muss zuerst einen weiteren Administrator ernennen."
+      }
+    ]
   }
 }

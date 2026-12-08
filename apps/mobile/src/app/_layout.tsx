@@ -73,6 +73,10 @@ export default function RootLayout() {
               options={{ title: 'Mot de passe oublié', presentation: 'modal' }}
             />
             <Stack.Screen
+              name="auth/reset-password"
+              options={{ title: 'Nouveau mot de passe' }}
+            />
+            <Stack.Screen
               name="posts/new"
               options={{ title: 'Nouvelle publication', presentation: 'modal' }}
             />

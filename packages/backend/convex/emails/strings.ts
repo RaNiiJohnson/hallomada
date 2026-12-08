@@ -8,9 +8,14 @@ export function toEmailLocale(value: string | null | undefined): EmailLocale {
     : "en";
 }
 
-/** Reads the locale prefix (`/fr/...`) of the callbackURL in an auth link. */
+/**
+ * Reads the locale prefix (`/fr/...`) of the callbackURL in an auth link.
+ * Links requested from the mobile app (French only) call back to its
+ * `hallomada://` scheme and are written in French.
+ */
 export function localeFromAuthUrl(url: string): EmailLocale {
   const callbackURL = new URL(url).searchParams.get("callbackURL") ?? "/";
+  if (callbackURL.startsWith("hallomada:")) return "fr";
   return toEmailLocale(callbackURL.match(/^\/(fr|en|de)(?:\/|$)/)?.[1]);
 }
 

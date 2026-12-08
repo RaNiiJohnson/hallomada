@@ -1,7 +1,7 @@
 import { api } from '@convex/_generated/api';
-import { AuthLoading, Authenticated, Unauthenticated, useQuery } from 'convex/react';
+import { AuthLoading, Authenticated, Unauthenticated, useAction, useQuery } from 'convex/react';
 import { type Href, useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
@@ -14,6 +14,8 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { requireAuthClient } from '@/lib/backend';
+import { errorMessage } from '@/lib/errors';
+import { resendVerificationEmail } from '@/lib/verify-email';
 import { openWeb } from '@/lib/web';
 
 export default function AccountScreen() {
@@ -173,9 +175,9 @@ function PersonalSpace() {
       {user && !user.emailVerified ? (
         <ListRow
           icon="mail-unread-outline"
-          title="Vérifier mon adresse e-mail"
+          title="Renvoyer l’e-mail de vérification"
           subtitle="Nécessaire pour voir certaines coordonnées"
-          onPress={() => openWeb('/verify-email')}
+          onPress={() => void resendVerificationEmail()}
         />
       ) : null}
 
@@ -187,7 +189,52 @@ function PersonalSpace() {
       </Group>
       <AboutGroup />
       <ListRow icon="log-out-outline" title="Se déconnecter" destructive onPress={signOut} />
+      <DeleteAccountRow />
     </View>
+  );
+}
+
+function DeleteAccountRow() {
+  const router = useRouter();
+  const deleteMyAccount = useAction(api.auth.accountDeletion.deleteMyAccount);
+  const [deleting, setDeleting] = useState(false);
+
+  const remove = async () => {
+    setDeleting(true);
+    try {
+      await deleteMyAccount({});
+    } catch (error) {
+      setDeleting(false);
+      Alert.alert('Suppression impossible', errorMessage(error, 'La suppression a échoué. Réessayez dans un instant.'));
+      return;
+    }
+    // The server already removed the session; this only clears local state.
+    await requireAuthClient()
+      .signOut()
+      .catch(() => undefined);
+    router.dismissTo('/');
+    Alert.alert('Compte supprimé', 'Votre compte et vos contenus ont été supprimés.');
+  };
+
+  const confirm = () =>
+    Alert.alert(
+      'Supprimer définitivement votre compte ?',
+      'Cette action est irréversible. Vos publications, annonces, commentaires, favoris, candidatures, ' +
+        'les communautés que vous avez créées, votre profil, votre CV et votre dossier de location seront supprimés.',
+      [
+        { text: 'Annuler', style: 'cancel' },
+        { text: 'Supprimer', style: 'destructive', onPress: () => void remove() },
+      ],
+    );
+
+  return (
+    <ListRow
+      icon="trash-outline"
+      title={deleting ? 'Suppression…' : 'Supprimer mon compte'}
+      subtitle="Supprime définitivement votre compte et vos contenus"
+      destructive
+      onPress={deleting ? undefined : confirm}
+    />
   );
 }
 

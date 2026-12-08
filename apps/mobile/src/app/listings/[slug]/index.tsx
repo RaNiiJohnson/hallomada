@@ -29,7 +29,8 @@ import {
   placeLabel,
   propertyTypeLabel,
 } from '@/lib/listing-labels';
-import { mailtoUrl, openWeb, webUrl } from '@/lib/web';
+import { resendVerificationEmail } from '@/lib/verify-email';
+import { mailtoUrl, webUrl } from '@/lib/web';
 
 type Listing = NonNullable<
   ReturnType<typeof useQuery<typeof api.listings.queries.getListingWithContact>>
@@ -368,7 +369,7 @@ function ContactSection({ listing }: { listing: Listing }) {
       {listing.contactAccessRequired ? (
         listing.contactVerificationRequired ? (
           <>
-            <Button label="Vérifier mon e-mail pour contacter" icon="mail-unread-outline" onPress={() => openWeb('/verify-email')} />
+            <Button label="Renvoyer l’e-mail de vérification" icon="mail-unread-outline" onPress={() => void resendVerificationEmail()} />
             <ThemedText type="small" themeColor="textSecondary">
               Les coordonnées sont visibles une fois votre adresse e-mail vérifiée.
             </ThemedText>

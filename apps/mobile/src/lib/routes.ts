@@ -12,6 +12,22 @@ export function appHrefFromWebPath(path: string): Href | null {
   const parts = pathname.split('/').filter(Boolean).map(decodeURIComponent);
   const [section, first, second] = parts;
 
+  // Creation and edit pages (e.g. the "job contact bounced" notification links
+  // to /jobs/<slug>/edit): the app has these screens, and the in-app browser
+  // would not be signed in.
+  if (section === 'jobs' && first === 'new' && parts.length === 2) return '/jobs/new';
+  if (section === 'listing' && first === 'new' && parts.length === 2) return '/listings/new';
+  if (section === 'providers' && first === 'new' && parts.length === 2) return '/providers/new';
+  if (section === 'jobs' && first && second === 'edit' && parts.length === 3) {
+    return { pathname: '/jobs/[slug]/edit', params: { slug: first } };
+  }
+  if (section === 'listing' && first && second === 'edit' && parts.length === 3) {
+    return { pathname: '/listings/[slug]/edit', params: { slug: first } };
+  }
+  if (section === 'providers' && first && second === 'edit' && parts.length === 3) {
+    return { pathname: '/providers/edit/[slug]', params: { slug: first } };
+  }
+
   if (section === 'jobs' && first && parts.length === 2) {
     return { pathname: '/jobs/[slug]', params: { slug: first } };
   }
@@ -28,7 +44,7 @@ export function appHrefFromWebPath(path: string): Href | null {
   if (section === 'hl' && first) {
     return { pathname: '/profiles/[slug]', params: { slug: first } };
   }
-  if (section === 'providers' && first) {
+  if (section === 'providers' && first && parts.length === 2) {
     return { pathname: '/providers/[slug]', params: { slug: first } };
   }
   if (section === 'providers') return '/providers';

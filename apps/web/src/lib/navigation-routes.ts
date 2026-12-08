@@ -13,6 +13,7 @@ export const sitemapRoutes = [
   "/listing",
   "/communities",
   "/privacy",
+  "/delete-account",
   "/terms",
   "/legal-notice",
   "/contact",

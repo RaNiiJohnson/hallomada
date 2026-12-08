@@ -76,8 +76,21 @@ export function SignInForm() {
     setNotice(null);
     try {
       // The Expo plugin opens the browser and turns "/" into a hallomada:// deep link.
-      const { error } = await authClient.signIn.social({ provider: 'google', callbackURL: '/' });
-      if (error) setError('Connexion Google impossible. Réessayez.');
+      // errorCallbackURL brings a failed sign-in back to the app too; without it the
+      // browser would stay on the server's error page.
+      const { error } = await authClient.signIn.social({
+        provider: 'google',
+        callbackURL: '/',
+        errorCallbackURL: '/',
+      });
+      if (error) {
+        setError('Connexion Google impossible. Réessayez.');
+      } else {
+        // The plugin reports neither a cancelled nor a failed browser flow, so check
+        // that a session actually came back.
+        const { data } = await authClient.getSession();
+        if (!data) setError('Connexion Google interrompue. Réessayez.');
+      }
     } catch {
       setError(NETWORK_ERROR);
     } finally {
