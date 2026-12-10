@@ -1,5 +1,5 @@
 import { api } from '@convex/_generated/api';
-import { useAction, useConvexAuth, useMutation, useQuery } from 'convex/react';
+import { useAction, useConvex, useConvexAuth, useMutation, useQuery } from 'convex/react';
 import { ConvexError } from 'convex/values';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -16,8 +16,10 @@ import { OwnerPanel, ReceivedList } from '@/components/owner-panel';
 import { ReportButton } from '@/components/report-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { TranslateControl } from '@/components/translate-control';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useApplicationQuota } from '@/hooks/use-application-quota';
+import { freshTranslation, useContentTranslation } from '@/hooks/use-content-translation';
 import { useRecordView } from '@/hooks/use-record-view';
 import { useTheme } from '@/hooks/use-theme';
 import {
@@ -40,6 +42,17 @@ export default function JobDetailScreen() {
   const insets = useSafeAreaInsets();
   const [now] = useState(() => Date.now());
   useRecordView(job ? { type: 'job', id: job._id } : null);
+  const convex = useConvex();
+  const translateJob = useAction(api.jobs.translate.translateJob);
+  const translation = useContentTranslation({
+    sourceKey: job ? `${job._id}:${job.updatedAt}` : null,
+    translate: (language) => translateJob({ jobId: job!._id, targetLanguage: language }),
+    loadCached: async (language) =>
+      freshTranslation(
+        await convex.query(api.jobs.translate.getTranslation, { jobId: job!._id, language }),
+        job!.updatedAt,
+      ),
+  });
 
   if (job === undefined) return <LoadingScreen />;
 
@@ -59,8 +72,10 @@ export default function JobDetailScreen() {
   };
 
   const isOwner = Boolean(user && user._id === job.authorId);
+  const title = translation.data?.title ?? job.title;
+  const description = translation.data?.description ?? job.description;
   const contract = contractLabel(job);
-  const place = locationLabel(job);
+  const place = locationLabel({ ...job, city: translation.data?.city ?? job.city });
   const salary =
     job.salary !== undefined ? <Salary amount={job.salary} period={job.salaryPeriod} /> : null;
 
@@ -91,8 +106,9 @@ export default function JobDetailScreen() {
           <View style={[styles.logo, { backgroundColor: `${theme.primary}1A` }]}>
             <Icon name="business-outline" size={32} color={theme.primary} />
           </View>
-          <ThemedText style={styles.title}>{job.title}</ThemedText>
+          <ThemedText style={styles.title}>{title}</ThemedText>
           <Byline job={job} isOwner={isOwner} now={now} />
+          <TranslateControl translation={translation} align="center" />
           {job.status === 'closed' ? <Badge label="Clôturée" icon="lock-closed-outline" /> : null}
           <View style={[styles.rule, { backgroundColor: theme.primary }]} />
           <View style={styles.heroMeta}>
@@ -129,7 +145,7 @@ export default function JobDetailScreen() {
         </Panel>
 
         <Panel title="Description du poste">
-          <ThemedText style={styles.body}>{job.description}</ThemedText>
+          <ThemedText style={styles.body}>{description}</ThemedText>
         </Panel>
 
         {job.benefits ? (

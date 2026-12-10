@@ -1,6 +1,6 @@
 import { api } from '@convex/_generated/api';
 import type { Id } from '@convex/_generated/dataModel';
-import { useAction, useConvexAuth, useMutation, useQuery } from 'convex/react';
+import { useAction, useConvex, useConvexAuth, useMutation, useQuery } from 'convex/react';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { type ComponentRef, useRef, useState } from 'react';
 import {
@@ -22,7 +22,9 @@ import { Icon, type IconName } from '@/components/icon';
 import { ReportButton } from '@/components/report-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { TranslateControl } from '@/components/translate-control';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { freshTranslation, useContentTranslation } from '@/hooks/use-content-translation';
 import { useTheme } from '@/hooks/use-theme';
 import { errorMessage } from '@/lib/errors';
 import { timeAgo } from '@/lib/time';
@@ -43,6 +45,19 @@ export default function PostScreen() {
   const user = useQuery(api.auth.auth.getCurrentUser);
   const likePost = useMutation(api.posts.likes.mutations.likePost);
   const deletePost = useAction(api.posts.actions.deletePost);
+  const convex = useConvex();
+  const translatePost = useAction(api.posts.translate.translatePost);
+  // Same version stamp the backend caches translations against.
+  const sourceUpdatedAt = post ? (post.updatedAt ?? post._creationTime) : 0;
+  const translation = useContentTranslation({
+    sourceKey: post ? `${post._id}:${sourceUpdatedAt}` : null,
+    translate: (language) => translatePost({ postId: post!._id, targetLanguage: language }),
+    loadCached: async (language) =>
+      freshTranslation(
+        await convex.query(api.posts.translate.getTranslation, { postId: post!._id, language }),
+        sourceUpdatedAt,
+      ),
+  });
 
   if (post === undefined) return <LoadingScreen />;
   if (post === null) {
@@ -124,8 +139,9 @@ export default function PostScreen() {
               time={post._creationTime}
               edited={Boolean(post.updatedAt && post.updatedAt - post._creationTime > 60_000)}
             />
-            <ThemedText style={styles.title}>{post.title}</ThemedText>
-            <ThemedText style={styles.body}>{post.content}</ThemedText>
+            <ThemedText style={styles.title}>{translation.data?.title ?? post.title}</ThemedText>
+            <ThemedText style={styles.body}>{translation.data?.content ?? post.content}</ThemedText>
+            <TranslateControl translation={translation} />
             <View style={styles.actions}>
               <Action icon="chatbubble-outline" label="Commentaires" count={post.commentsCount} onPress={openComments} />
               <LikeToggle
