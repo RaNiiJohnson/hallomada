@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { api } from "@convex/_generated/api";
 import { useQuery } from "convex-helpers/react/cache";
 import { useConvexAuth, useMutation } from "convex/react";
+import { NotificationRejection } from "@/components/notification-rejection";
 import { Bell, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
@@ -130,6 +131,7 @@ export function NotificationWidget({
                     title: notif.message ?? t("content"),
                   })}
                 </p>
+                <NotificationRejection notification={notif} />
                 <p className="text-xs text-muted-foreground mt-1">
                   {getRelativeTime(notif._creationTime, timeT)}
                 </p>

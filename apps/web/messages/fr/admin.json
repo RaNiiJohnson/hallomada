@@ -73,6 +73,17 @@
       "approved": "Annonce validée et publiée.",
       "rejected": "Annonce refusée.",
       "error": "Impossible d’enregistrer cette décision."
+    },
+    "rejectDialog": {
+      "title": "Refuser « {title} »",
+      "description": "L’auteur reçoit ce motif dans sa notification, avec la possibilité de contester la décision.",
+      "reasonLabel": "Motif",
+      "noteLabel": "Message à l’auteur",
+      "noteOptional": "facultatif",
+      "noteRequired": "obligatoire pour « Autre motif »",
+      "notePlaceholder": "Ce qu’il faut corriger pour que la publication soit acceptée…",
+      "cancel": "Annuler",
+      "confirm": "Refuser"
     }
   },
   "audit": {

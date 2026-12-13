@@ -15,6 +15,7 @@ export const MAX_LENGTH = {
   comment: 5_000,
   chatMessage: 2_000,
   listItem: 100,
+  moderationNote: 1_000,
 } as const;
 
 export const MAX_LIST_ITEMS = 30;

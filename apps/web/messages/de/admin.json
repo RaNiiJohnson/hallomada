@@ -73,6 +73,17 @@
       "approved": "Anzeige freigegeben und veröffentlicht.",
       "rejected": "Anzeige abgelehnt.",
       "error": "Die Entscheidung konnte nicht gespeichert werden."
+    },
+    "rejectDialog": {
+      "title": "„{title}“ ablehnen",
+      "description": "Die Person erhält diesen Grund in ihrer Benachrichtigung, zusammen mit dem Hinweis, wie sie die Entscheidung anfechten kann.",
+      "reasonLabel": "Grund",
+      "noteLabel": "Nachricht an die Person",
+      "noteOptional": "optional",
+      "noteRequired": "Pflichtangabe bei „Sonstiger Grund“",
+      "notePlaceholder": "Was geändert werden muss, damit die Veröffentlichung angenommen wird …",
+      "cancel": "Abbrechen",
+      "confirm": "Ablehnen"
     }
   },
   "audit": {

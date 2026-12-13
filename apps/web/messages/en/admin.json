@@ -73,6 +73,17 @@
       "approved": "Listing approved and published.",
       "rejected": "Listing rejected.",
       "error": "This decision could not be saved."
+    },
+    "rejectDialog": {
+      "title": "Reject “{title}”",
+      "description": "The author gets this reason in their notification, along with how to contest the decision.",
+      "reasonLabel": "Reason",
+      "noteLabel": "Message to the author",
+      "noteOptional": "optional",
+      "noteRequired": "required for “Other reason”",
+      "notePlaceholder": "What needs fixing for the publication to be accepted…",
+      "cancel": "Cancel",
+      "confirm": "Reject"
     }
   },
   "audit": {
