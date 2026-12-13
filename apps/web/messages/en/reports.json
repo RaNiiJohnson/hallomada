@@ -20,6 +20,14 @@
       "dangerous": "Dangerous or illegal content",
       "misinformation": "Misleading information",
       "other": "Other"
+    },
+    "guest": {
+      "description": "Log in to report this content in a few clicks. Without an account, you can also report it by email.",
+      "emailHint": "The email to {email} opens with the link to this page already filled in. Add why the content seems illegal to you, and your name.",
+      "login": "Log in to report",
+      "email": "Report by email",
+      "emailSubject": "Report of content on Hallomada",
+      "emailBody": "Link to the content: {url}\n\nWhy this content seems illegal to me:\n\n\nMy name:\n\nI declare that this report is made in good faith and that the information in it is accurate and complete."
     }
   },
   "queue": {
