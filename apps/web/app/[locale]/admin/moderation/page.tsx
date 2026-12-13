@@ -7,13 +7,21 @@ import { Link } from "@/i18n/navigation";
 import { api } from "@convex/_generated/api";
 import { usePaginatedQuery, useQuery } from "convex-helpers/react/cache";
 import { useMutation } from "convex/react";
+import type { FunctionReturnType } from "convex/server";
 import { Check, ExternalLink, Flag, Loader2, X, Zap } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import {
+  RejectPublicationDialog,
+  type Rejection,
+} from "./reject-publication-dialog";
 
 const PAGE_SIZE = 20;
 type QueueFilter = "new" | "handled" | "all";
+type PendingPublication = FunctionReturnType<
+  typeof api.publicationModeration.listPending
+>[number];
 
 function ModerationSkeleton({ label }: { label: string }) {
   return (
@@ -40,6 +48,7 @@ export default function ModerationPage() {
   const [pendingPublicationId, setPendingPublicationId] = useState<
     string | null
   >(null);
+  const [rejecting, setRejecting] = useState<PendingPublication | null>(null);
   const markHandled = useMutation(api.reports.markHandled);
   const decidePublication = useMutation(api.publicationModeration.decide);
   const pendingPublications = useQuery(
@@ -74,13 +83,19 @@ export default function ModerationPage() {
   };
 
   const handlePublicationDecision = async (
-    publication: NonNullable<typeof pendingPublications>[number],
+    publication: PendingPublication,
     decision: "approved" | "rejected",
+    rejection?: Rejection,
   ) => {
     const key = `${publication.resource.type}:${publication.resource.id}`;
     setPendingPublicationId(key);
     try {
-      await decidePublication({ resource: publication.resource, decision });
+      await decidePublication({
+        resource: publication.resource,
+        decision,
+        ...(rejection ? { rejection } : {}),
+      });
+      if (decision === "rejected") setRejecting(null);
       toast.success(moderationT(`toast.${decision}`));
     } catch {
       toast.error(moderationT("toast.error"));
@@ -169,9 +184,7 @@ export default function ModerationPage() {
                         size="sm"
                         variant="outline"
                         disabled={isPending}
-                        onClick={() =>
-                          handlePublicationDecision(publication, "rejected")
-                        }
+                        onClick={() => setRejecting(publication)}
                       >
                         {isPending ? (
                           <Loader2 className="size-4 animate-spin" />
@@ -203,6 +216,26 @@ export default function ModerationPage() {
           </div>
         )}
       </section>
+
+      <RejectPublicationDialog
+        key={
+          rejecting
+            ? `${rejecting.resource.type}:${rejecting.resource.id}`
+            : "closed"
+        }
+        title={rejecting?.title ?? null}
+        submitting={
+          rejecting !== null &&
+          pendingPublicationId ===
+            `${rejecting.resource.type}:${rejecting.resource.id}`
+        }
+        onCancel={() => setRejecting(null)}
+        onConfirm={(rejection) => {
+          if (rejecting) {
+            void handlePublicationDecision(rejecting, "rejected", rejection);
+          }
+        }}
+      />
 
       <section className="space-y-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

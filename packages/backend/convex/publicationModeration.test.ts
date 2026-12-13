@@ -189,9 +189,24 @@ describe("publication moderation", () => {
       resource: { type: "job", id: jobId },
       decision: "approved",
     });
+    // A rejection needs a reason, and "other" needs an explanation.
+    await expect(
+      t.mutation(api.publicationModeration.decide, {
+        resource: { type: "listing", id: listingId },
+        decision: "rejected",
+      }),
+    ).rejects.toThrow(/reason is required/);
+    await expect(
+      t.mutation(api.publicationModeration.decide, {
+        resource: { type: "listing", id: listingId },
+        decision: "rejected",
+        rejection: { reason: "other", note: "   " },
+      }),
+    ).rejects.toThrow(/other/);
     await t.mutation(api.publicationModeration.decide, {
       resource: { type: "listing", id: listingId },
       decision: "rejected",
+      rejection: { reason: "incomplete", note: "  Add photos of the flat.  " },
     });
     await expect(
       t.query(api.publicationModeration.getPendingCount, {}),
@@ -214,7 +229,10 @@ describe("publication moderation", () => {
       expect(listingNotification).toMatchObject({
         type: "listing_rejected",
         targetHref: "/listing/pending-listing",
+        rejectionReason: "incomplete",
+        rejectionNote: "Add photos of the flat.",
       });
+      expect(jobNotification?.rejectionReason).toBeUndefined();
     });
   });
 

@@ -1,8 +1,10 @@
-import { v } from "convex/values";
+import { v, type Infer } from "convex/values";
 import { grantFounderIfEligible } from "./founders";
 import { adminMutation, adminQuery } from "./functions";
 import { hasPremium } from "./premium";
+import { rejectionValidator } from "./publicationModerationValues";
 import { throwNotFound, throwValidationError } from "./utils/errors";
+import { MAX_LENGTH } from "./utils/limits";
 
 const moderationResourceValidator = v.union(
   v.object({ type: v.literal("job"), id: v.id("JobOffer") }),
@@ -139,10 +141,13 @@ export const decide = adminMutation({
   args: {
     resource: moderationResourceValidator,
     decision: v.union(v.literal("approved"), v.literal("rejected")),
+    // Required when rejecting: the author is told why (DSA Art. 17).
+    rejection: v.optional(rejectionValidator),
   },
   returns: v.null(),
-  handler: async (ctx, { resource, decision }) => {
+  handler: async (ctx, { resource, decision, rejection }) => {
     const nextStatus = decision === "approved" ? "active" : "rejected";
+    const reasonFields = decision === "rejected" ? rejectionFields(rejection) : {};
 
     if (resource.type === "job") {
       const job = await ctx.db.get(resource.id);
@@ -167,6 +172,7 @@ export const decide = adminMutation({
         type: decision === "approved" ? "job_approved" : "job_rejected",
         read: false,
         message: job.title,
+        ...reasonFields,
         targetHref: `/jobs/${job.slug}`,
       });
       return null;
@@ -188,6 +194,7 @@ export const decide = adminMutation({
           decision === "approved" ? "provider_approved" : "provider_rejected",
         read: false,
         message: provider.name,
+        ...reasonFields,
         targetHref: `/providers/${provider.slug}`,
       });
       return null;
@@ -214,8 +221,25 @@ export const decide = adminMutation({
         decision === "approved" ? "listing_approved" : "listing_rejected",
       read: false,
       message: listing.title,
+        ...reasonFields,
       targetHref: `/listing/${listing.slug}`,
     });
     return null;
   },
 });
+
+function rejectionFields(rejection: Infer<typeof rejectionValidator> | undefined) {
+  if (!rejection) {
+    throwValidationError("A reason is required to reject a publication");
+  }
+  const note = rejection.note?.trim() || undefined;
+  if (rejection.reason === "other" && !note) {
+    throwValidationError("Explain the reason when choosing \"other\"");
+  }
+  if (note && note.length > MAX_LENGTH.moderationNote) {
+    throwValidationError(
+      `The note cannot exceed ${MAX_LENGTH.moderationNote} characters`,
+    );
+  }
+  return { rejectionReason: rejection.reason, rejectionNote: note };
+}

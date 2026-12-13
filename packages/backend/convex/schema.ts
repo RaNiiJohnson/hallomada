@@ -10,6 +10,7 @@ import {
   providerServiceValidator,
 } from "./providers/values";
 import { rentalDocumentCategoryValidator } from "./rentalFiles/values";
+import { rejectionReasonValidator } from "./publicationModerationValues";
 import {
   reportReasonValidator,
   reportStatusValidator,
@@ -487,6 +488,9 @@ export default defineSchema({
     fromUserName: v.optional(v.string()),
     message: v.optional(v.string()),
     targetHref: v.optional(v.string()),
+    // Moderation rejections: why the publication was refused.
+    rejectionReason: v.optional(rejectionReasonValidator),
+    rejectionNote: v.optional(v.string()),
   })
     .index("by_userId", ["userId"])
     .index("by_userId_read", ["userId", "read"])
