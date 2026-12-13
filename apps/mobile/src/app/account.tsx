@@ -187,10 +187,34 @@ function PersonalSpace() {
       <Group title="Profil">
         <Rows entries={profile} />
       </Group>
+      {user?.role === 'admin' && user.emailVerified ? <AdminGroup /> : null}
       <AboutGroup />
       <ListRow icon="log-out-outline" title="Se déconnecter" destructive onPress={signOut} />
       <DeleteAccountRow />
     </View>
+  );
+}
+
+/** Only rendered for administrators: the counts are admin-only queries. */
+function AdminGroup() {
+  const router = useRouter();
+  const pending = useQuery(api.publicationModeration.getPendingCount, {});
+  const reports = useQuery(api.reports.countOpen, {});
+  const todo = (pending ?? 0) + (reports ?? 0);
+  return (
+    <Group title="Administration">
+      <Rows
+        entries={[
+          {
+            title: 'Espace admin',
+            icon: 'shield-checkmark-outline',
+            subtitle: todo ? `${todo >= 100 ? '99+' : todo} élément(s) à modérer` : 'Membres, modération, quotas',
+            highlighted: todo > 0,
+            onPress: () => router.push('/admin'),
+          },
+        ]}
+      />
+    </Group>
   );
 }
 
