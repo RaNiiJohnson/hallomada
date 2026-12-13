@@ -197,7 +197,7 @@ export default function JobDetailScreen() {
 
         {isOwner ? null : (
           <View style={styles.report}>
-            <ReportButton type="job" id={job._id} title={job.title} />
+            <ReportButton type="job" id={job._id} title={job.title} path={`/jobs/${job.slug}`} />
           </View>
         )}
       </ScrollView>

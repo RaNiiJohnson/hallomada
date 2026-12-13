@@ -73,9 +73,9 @@ export default function PostScreen() {
   const isAuthor = user?._id === post.authorId;
   const comments = post.comments.filter((c): c is Comment => c !== null);
 
+  const postPath = post.communitySlug ? `/communities/${post.communitySlug}/${post.slug}` : `/posts/${post.slug}`;
   const share = () => {
-    const path = post.communitySlug ? `/communities/${post.communitySlug}/${post.slug}` : `/posts/${post.slug}`;
-    const url = webUrl(path);
+    const url = webUrl(postPath);
     void Share.share(url ? { message: `${post.title}\n${url}`, url } : { message: post.title });
   };
 
@@ -151,7 +151,7 @@ export default function PostScreen() {
               />
               <Action icon="share-social-outline" label="Partager" onPress={share} />
               <BookmarkIcon resourceType="post" resourceId={post._id} isBookmarked={post.isBookmarked} />
-              {isAuthor ? null : <ReportButton compact type="post" id={post._id} title={post.title} />}
+              {isAuthor ? null : <ReportButton compact type="post" id={post._id} title={post.title} path={postPath} />}
             </View>
           </View>
 

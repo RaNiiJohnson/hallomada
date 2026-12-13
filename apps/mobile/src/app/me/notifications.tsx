@@ -7,7 +7,8 @@ import { Pressable } from 'react-native';
 import { ListRow } from '@/components/list-row';
 import { PaginatedList } from '@/components/paginated-list';
 import { ThemedText } from '@/components/themed-text';
-import { rejectionReasonLabels, SUPPORT_EMAIL } from '@/lib/rejection-reasons';
+import { rejectionReasonLabels } from '@/lib/rejection-reasons';
+import { SUPPORT_EMAIL } from '@/lib/web';
 import { openWebPath } from '@/lib/routes';
 import { timeAgo } from '@/lib/time';
 

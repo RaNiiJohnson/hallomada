@@ -10,6 +10,3 @@ export const rejectionReasonLabels: Record<RejectionReason, string> = {
   off_topic: 'Hors sujet pour Hallomada',
   other: 'Autre motif',
 };
-
-/** Same address as SUPPORT_EMAIL in apps/web/src/lib/site-config.ts. */
-export const SUPPORT_EMAIL = 'contact@hallomada.de';
