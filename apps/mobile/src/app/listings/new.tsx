@@ -12,7 +12,7 @@ export default function NewListingScreen() {
   const user = useQuery(api.auth.auth.getCurrentUser);
   const createListing = useMutation(api.listings.mutations.createListing);
 
-  if (user === undefined) return <LoadingScreen />;
+  if (user === undefined) return <LoadingScreen form />;
   return (
     <ListingForm
       initialEmail={user?.email ?? ''}

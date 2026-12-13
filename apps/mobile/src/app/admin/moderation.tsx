@@ -5,7 +5,7 @@ import { REJECTION_REASONS, type RejectionReason } from '@convex/publicationMode
 import { useMutation, usePaginatedQuery, useQuery } from 'convex/react';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AdminGate } from '@/components/admin-gate';
 import { Badge } from '@/components/badge';
@@ -18,6 +18,7 @@ import { Icon } from '@/components/icon';
 import { PaginatedList } from '@/components/paginated-list';
 import { Segmented } from '@/components/segmented';
 import { ThemedText } from '@/components/themed-text';
+import { SkeletonList } from '@/components/skeleton';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { publicationTypeLabels, reportReasonLabels, reportTargetLabels } from '@/lib/admin-labels';
@@ -72,6 +73,7 @@ function Moderation() {
         description: 'Les signalements envoyés par les membres apparaîtront ici.',
       }}
       renderItem={(report) => <ReportCard report={report} />}
+      skeleton="card"
     />
   );
 }
@@ -107,7 +109,7 @@ function PendingPublications() {
     <View style={styles.section}>
       <SectionTitle title={`Publications en attente${pending?.length ? ` (${pending.length})` : ''}`} />
       {pending === undefined ? (
-        <ActivityIndicator style={styles.loader} />
+        <SkeletonList variant="card" count={2} gap={Spacing.two} />
       ) : pending.length === 0 ? (
         <EmptyState icon="checkmark-done-outline" title="Rien à valider" description="Toutes les publications ont été traitées." />
       ) : (
@@ -288,7 +290,6 @@ const styles = StyleSheet.create({
   header: { gap: Spacing.three, marginBottom: Spacing.one },
   section: { gap: Spacing.two },
   sectionTitle: { letterSpacing: 0.8, marginLeft: Spacing.one, marginTop: Spacing.one },
-  loader: { marginVertical: Spacing.four },
   card: { gap: Spacing.two },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.one },
   link: { textDecorationLine: 'underline' },

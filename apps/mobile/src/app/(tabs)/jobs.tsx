@@ -68,6 +68,7 @@ export default function JobsScreen() {
     <TabList
       data={results}
       renderItem={(job) => <JobCard job={job} />}
+      skeleton="job"
       loading={status === 'LoadingFirstPage'}
       loadingMore={status === 'LoadingMore'}
       onEndReached={() => status === 'CanLoadMore' && loadMore(PAGE_SIZE)}

@@ -12,7 +12,7 @@ export default function EditProviderScreen() {
   const provider = useQuery(api.providers.queries.getProviderBySlug, { slug });
   const updateProvider = useMutation(api.providers.mutations.updateProvider);
 
-  if (provider === undefined) return <LoadingScreen />;
+  if (provider === undefined) return <LoadingScreen form />;
   if (provider === null || !provider.canManage) {
     return (
       <CenteredMessage

@@ -87,6 +87,7 @@ export default function ListingsScreen() {
     <TabList
       data={results}
       renderItem={(listing) => <ListingCard listing={listing} />}
+      skeleton="listing"
       loading={status === 'LoadingFirstPage'}
       loadingMore={status === 'LoadingMore'}
       onEndReached={() => status === 'CanLoadMore' && loadMore(PAGE_SIZE)}

@@ -59,7 +59,7 @@ export default function PostScreen() {
       ),
   });
 
-  if (post === undefined) return <LoadingScreen />;
+  if (post === undefined) return <LoadingScreen cover={false} />;
   if (post === null) {
     return (
       <CenteredMessage

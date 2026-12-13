@@ -4,7 +4,6 @@ import * as DocumentPicker from 'expo-document-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
@@ -17,6 +16,7 @@ import {
 import { Button } from '@/components/button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { SkeletonFormScreen } from '@/components/skeleton';
 import { Spacing } from '@/constants/theme';
 import { useApplicationQuota } from '@/hooks/use-application-quota';
 import { useTheme } from '@/hooks/use-theme';
@@ -43,7 +43,7 @@ export default function ApplyScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   if (job === undefined || user === undefined) {
-    return <ActivityIndicator style={styles.loader} />;
+    return <SkeletonFormScreen fields={2} />;
   }
   if (job === null || user === null) {
     return (
@@ -162,7 +162,6 @@ export default function ApplyScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  loader: { marginTop: Spacing.five },
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: Spacing.four },
   content: { padding: Spacing.three, gap: Spacing.four },
   header: { gap: Spacing.one },

@@ -13,7 +13,7 @@ export default function EditCommunityScreen() {
   const community = useQuery(api.communities.queries.getCommunityDetails, { slug });
   const update = useMutation(api.communities.mutations.updateCommunity);
 
-  if (community === undefined) return <LoadingScreen />;
+  if (community === undefined) return <LoadingScreen form />;
   if (community === null) return <CenteredMessage title="Communauté introuvable" />;
 
   return (

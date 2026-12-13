@@ -16,6 +16,7 @@ import { SearchBar } from '@/components/search-bar';
 import { Segmented } from '@/components/segmented';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { SkeletonList } from '@/components/skeleton';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useDebounced } from '@/hooks/use-debounced';
 import { type AdminRole, type AdminUserType, longDate, roleLabels, userTypeLabels } from '@/lib/admin-labels';
@@ -128,7 +129,7 @@ function Users() {
         <Segmented options={sortOptions} value={sort} onChange={setSort} scroll bleed />
 
         {data === undefined ? (
-          <ActivityIndicator style={styles.loader} />
+          <SkeletonList count={6} gap={Spacing.two} />
         ) : data.users.length === 0 ? (
           <EmptyState icon="people-outline" title="Aucun membre trouvé" description="Modifiez la recherche ou les filtres." />
         ) : (
@@ -332,7 +333,6 @@ const styles = StyleSheet.create({
   container: { flex: 1, flexDirection: 'row', justifyContent: 'center' },
   scroll: { flex: 1, maxWidth: MaxContentWidth },
   content: { padding: Spacing.three, paddingBottom: Spacing.six, gap: Spacing.two },
-  loader: { marginVertical: Spacing.four },
   user: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.three },
   flex: { flex: 1, gap: 2 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.one, marginVertical: 2 },

@@ -2,7 +2,7 @@ import { api } from '@convex/_generated/api';
 import { MAX_PUBLICATION_QUOTA, type PlanQuotas, type QuotaPlan } from '@convex/publicationQuotaValues';
 import { useMutation, useQuery } from 'convex/react';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AdminGate } from '@/components/admin-gate';
 import { Button } from '@/components/button';
@@ -11,6 +11,7 @@ import { FormField } from '@/components/form-field';
 import { Chip } from '@/components/segmented';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { SkeletonItem, SkeletonList } from '@/components/skeleton';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { longDate } from '@/lib/admin-labels';
 import { errorMessage, parseDateOnly } from '@/lib/errors';
@@ -49,14 +50,14 @@ function Quotas() {
           s’appliquent.
         </ThemedText>
         {quotas === undefined ? (
-          <ActivityIndicator style={styles.loader} />
+          <SkeletonList variant="card" count={2} />
         ) : (
           <>
             <QuotaForm plan="free" initial={quotas.free} />
             <QuotaForm plan="premium" initial={quotas.premium} />
           </>
         )}
-        {program === undefined ? <ActivityIndicator style={styles.loader} /> : <FounderProgramForm {...program} />}
+        {program === undefined ? <SkeletonItem variant="card" /> : <FounderProgramForm {...program} />}
       </ScrollView>
     </ThemedView>
   );
@@ -223,7 +224,6 @@ const styles = StyleSheet.create({
   container: { flex: 1, flexDirection: 'row', justifyContent: 'center' },
   scroll: { flex: 1, maxWidth: MaxContentWidth },
   content: { padding: Spacing.three, paddingBottom: Spacing.six, gap: Spacing.three },
-  loader: { marginVertical: Spacing.four },
   card: { gap: Spacing.three },
   cardHeader: { gap: Spacing.one },
   field: { gap: Spacing.two },

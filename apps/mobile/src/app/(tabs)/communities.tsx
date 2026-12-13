@@ -91,6 +91,7 @@ function Feed({ onExplore, onCreate }: { onExplore: () => void; onCreate: () => 
       flat
       data={visible?.posts ?? []}
       renderItem={(post) => <PostCard post={post} />}
+      skeleton="post"
       header={header}
       loading={visible === undefined}
       loadingMore={feed === undefined && visible !== undefined}
@@ -139,6 +140,7 @@ function CommunityList({ onBack, onCreate }: { onBack: () => void; onCreate: () 
     <TabList
       data={results}
       renderItem={(community) => <CommunityCard community={community} />}
+      skeleton="community"
       header={
         <ScreenHeader
           title="Toutes les communautés"
