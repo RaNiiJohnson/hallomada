@@ -76,7 +76,10 @@
       },
       {
         "h": "8. Transfers outside the European Union",
-        "p": "Some of these providers are based in, or store data, outside the European Union, notably in the United States. These transfers rely on an adequacy decision (EU-U.S. Data Privacy Framework) or on the European Commission's standard contractual clauses. [To be checked: hosting region of each provider.]"
+        "p": [
+          "Some of these providers are based in, or store data, outside the European Union, notably in the United States. These transfers rely on an adequacy decision (EU-U.S. Data Privacy Framework) or on the European Commission's standard contractual clauses. [To be checked: hosting region of each provider.]",
+          "Hallomada's development and technical maintenance are handled by a team member based in Madagascar. To fix errors, keep the service secure and handle your requests, they may access the data stored in our systems from Madagascar. Madagascar is not covered by an adequacy decision of the European Commission: this access is covered by the Commission's standard contractual clauses (Art. 46(2)(c) GDPR) and limited to what these tasks require. You can obtain a copy of these safeguards by writing to us."
+        ]
       },
       {
         "h": "9. Cookies and audience measurement",

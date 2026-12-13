@@ -76,7 +76,10 @@
       },
       {
         "h": "8. Transferts hors de l'Union européenne",
-        "p": "Certains de ces prestataires sont établis ou hébergent des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par une décision d'adéquation (EU-U.S. Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne. [À vérifier : région d'hébergement de chaque prestataire.]"
+        "p": [
+          "Certains de ces prestataires sont établis ou hébergent des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par une décision d'adéquation (EU-U.S. Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne. [À vérifier : région d'hébergement de chaque prestataire.]",
+          "Le développement et la maintenance technique de Hallomada sont assurés par un membre de l'équipe basé à Madagascar. Pour corriger des erreurs, assurer la sécurité et traiter vos demandes, il peut accéder depuis Madagascar aux données stockées sur nos systèmes. Madagascar ne bénéficie pas d'une décision d'adéquation de la Commission européenne : cet accès est encadré par les clauses contractuelles types de la Commission (art. 46, paragraphe 2, point c du RGPD), et il est limité à ce qui est nécessaire à ces tâches. Vous pouvez obtenir une copie de ces garanties en nous écrivant."
+        ]
       },
       {
         "h": "9. Cookies et mesure d'audience",

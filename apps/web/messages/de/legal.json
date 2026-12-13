@@ -76,7 +76,10 @@
       },
       {
         "h": "8. Übermittlung in Drittländer",
-        "p": "Einige dieser Dienstleister haben ihren Sitz oder speichern Daten außerhalb der Europäischen Union, insbesondere in den USA. Grundlage ist ein Angemessenheitsbeschluss (EU-U.S. Data Privacy Framework) oder die Standardvertragsklauseln der Europäischen Kommission. [Zu prüfen: Speicherregion jedes Dienstleisters.]"
+        "p": [
+          "Einige dieser Dienstleister haben ihren Sitz oder speichern Daten außerhalb der Europäischen Union, insbesondere in den USA. Grundlage ist ein Angemessenheitsbeschluss (EU-U.S. Data Privacy Framework) oder die Standardvertragsklauseln der Europäischen Kommission. [Zu prüfen: Speicherregion jedes Dienstleisters.]",
+          "Die Entwicklung und technische Wartung von Hallomada übernimmt ein Teammitglied mit Sitz in Madagaskar. Um Fehler zu beheben, die Sicherheit zu gewährleisten und Ihre Anfragen zu bearbeiten, kann es von Madagaskar aus auf die in unseren Systemen gespeicherten Daten zugreifen. Für Madagaskar besteht kein Angemessenheitsbeschluss der Europäischen Kommission. Dieser Zugriff ist durch die Standardvertragsklauseln der Kommission abgesichert (Art. 46 Abs. 2 lit. c DSGVO) und auf das für diese Aufgaben Erforderliche beschränkt. Eine Kopie dieser Garantien erhalten Sie auf Anfrage."
+        ]
       },
       {
         "h": "9. Cookies und Reichweitenmessung",
