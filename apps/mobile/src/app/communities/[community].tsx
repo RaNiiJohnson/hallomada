@@ -132,7 +132,12 @@ export default function CommunityScreen() {
             </Card>
             <ActionRow>
               <Button label="Partager" icon="share-outline" onPress={share} />
-              {isOwner ? null : <ReportButton type="community" id={community._id} title={community.name} />}
+              {isOwner ? null : <ReportButton
+                  type="community"
+                  id={community._id}
+                  title={community.name}
+                  path={`/communities/${community.slug}`}
+                />}
             </ActionRow>
             {community.rules ? <Section title="Règles" icon="list-outline" body={community.rules} /> : null}
             <SectionTitle title="Publications" icon="newspaper-outline" />

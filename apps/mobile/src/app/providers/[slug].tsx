@@ -110,7 +110,12 @@ export default function ProviderScreen() {
             <AuthorLine provider={provider} />
             <View style={styles.inlineActions}>
               <Button label="Partager" icon="share-outline" variant="outline" size="sm" onPress={share} />
-              {provider.canManage ? null : <ReportButton type="provider" id={provider._id} title={provider.name} />}
+              {provider.canManage ? null : <ReportButton
+                  type="provider"
+                  id={provider._id}
+                  title={provider.name}
+                  path={`/providers/${provider.slug}`}
+                />}
             </View>
           </View>
         </View>

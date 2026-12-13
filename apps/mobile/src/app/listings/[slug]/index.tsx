@@ -197,7 +197,7 @@ export default function ListingDetailScreen() {
                   }
                 />
               ) : null}
-              {isOwner ? null : <ReportButton type="listing" id={listing._id} title={listing.title} />}
+              {isOwner ? null : <ReportButton type="listing" id={listing._id} title={listing.title} path={`/listing/${listing.slug}`} />}
             </ActionRow>
           </View>
         </View>
