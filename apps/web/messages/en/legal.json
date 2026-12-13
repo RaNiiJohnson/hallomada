@@ -8,7 +8,8 @@
       {
         "h": "1. Data controller",
         "p": [
-          "The controller for your data on Hallomada is: [To be completed: name or company name, postal address, contact email].",
+          "The controller for the processing of your data on Hallomada is: {operatorName}, {operatorAddress}, email: {supportEmail}.",
+          "Hallomada is run privately. No data protection officer has been appointed, as the law does not require one in our situation.",
           "For any question about your data, write to us via the Contact page."
         ]
       },
@@ -99,7 +100,7 @@
         "p": [
           "You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to withdraw your consent at any time. To exercise them, write to us via the Contact page.",
           "You can delete your account yourself at any time, on the website or in the app: the “Delete my account” page explains how and what is erased.",
-          "You may also lodge a complaint with a data protection authority, for example the one of the German state where you live or the one responsible for Hallomada: [To be completed]."
+          "You can also lodge a complaint with a data protection authority, in particular the one where you live or the one of the German state where the operator lives."
         ]
       },
       {
@@ -112,43 +113,122 @@
     "title": "Terms of use",
     "sections": [
       {
-        "h": "Purpose",
-        "p": "Hallomada is an exchange and mutual-support platform for the Malagasy community in Germany."
+        "h": "1. Purpose and operator",
+        "p": [
+          "These terms of use apply to the website hallomada.de and the Hallomada mobile app.",
+          "Hallomada is a platform for exchange and mutual help for the Malagasy community in Germany. It is run privately by {operatorName}, {operatorAddress} (see the legal notice). Contact: {supportEmail}."
+        ]
       },
       {
-        "h": "Published content",
-        "p": "You are responsible for what you publish. Unlawful, misleading or abusive content can be reported and removed."
+        "h": "2. Account",
+        "items": [
+          "You must be at least 18 years old to create an account.",
+          "The information in your account must be accurate. One person per account, and one account per person.",
+          "Keep your password secret: you are responsible for what is done from your account. Tell us if you think it has been hacked.",
+          "By creating an account, you accept these terms. The privacy policy explains how your data is processed."
+        ]
       },
       {
-        "h": "Jobs and housing",
-        "p": "Hallomada does not verify every listing and is not a party to exchanges between users. Stay vigilant and never send money before verifying an offer."
+        "h": "3. The service",
+        "p": [
+          "Hallomada is free. You can join communities, post and comment, exchange messages, publish or browse job offers, housing listings and provider pages, apply and send a rental file.",
+          "We do our best to keep the service running, without guaranteeing permanent availability. We may change, limit or discontinue features.",
+          "Paid features (Premium) may be offered. Their conditions (price, duration, renewal, cancellation, right of withdrawal) will be shown to you before any payment and will supplement these terms."
+        ]
       },
       {
-        "h": "Suspension",
-        "p": "Accounts that do not follow these rules may be restricted or suspended."
+        "h": "4. Content rules",
+        "p": "You are responsible for what you publish. In particular, the following are forbidden:",
+        "items": [
+          "illegal content, in particular hateful, threatening or defamatory content, and content that infringes the rights of others (copyright, image rights, privacy);",
+          "harassment, insults and intimidation;",
+          "scams, fake listings, abusive requests for money and phishing;",
+          "spam, unsolicited advertising and repeated posts;",
+          "discriminatory housing listings and job offers (ethnic origin, sex, religion, disability, age, sexual orientation…), which are prohibited by the German General Equal Treatment Act (AGG);",
+          "publishing another person's personal data without their consent;",
+          "sexually explicit, violent or dangerous content, and obvious false information;",
+          "impersonation, fake accounts and evading a suspension;",
+          "automated data collection (scraping) and any attempt to disrupt the service."
+        ]
+      },
+      {
+        "h": "5. Your content",
+        "p": [
+          "Your content remains yours. You grant Hallomada, free of charge and non-exclusively, the right to store it, display it, adapt it to the format of the website and app, and translate it automatically when a reader asks, solely to run the service.",
+          "This right ends when you delete the content or your account, except for copies already sent to other people (for example a submitted application). You confirm that you hold the necessary rights to what you publish (texts, photos, documents)."
+        ]
+      },
+      {
+        "h": "6. Jobs, housing and providers",
+        "p": [
+          "Hallomada connects members but is not a party to the contracts they conclude with each other (lease, employment contract, service).",
+          "We review job offers, listings and provider pages before they are published, but this review guarantees neither their accuracy nor the reliability of their author. Never pay money or send sensitive documents before checking an offer, and report any suspicious content."
+        ]
+      },
+      {
+        "h": "7. Moderation",
+        "p": "To enforce these rules and the law, we proceed as follows:",
+        "items": [
+          "Review before publication: an administrator reviews every job offer, housing listing and provider page before it is published, and again after certain changes.",
+          "Reports: the “Report” button lets you report a post, job offer, listing, provider page or community. Anyone, even without an account, can also report illegal content by email to {supportEmail}, giving the link to the content, why it is illegal, their name and email address, and a statement that they act in good faith.",
+          "Human decisions: reports and reviews are handled by Hallomada's administrators. No content is removed by an automated decision. Automatic limits (number of posts, messages or uploads per period) apply to everyone to prevent spam.",
+          "Communities: the administrators of a community may set rules of their own for it, within these terms.",
+          "Possible measures: rejecting or removing content, limiting its visibility, limiting the number of publications, suspending the account temporarily or permanently. The measure is proportionate to the seriousness and repetition of the breach. In urgent cases or for serious breaches, we may act without warning.",
+          "Reasons and appeals: we inform you of any measure that affects you and of its reason. You can contest it by writing to {supportEmail}; we will then review the decision again. You can also turn to a certified out-of-court dispute settlement body (Article 21 DSA) or to the courts.",
+          "Serious offences: if we learn of a criminal offence threatening a person's life or safety, we inform the authorities (Article 18 DSA)."
+        ]
+      },
+      {
+        "h": "8. Liability",
+        "p": [
+          "We are liable without limitation for intent and gross negligence, and for injury to life, body or health. For slight negligence, we are only liable for breach of an obligation essential to running the service, and limited to foreseeable damage.",
+          "We are not liable for content published by members or for contracts between them, unless we fail to promptly remove illegal content reported to us."
+        ]
+      },
+      {
+        "h": "9. Ending your account",
+        "p": "You can delete your account at any time (see “Delete my account”). We may close an account with two weeks' notice by email, or immediately for good cause, in particular for serious or repeated breaches of these terms."
+      },
+      {
+        "h": "10. Changes",
+        "p": "We may change these terms, for example for a new feature or a change in the law. We will tell you at least four weeks in advance, by email or on the website. For a change that significantly affects your rights, we will ask for your consent; if you refuse, you can delete your account."
+      },
+      {
+        "h": "11. Applicable law and language",
+        "p": "These terms are governed by German law. If you are a consumer, you keep the protection of the mandatory rules of the country where you habitually live. They exist in German, French and English; in case of differences, the German version prevails."
       }
     ]
   },
   "notice": {
-    "title": "Legal notice",
+    "title": "Legal notice (Impressum)",
+    "operator": {
+      "h": "Information under § 5 DDG",
+      "intro": "Hallomada is run privately by:",
+      "email": "Email:",
+      "phone": "Phone:"
+    },
     "sections": [
       {
-        "h": "Site publisher",
-        "p": "Name: [To be completed]. Address: [To be completed]. Country: [To be completed]."
+        "h": "Point of contact (DSA)",
+        "p": "Single point of contact for Member State authorities, the European Commission and users under Articles 11 and 12 of Regulation (EU) 2022/2065 on digital services (DSA): {supportEmail}. You can write to us in German, French or English."
       },
       {
-        "h": "Contact",
-        "p": "See the Contact page."
+        "h": "Reporting illegal content",
+        "p": "Use the “Report” button on each publication. Without an account, write to {supportEmail} with the link to the content, why you believe it is illegal, your name and email address, and a statement that your report is made in good faith."
       },
       {
-        "h": "Hosting",
-        "p": "[To be completed]"
+        "h": "Members' content",
+        "p": "Posts, job offers, listings and provider pages are written by members, who are responsible for them. As soon as we become aware of illegal content, we remove it promptly."
+      },
+      {
+        "h": "Consumer dispute resolution",
+        "p": "We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board (§ 36 VSBG)."
       }
     ]
   },
   "contact": {
     "title": "Contact and support",
-    "intro": "A question, a problem or a report? Write to us. To report content, prefer the report button available on each publication.",
+    "intro": "A question, a problem or a report? Write to us. To report content, prefer the “Report” button on each publication. Without an account, include in your email the link to the content and why you believe it is illegal.",
     "emailLabel": "Support email",
     "responseTime": "We reply as soon as possible, with no guaranteed delay during the beta."
   },
