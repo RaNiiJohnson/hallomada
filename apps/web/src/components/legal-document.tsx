@@ -1,4 +1,8 @@
-import { SUPPORT_EMAIL } from "@/lib/site-config";
+import {
+  LEGAL_OPERATOR,
+  SUPPORT_EMAIL,
+  fillLegalPlaceholders,
+} from "@/lib/site-config";
 import { getTranslations } from "next-intl/server";
 
 type Page = "privacy" | "terms" | "notice" | "contact" | "deleteAccount";
@@ -8,7 +12,9 @@ type LegalSection = { h: string; p?: string | string[]; items?: string[] };
 export async function LegalDocument({ page }: { page: Page }) {
   const t = await getTranslations("legal");
   const sections =
-    page === "contact" ? [] : (t.raw(`${page}.sections`) as LegalSection[]);
+    page === "contact"
+      ? []
+      : (t.raw(`${page}.sections`) as LegalSection[]).map(fillSection);
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 space-y-6">
@@ -35,6 +41,40 @@ export async function LegalDocument({ page }: { page: Page }) {
       ) : (
         <>
           <p className="text-sm text-muted-foreground">{t("updated")}</p>
+          {page === "notice" && (
+            <section className="space-y-2">
+              <h2 className="text-xl font-semibold">
+                {t("notice.operator.h")}
+              </h2>
+              <p>{t("notice.operator.intro")}</p>
+              <address className="not-italic">
+                {LEGAL_OPERATOR.name}
+                <br />
+                {LEGAL_OPERATOR.address}
+              </address>
+              <p>
+                <span className="font-semibold">
+                  {t("notice.operator.email")}{" "}
+                </span>
+                <a className="underline" href={`mailto:${SUPPORT_EMAIL}`}>
+                  {SUPPORT_EMAIL}
+                </a>
+              </p>
+              {LEGAL_OPERATOR.phone && (
+                <p>
+                  <span className="font-semibold">
+                    {t("notice.operator.phone")}{" "}
+                  </span>
+                  <a
+                    className="underline"
+                    href={`tel:${LEGAL_OPERATOR.phone.replace(/\s/g, "")}`}
+                  >
+                    {LEGAL_OPERATOR.phone}
+                  </a>
+                </p>
+              )}
+            </section>
+          )}
           {sections.map((section, i) => (
             <section key={i} className="space-y-2">
               <h2 className="text-xl font-semibold">{section.h}</h2>
@@ -56,4 +96,14 @@ export async function LegalDocument({ page }: { page: Page }) {
       )}
     </article>
   );
+}
+
+function fillSection(section: LegalSection): LegalSection {
+  return {
+    h: fillLegalPlaceholders(section.h),
+    p: Array.isArray(section.p)
+      ? section.p.map(fillLegalPlaceholders)
+      : section.p && fillLegalPlaceholders(section.p),
+    items: section.items?.map(fillLegalPlaceholders),
+  };
 }

@@ -3,6 +3,9 @@ import * as WebBrowser from 'expo-web-browser';
 /** Public web app origin (the Next.js site), used for share links and web-only flows. */
 export const siteUrl = process.env.EXPO_PUBLIC_SITE_URL;
 
+/** Same address as SUPPORT_EMAIL in apps/web/src/lib/site-config.ts. */
+export const SUPPORT_EMAIL = 'contact@hallomada.de';
+
 /** Absolute French web URL for a path such as `/jobs/my-slug`. */
 export function webUrl(path: string) {
   return siteUrl ? `${siteUrl}/fr${path}` : undefined;

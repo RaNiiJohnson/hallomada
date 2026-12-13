@@ -8,7 +8,8 @@
       {
         "h": "1. Responsable du traitement",
         "p": [
-          "Le responsable du traitement de vos données sur Hallomada est : [À compléter : nom ou raison sociale, adresse postale, e-mail de contact].",
+          "Le responsable du traitement de vos données sur Hallomada est : {operatorName}, {operatorAddress}, e-mail : {supportEmail}.",
+          "Hallomada est exploité à titre privé. Aucun délégué à la protection des données n'est désigné, car la loi ne l'exige pas dans notre situation.",
           "Pour toute question sur vos données, écrivez-nous via la page Contact."
         ]
       },
@@ -75,7 +76,10 @@
       },
       {
         "h": "8. Transferts hors de l'Union européenne",
-        "p": "Certains de ces prestataires sont établis ou hébergent des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par une décision d'adéquation (EU-U.S. Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne. [À vérifier : région d'hébergement de chaque prestataire.]"
+        "p": [
+          "Certains de ces prestataires sont établis ou hébergent des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par une décision d'adéquation (EU-U.S. Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne. [À vérifier : région d'hébergement de chaque prestataire.]",
+          "Le développement et la maintenance technique de Hallomada sont assurés par un membre de l'équipe basé à Madagascar. Pour corriger des erreurs, assurer la sécurité et traiter vos demandes, il peut accéder depuis Madagascar aux données stockées sur nos systèmes. Madagascar ne bénéficie pas d'une décision d'adéquation de la Commission européenne : cet accès est encadré par les clauses contractuelles types de la Commission (art. 46, paragraphe 2, point c du RGPD), et il est limité à ce qui est nécessaire à ces tâches. Vous pouvez obtenir une copie de ces garanties en nous écrivant."
+        ]
       },
       {
         "h": "9. Cookies et mesure d'audience",
@@ -99,7 +103,7 @@
         "p": [
           "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité et d'opposition, ainsi que du droit de retirer votre consentement à tout moment. Pour les exercer, écrivez-nous via la page Contact.",
           "Vous pouvez supprimer vous-même votre compte à tout moment, sur le site comme dans l'application : la page « Supprimer mon compte » explique la marche à suivre et ce qui est effacé.",
-          "Vous pouvez aussi introduire une réclamation auprès d'une autorité de protection des données, par exemple celle du Land où vous résidez ou celle compétente pour Hallomada : [À compléter]."
+          "Vous pouvez aussi introduire une réclamation auprès d'une autorité de protection des données, notamment celle de votre lieu de résidence ou celle du Land où réside l'exploitant."
         ]
       },
       {
@@ -112,43 +116,122 @@
     "title": "Conditions générales d'utilisation",
     "sections": [
       {
-        "h": "Objet",
-        "p": "Hallomada est une plateforme d'échange et d'entraide pour la communauté malgache en Allemagne."
+        "h": "1. Objet et exploitant",
+        "p": [
+          "Ces conditions générales d'utilisation (CGU) s'appliquent au site hallomada.de et à l'application mobile Hallomada.",
+          "Hallomada est une plateforme d'échange et d'entraide pour la communauté malgache en Allemagne. Elle est exploitée à titre privé par {operatorName}, {operatorAddress} (voir les mentions légales). Contact : {supportEmail}."
+        ]
       },
       {
-        "h": "Contenus publiés",
-        "p": "Vous êtes responsable de ce que vous publiez. Les contenus illicites, trompeurs ou abusifs peuvent être signalés et retirés."
+        "h": "2. Compte",
+        "items": [
+          "Vous devez avoir au moins 18 ans pour créer un compte.",
+          "Les informations de votre compte doivent être exactes. Une seule personne par compte, et un seul compte par personne.",
+          "Gardez votre mot de passe secret : vous êtes responsable de ce qui est fait depuis votre compte. Prévenez-nous si vous pensez qu'il a été piraté.",
+          "En créant un compte, vous acceptez ces CGU. La politique de confidentialité explique comment vos données sont traitées."
+        ]
       },
       {
-        "h": "Offres et logements",
-        "p": "Hallomada ne vérifie pas chaque annonce et n'est pas partie aux échanges entre utilisateurs. Soyez vigilant et ne versez jamais d'argent avant d'avoir vérifié une offre."
+        "h": "3. Le service",
+        "p": [
+          "Hallomada est gratuit. Il permet de rejoindre des communautés, de publier et commenter, d'échanger des messages, de publier ou consulter des offres d'emploi, des annonces immobilières et des pages prestataires, de postuler et d'envoyer un dossier de location.",
+          "Nous faisons de notre mieux pour que le service fonctionne, sans garantir une disponibilité permanente. Nous pouvons faire évoluer, limiter ou arrêter des fonctionnalités.",
+          "Des fonctions payantes (Premium) pourront être proposées. Leurs conditions (prix, durée, renouvellement, résiliation, droit de rétractation) vous seront présentées avant tout paiement et compléteront ces CGU."
+        ]
       },
       {
-        "h": "Suspension",
-        "p": "Les comptes qui ne respectent pas ces règles peuvent être limités ou suspendus."
+        "h": "4. Règles de publication",
+        "p": "Vous êtes responsable de ce que vous publiez. Sont notamment interdits :",
+        "items": [
+          "les contenus illicites, notamment haineux, menaçants ou diffamatoires, et ceux qui portent atteinte aux droits d'autrui (droit d'auteur, droit à l'image, vie privée) ;",
+          "le harcèlement, les insultes et l'intimidation ;",
+          "les arnaques, fausses annonces, demandes d'argent abusives et tentatives d'hameçonnage ;",
+          "le spam, la publicité non sollicitée et les publications répétées ;",
+          "les annonces de logement et offres d'emploi discriminatoires (origine, sexe, religion, handicap, âge, orientation sexuelle…), interdites par la loi allemande sur l'égalité de traitement (AGG) ;",
+          "la publication des données personnelles d'une autre personne sans son accord ;",
+          "les contenus sexuels explicites, violents ou dangereux, et les fausses informations manifestes ;",
+          "l'usurpation d'identité, les faux comptes et le contournement d'une suspension ;",
+          "la collecte automatisée de données (scraping) et toute tentative de perturber le service."
+        ]
+      },
+      {
+        "h": "5. Vos contenus",
+        "p": [
+          "Vous restez propriétaire de vos contenus. Vous accordez à Hallomada, gratuitement et sans exclusivité, le droit de les stocker, de les afficher, de les adapter au format du site et de l'application et de les traduire automatiquement à la demande d'un lecteur, dans le seul but de faire fonctionner le service.",
+          "Ce droit prend fin quand vous supprimez le contenu ou votre compte, sauf pour les copies déjà transmises à d'autres personnes (par exemple une candidature envoyée). Vous garantissez avoir les droits nécessaires sur ce que vous publiez (textes, photos, documents)."
+        ]
+      },
+      {
+        "h": "6. Offres d'emploi, logements et prestataires",
+        "p": [
+          "Hallomada met les membres en relation, mais n'est pas partie aux contrats qu'ils concluent entre eux (bail, contrat de travail, prestation).",
+          "Nous examinons les offres, annonces et pages prestataires avant leur publication, mais cet examen ne garantit ni leur exactitude ni le sérieux de leur auteur. Ne versez jamais d'argent et n'envoyez pas de documents sensibles avant d'avoir vérifié une offre, et signalez tout contenu suspect."
+        ]
+      },
+      {
+        "h": "7. Modération",
+        "p": "Pour faire respecter ces règles et la loi, nous procédons ainsi :",
+        "items": [
+          "Examen avant publication : un administrateur examine chaque offre d'emploi, annonce immobilière et page prestataire avant sa publication, et de nouveau après certaines modifications.",
+          "Signalements : le bouton « Signaler » permet de signaler une publication, une offre, une annonce, une page prestataire ou une communauté. Toute personne, même sans compte, peut aussi signaler un contenu illicite par e-mail à {supportEmail}, en indiquant le lien du contenu, la raison pour laquelle il est illicite, son nom et son adresse e-mail, et en déclarant agir de bonne foi.",
+          "Décisions humaines : les signalements et les examens sont traités par les administrateurs de Hallomada. Aucun contenu n'est retiré par une décision automatique. Des limites automatiques (nombre de publications, de messages ou d'envois par période) s'appliquent à tous pour prévenir le spam.",
+          "Communautés : les administrateurs d'une communauté peuvent fixer des règles propres à celle-ci, dans le respect de ces CGU.",
+          "Mesures possibles : refus ou retrait d'un contenu, limitation de sa visibilité, limitation du nombre de publications, suspension temporaire ou définitive du compte. La mesure est proportionnée à la gravité et à la répétition des faits. En cas d'urgence ou d'infraction grave, nous pouvons agir sans avertissement.",
+          "Motif et contestation : nous vous informons de toute mesure qui vous concerne et de son motif. Vous pouvez la contester en écrivant à {supportEmail} : nous réexaminons alors la décision. Vous pouvez aussi saisir un organisme de règlement extrajudiciaire des litiges certifié (article 21 du DSA) ou les tribunaux.",
+          "Infractions graves : si nous apprenons qu'une infraction pénale menace la vie ou la sécurité d'une personne, nous en informons les autorités (article 18 du DSA)."
+        ]
+      },
+      {
+        "h": "8. Responsabilité",
+        "p": [
+          "Nous sommes responsables sans limite en cas de faute intentionnelle ou de négligence grave, et en cas d'atteinte à la vie, au corps ou à la santé. En cas de négligence légère, nous ne répondons que de la violation d'une obligation essentielle au fonctionnement du service, et dans la limite du dommage prévisible.",
+          "Nous ne sommes pas responsables des contenus publiés par les membres ni des contrats conclus entre eux, sauf si nous ne retirons pas rapidement un contenu illicite qui nous a été signalé."
+        ]
+      },
+      {
+        "h": "9. Fin du compte",
+        "p": "Vous pouvez supprimer votre compte à tout moment (voir « Supprimer mon compte »). Nous pouvons fermer un compte en vous prévenant par e-mail deux semaines à l'avance, ou immédiatement pour un motif grave, notamment en cas de violation grave ou répétée de ces CGU."
+      },
+      {
+        "h": "10. Modification des CGU",
+        "p": "Nous pouvons modifier ces CGU, par exemple pour une nouvelle fonctionnalité ou un changement de la loi. Nous vous prévenons au moins quatre semaines à l'avance, par e-mail ou sur le site. Pour un changement qui touche vos droits de façon importante, nous vous demandons votre accord ; si vous refusez, vous pouvez supprimer votre compte."
+      },
+      {
+        "h": "11. Droit applicable et langue",
+        "p": "Ces CGU sont soumises au droit allemand. Si vous êtes consommateur, vous gardez la protection des règles impératives du pays où vous résidez habituellement. Elles existent en allemand, en français et en anglais ; en cas de différence, la version allemande fait foi."
       }
     ]
   },
   "notice": {
-    "title": "Mentions légales",
+    "title": "Mentions légales (Impressum)",
+    "operator": {
+      "h": "Informations selon le § 5 DDG",
+      "intro": "Hallomada est exploité à titre privé par :",
+      "email": "E-mail :",
+      "phone": "Téléphone :"
+    },
     "sections": [
       {
-        "h": "Éditeur du site",
-        "p": "Nom : [À compléter]. Adresse : [À compléter]. Pays : [À compléter]."
+        "h": "Point de contact (DSA)",
+        "p": "Point de contact unique pour les autorités des États membres, la Commission européenne et les utilisateurs, au sens des articles 11 et 12 du règlement (UE) 2022/2065 sur les services numériques (DSA) : {supportEmail}. Vous pouvez nous écrire en allemand, en français ou en anglais."
       },
       {
-        "h": "Contact",
-        "p": "Voir la page Contact."
+        "h": "Signaler un contenu illicite",
+        "p": "Utilisez le bouton « Signaler » présent sur chaque publication. Sans compte, écrivez à {supportEmail} en indiquant le lien du contenu, la raison pour laquelle il vous paraît illicite, votre nom et votre adresse e-mail, et en déclarant que votre signalement est fait de bonne foi."
       },
       {
-        "h": "Hébergement",
-        "p": "[À compléter]"
+        "h": "Contenus des membres",
+        "p": "Les publications, offres, annonces et pages prestataires sont rédigées par les membres, qui en sont responsables. Dès que nous avons connaissance d'un contenu illicite, nous le retirons rapidement."
+      },
+      {
+        "h": "Règlement des litiges de consommation",
+        "p": "Nous ne sommes ni obligés ni disposés à participer à une procédure de règlement des litiges devant un organisme de conciliation des consommateurs (§ 36 VSBG)."
       }
     ]
   },
   "contact": {
     "title": "Contact et support",
-    "intro": "Une question, un problème ou un signalement ? Écrivez-nous. Pour signaler un contenu, utilisez de préférence le bouton de signalement présent sur chaque publication.",
+    "intro": "Une question, un problème ou un signalement ? Écrivez-nous. Pour signaler un contenu, utilisez de préférence le bouton « Signaler » présent sur chaque publication. Sans compte, indiquez dans votre e-mail le lien du contenu et la raison pour laquelle il vous paraît illicite.",
     "emailLabel": "E-mail de support",
     "responseTime": "Nous répondons dès que possible, sans délai garanti pendant la phase bêta."
   },

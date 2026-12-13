@@ -8,7 +8,8 @@
       {
         "h": "1. Verantwortlicher",
         "p": [
-          "Verantwortlich für die Verarbeitung Ihrer Daten auf Hallomada ist: [Zu ergänzen: Name bzw. Firma, Anschrift, Kontakt-E-Mail].",
+          "Verantwortlich für die Verarbeitung Ihrer Daten auf Hallomada ist: {operatorName}, {operatorAddress}, E-Mail: {supportEmail}.",
+          "Hallomada wird privat betrieben. Ein Datenschutzbeauftragter ist nicht benannt, da dies in unserer Situation gesetzlich nicht vorgeschrieben ist.",
           "Bei Fragen zu Ihren Daten schreiben Sie uns über die Kontaktseite."
         ]
       },
@@ -75,7 +76,10 @@
       },
       {
         "h": "8. Übermittlung in Drittländer",
-        "p": "Einige dieser Dienstleister haben ihren Sitz oder speichern Daten außerhalb der Europäischen Union, insbesondere in den USA. Grundlage ist ein Angemessenheitsbeschluss (EU-U.S. Data Privacy Framework) oder die Standardvertragsklauseln der Europäischen Kommission. [Zu prüfen: Speicherregion jedes Dienstleisters.]"
+        "p": [
+          "Einige dieser Dienstleister haben ihren Sitz oder speichern Daten außerhalb der Europäischen Union, insbesondere in den USA. Grundlage ist ein Angemessenheitsbeschluss (EU-U.S. Data Privacy Framework) oder die Standardvertragsklauseln der Europäischen Kommission. [Zu prüfen: Speicherregion jedes Dienstleisters.]",
+          "Die Entwicklung und technische Wartung von Hallomada übernimmt ein Teammitglied mit Sitz in Madagaskar. Um Fehler zu beheben, die Sicherheit zu gewährleisten und Ihre Anfragen zu bearbeiten, kann es von Madagaskar aus auf die in unseren Systemen gespeicherten Daten zugreifen. Für Madagaskar besteht kein Angemessenheitsbeschluss der Europäischen Kommission. Dieser Zugriff ist durch die Standardvertragsklauseln der Kommission abgesichert (Art. 46 Abs. 2 lit. c DSGVO) und auf das für diese Aufgaben Erforderliche beschränkt. Eine Kopie dieser Garantien erhalten Sie auf Anfrage."
+        ]
       },
       {
         "h": "9. Cookies und Reichweitenmessung",
@@ -99,7 +103,7 @@
         "p": [
           "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine Einwilligung jederzeit zu widerrufen. Schreiben Sie uns dazu über die Kontaktseite.",
           "Sie können Ihr Konto jederzeit selbst löschen, auf der Website oder in der App: Die Seite „Mein Konto löschen“ erklärt, wie das geht und was gelöscht wird.",
-          "Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, etwa bei der Behörde Ihres Bundeslandes oder der für Hallomada zuständigen Behörde: [Zu ergänzen]."
+          "Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere bei der Behörde Ihres Wohnorts oder des Bundeslandes, in dem der Betreiber wohnt."
         ]
       },
       {
@@ -112,43 +116,122 @@
     "title": "Nutzungsbedingungen",
     "sections": [
       {
-        "h": "Zweck",
-        "p": "Hallomada ist eine Plattform für Austausch und gegenseitige Hilfe der madagassischen Community in Deutschland."
+        "h": "1. Gegenstand und Anbieter",
+        "p": [
+          "Diese Nutzungsbedingungen gelten für die Website hallomada.de und die mobile App Hallomada.",
+          "Hallomada ist eine Plattform für Austausch und gegenseitige Hilfe der madagassischen Community in Deutschland. Sie wird privat betrieben von {operatorName}, {operatorAddress} (siehe Impressum). Kontakt: {supportEmail}."
+        ]
       },
       {
-        "h": "Veröffentlichte Inhalte",
-        "p": "Sie sind für Ihre Inhalte verantwortlich. Rechtswidrige, irreführende oder missbräuchliche Inhalte können gemeldet und entfernt werden."
+        "h": "2. Konto",
+        "items": [
+          "Für ein Konto müssen Sie mindestens 18 Jahre alt sein.",
+          "Die Angaben in Ihrem Konto müssen richtig sein. Ein Konto gehört genau einer Person, und jede Person darf nur ein Konto haben.",
+          "Halten Sie Ihr Passwort geheim: Sie sind für alles verantwortlich, was über Ihr Konto geschieht. Informieren Sie uns, wenn Sie glauben, dass es gehackt wurde.",
+          "Mit der Registrierung akzeptieren Sie diese Nutzungsbedingungen. Die Datenschutzerklärung erläutert, wie Ihre Daten verarbeitet werden."
+        ]
       },
       {
-        "h": "Jobs und Wohnungen",
-        "p": "Hallomada prüft nicht jede Anzeige und ist nicht Partei des Austauschs zwischen Nutzern. Seien Sie wachsam und überweisen Sie nie Geld, bevor Sie ein Angebot geprüft haben."
+        "h": "3. Der Dienst",
+        "p": [
+          "Hallomada ist kostenlos. Sie können Communities beitreten, Beiträge veröffentlichen und kommentieren, Nachrichten austauschen, Stellenangebote, Immobilieninserate und Anbieterseiten veröffentlichen oder ansehen, sich bewerben und eine Bewerbungsmappe für Wohnungen senden.",
+          "Wir bemühen uns um einen funktionierenden Dienst, garantieren aber keine ständige Verfügbarkeit. Wir können Funktionen weiterentwickeln, einschränken oder einstellen.",
+          "Kostenpflichtige Funktionen (Premium) können angeboten werden. Deren Bedingungen (Preis, Laufzeit, Verlängerung, Kündigung, Widerrufsrecht) werden Ihnen vor jeder Zahlung angezeigt und ergänzen diese Nutzungsbedingungen."
+        ]
       },
       {
-        "h": "Sperrung",
-        "p": "Konten, die diese Regeln nicht einhalten, können eingeschränkt oder gesperrt werden."
+        "h": "4. Regeln für Inhalte",
+        "p": "Sie sind für Ihre Inhalte verantwortlich. Verboten sind insbesondere:",
+        "items": [
+          "rechtswidrige Inhalte, insbesondere Hass, Drohungen oder Verleumdungen, sowie Inhalte, die Rechte anderer verletzen (Urheberrecht, Recht am eigenen Bild, Privatsphäre);",
+          "Belästigung, Beleidigung und Einschüchterung;",
+          "Betrug, Fake-Inserate, unseriöse Geldforderungen und Phishing;",
+          "Spam, unerwünschte Werbung und wiederholte Beiträge;",
+          "diskriminierende Wohnungsinserate und Stellenangebote (ethnische Herkunft, Geschlecht, Religion, Behinderung, Alter, sexuelle Identität …), die nach dem Allgemeinen Gleichbehandlungsgesetz (AGG) verboten sind;",
+          "die Veröffentlichung personenbezogener Daten anderer ohne deren Zustimmung;",
+          "sexuell explizite, gewaltverherrlichende oder gefährliche Inhalte sowie offensichtliche Falschinformationen;",
+          "Identitätsmissbrauch, Fake-Konten und die Umgehung einer Sperre;",
+          "automatisiertes Auslesen von Daten (Scraping) und jeder Versuch, den Dienst zu stören."
+        ]
+      },
+      {
+        "h": "5. Ihre Inhalte",
+        "p": [
+          "Ihre Inhalte bleiben Ihre Inhalte. Sie räumen Hallomada unentgeltlich ein einfaches Recht ein, sie zu speichern, anzuzeigen, an das Format von Website und App anzupassen und auf Wunsch einer Leserin oder eines Lesers automatisch zu übersetzen, ausschließlich um den Dienst zu betreiben.",
+          "Dieses Recht endet, wenn Sie den Inhalt oder Ihr Konto löschen, außer für Kopien, die bereits an andere übermittelt wurden (zum Beispiel eine gesendete Bewerbung). Sie versichern, die nötigen Rechte an Ihren Inhalten (Texte, Fotos, Dokumente) zu haben."
+        ]
+      },
+      {
+        "h": "6. Stellenangebote, Wohnungen und Anbieter",
+        "p": [
+          "Hallomada bringt Mitglieder zusammen, ist aber nicht Partei der Verträge, die sie miteinander schließen (Mietvertrag, Arbeitsvertrag, Dienstleistung).",
+          "Wir prüfen Stellenangebote, Inserate und Anbieterseiten vor der Veröffentlichung. Diese Prüfung garantiert weder ihre Richtigkeit noch die Seriosität der Verfasser. Zahlen Sie niemals Geld und senden Sie keine sensiblen Dokumente, bevor Sie ein Angebot überprüft haben, und melden Sie verdächtige Inhalte."
+        ]
+      },
+      {
+        "h": "7. Moderation",
+        "p": "Um diese Regeln und das Gesetz durchzusetzen, gehen wir so vor:",
+        "items": [
+          "Prüfung vor Veröffentlichung: Eine Administratorin oder ein Administrator prüft jedes Stellenangebot, jedes Immobilieninserat und jede Anbieterseite vor der Veröffentlichung und nach bestimmten Änderungen erneut.",
+          "Meldungen: Mit dem Button „Melden“ können Sie Beiträge, Stellenangebote, Inserate, Anbieterseiten und Communities melden. Jede Person, auch ohne Konto, kann rechtswidrige Inhalte zudem per E-Mail an {supportEmail} melden und nennt dabei den Link zum Inhalt, den Grund, warum er rechtswidrig ist, ihren Namen und ihre E-Mail-Adresse sowie die Erklärung, in gutem Glauben zu handeln.",
+          "Menschliche Entscheidungen: Meldungen und Prüfungen bearbeiten die Administratorinnen und Administratoren von Hallomada. Kein Inhalt wird durch eine automatisierte Entscheidung entfernt. Automatische Grenzen (Anzahl der Beiträge, Nachrichten oder Uploads pro Zeitraum) gelten für alle, um Spam zu verhindern.",
+          "Communities: Die Administratorinnen und Administratoren einer Community können im Rahmen dieser Nutzungsbedingungen eigene Regeln festlegen.",
+          "Mögliche Maßnahmen: Ablehnung oder Entfernung eines Inhalts, Einschränkung seiner Sichtbarkeit, Begrenzung der Veröffentlichungen, vorübergehende oder dauerhafte Sperrung des Kontos. Die Maßnahme richtet sich nach Schwere und Wiederholung des Verstoßes. In dringenden Fällen oder bei schweren Verstößen können wir ohne Vorwarnung handeln.",
+          "Begründung und Beschwerde: Wir informieren Sie über jede Maßnahme, die Sie betrifft, und über ihren Grund. Sie können ihr per E-Mail an {supportEmail} widersprechen; wir prüfen die Entscheidung dann erneut. Sie können sich auch an eine zertifizierte außergerichtliche Streitbeilegungsstelle (Art. 21 DSA) oder an die Gerichte wenden.",
+          "Schwere Straftaten: Erfahren wir von einer Straftat, die das Leben oder die Sicherheit von Personen bedroht, informieren wir die Behörden (Art. 18 DSA)."
+        ]
+      },
+      {
+        "h": "8. Haftung",
+        "p": [
+          "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leichter Fahrlässigkeit haften wir nur für die Verletzung einer wesentlichen Pflicht, deren Erfüllung den Betrieb des Dienstes erst ermöglicht, und begrenzt auf den vorhersehbaren Schaden.",
+          "Für Inhalte der Mitglieder und für Verträge zwischen ihnen haften wir nicht, es sei denn, wir entfernen einen uns gemeldeten rechtswidrigen Inhalt nicht zügig."
+        ]
+      },
+      {
+        "h": "9. Ende des Kontos",
+        "p": "Sie können Ihr Konto jederzeit löschen (siehe „Mein Konto löschen“). Wir können ein Konto mit einer Frist von zwei Wochen per E-Mail kündigen oder aus wichtigem Grund sofort, insbesondere bei schweren oder wiederholten Verstößen gegen diese Nutzungsbedingungen."
+      },
+      {
+        "h": "10. Änderungen",
+        "p": "Wir können diese Nutzungsbedingungen ändern, zum Beispiel bei einer neuen Funktion oder einer Gesetzesänderung. Wir informieren Sie mindestens vier Wochen vorher per E-Mail oder auf der Website. Bei Änderungen, die Ihre Rechte wesentlich berühren, bitten wir Sie um Ihre Zustimmung; lehnen Sie ab, können Sie Ihr Konto löschen."
+      },
+      {
+        "h": "11. Anwendbares Recht und Sprache",
+        "p": "Es gilt deutsches Recht. Als Verbraucherin oder Verbraucher behalten Sie den Schutz der zwingenden Vorschriften des Staates, in dem Sie Ihren gewöhnlichen Aufenthalt haben. Diese Nutzungsbedingungen gibt es auf Deutsch, Französisch und Englisch; bei Abweichungen ist die deutsche Fassung maßgeblich."
       }
     ]
   },
   "notice": {
     "title": "Impressum",
+    "operator": {
+      "h": "Angaben gemäß § 5 DDG",
+      "intro": "Hallomada wird privat betrieben von:",
+      "email": "E-Mail:",
+      "phone": "Telefon:"
+    },
     "sections": [
       {
-        "h": "Anbieter der Seite",
-        "p": "Name: [Noch zu ergänzen]. Anschrift: [Noch zu ergänzen]. Land: [Noch zu ergänzen]."
+        "h": "Kontaktstelle (DSA)",
+        "p": "Zentrale Kontaktstelle für Behörden der Mitgliedstaaten, die Europäische Kommission und Nutzerinnen und Nutzer nach Art. 11 und 12 der Verordnung (EU) 2022/2065 über digitale Dienste (DSA): {supportEmail}. Sie können uns auf Deutsch, Französisch oder Englisch schreiben."
       },
       {
-        "h": "Kontakt",
-        "p": "Siehe Kontaktseite."
+        "h": "Rechtswidrige Inhalte melden",
+        "p": "Nutzen Sie den Button „Melden“ bei jeder Veröffentlichung. Ohne Konto schreiben Sie an {supportEmail} und nennen den Link zum Inhalt, den Grund, warum er Ihrer Ansicht nach rechtswidrig ist, Ihren Namen und Ihre E-Mail-Adresse sowie die Erklärung, dass Sie die Meldung in gutem Glauben machen."
       },
       {
-        "h": "Hosting",
-        "p": "[Noch zu ergänzen]"
+        "h": "Inhalte der Mitglieder",
+        "p": "Beiträge, Stellenangebote, Inserate und Anbieterseiten werden von den Mitgliedern verfasst, die dafür verantwortlich sind. Sobald wir von einem rechtswidrigen Inhalt Kenntnis erhalten, entfernen wir ihn zügig."
+      },
+      {
+        "h": "Verbraucherstreitbeilegung",
+        "p": "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG)."
       }
     ]
   },
   "contact": {
     "title": "Kontakt und Support",
-    "intro": "Eine Frage, ein Problem oder eine Meldung? Schreiben Sie uns. Zum Melden von Inhalten nutzen Sie bitte bevorzugt den Melden-Button bei jeder Veröffentlichung.",
+    "intro": "Eine Frage, ein Problem oder eine Meldung? Schreiben Sie uns. Zum Melden von Inhalten nutzen Sie bitte bevorzugt den Button „Melden“ bei jeder Veröffentlichung. Ohne Konto nennen Sie in Ihrer E-Mail den Link zum Inhalt und den Grund, warum er Ihrer Ansicht nach rechtswidrig ist.",
     "emailLabel": "Support-E-Mail",
     "responseTime": "Wir antworten so schnell wie möglich, ohne garantierte Frist während der Beta."
   },

@@ -108,6 +108,7 @@ describe("founder badge", () => {
     await t.mutation(api.publicationModeration.decide, {
       resource: { type: "job", id: jobId },
       decision: "rejected",
+      rejection: { reason: "spam" },
     });
     await expect(founder("job-author")).resolves.toBeNull();
   });

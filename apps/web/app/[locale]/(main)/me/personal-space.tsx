@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { NotificationRejection } from "@/components/notification-rejection";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTimeTranslations } from "@/hooks/use-time-translations";
@@ -460,6 +461,7 @@ function NotificationsPanel() {
                     },
                   )}
                 </span>
+                <NotificationRejection notification={notification} />
                 <span className="mt-1 block text-xs text-muted-foreground">
                   {getRelativeTime(notification._creationTime, timeT)}
                 </span>

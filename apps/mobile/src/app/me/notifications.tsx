@@ -7,6 +7,8 @@ import { Pressable } from 'react-native';
 import { ListRow } from '@/components/list-row';
 import { PaginatedList } from '@/components/paginated-list';
 import { ThemedText } from '@/components/themed-text';
+import { rejectionReasonLabels } from '@/lib/rejection-reasons';
+import { SUPPORT_EMAIL } from '@/lib/web';
 import { openWebPath } from '@/lib/routes';
 import { timeAgo } from '@/lib/time';
 
@@ -39,6 +41,18 @@ export function notificationText(notification: Doc<'notifications'>) {
   return (messages[notification.type] ?? 'Nouvelle activité')
     .replace('{name}', notification.fromUserName ?? 'Quelqu’un')
     .replace('{title}', notification.message ?? 'Votre annonce');
+}
+
+/** Why a publication was refused, and how to contest it (DSA Art. 17). */
+function rejectionText(notification: Doc<'notifications'>) {
+  if (!notification.rejectionReason) return undefined;
+  return [
+    `Motif : ${rejectionReasonLabels[notification.rejectionReason]}`,
+    notification.rejectionNote,
+    `Pour contester cette décision, écrivez à ${SUPPORT_EMAIL}.`,
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 function notificationPath(notification: Doc<'notifications'>) {
@@ -80,6 +94,8 @@ export default function NotificationsScreen() {
         renderItem={(notification) => (
           <ListRow
             title={notificationText(notification)}
+            subtitle={rejectionText(notification)}
+            subtitleLines={0}
             meta={timeAgo(notification._creationTime)}
             highlighted={!notification.read}
             onPress={() => {

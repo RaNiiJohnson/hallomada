@@ -21,12 +21,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAuthRequiredAction } from "@/hooks/use-auth-required-action";
 import { useRouter } from "@/i18n/navigation";
 import { getAuthHref, getCurrentReturnTo } from "@/lib/auth-return-to";
+import { SUPPORT_EMAIL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { api } from "@convex/_generated/api";
 import type { Id } from "@convex/_generated/dataModel";
 import { useQuery } from "convex-helpers/react/cache";
 import { useConvexAuth, useMutation } from "convex/react";
-import { Flag, Loader2 } from "lucide-react";
+import { Flag, Loader2, LogIn, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -66,7 +67,7 @@ export function ReportDialog({
   showLabel = true,
 }: ReportDialogProps) {
   const t = useTranslations("reports.dialog");
-  const { isAuthenticated } = useConvexAuth();
+  const { isAuthenticated, isLoading } = useConvexAuth();
   const currentUser = useQuery(api.auth.auth.getCurrentUser);
   const requireAuthentication = useAuthRequiredAction();
   const router = useRouter();
@@ -76,13 +77,23 @@ export function ReportDialog({
   const [details, setDetails] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [reported, setReported] = useState(false);
-  const isAuthLoading = isAuthenticated && currentUser === undefined;
+  const isAuthLoading =
+    isLoading || (isAuthenticated && currentUser === undefined);
   const canReport = isAuthenticated && currentUser?.emailVerified === true;
 
   const requireEmailVerification = () => {
     router.push(
       getAuthHref("/verify-email", getCurrentReturnTo(window.location)),
     );
+  };
+
+  // Visitors without an account report by email (DSA art. 16), so the mail
+  // arrives prefilled with the page link and the details a notice needs.
+  const reportByEmail = () => {
+    const subject = t("guest.emailSubject");
+    const body = t("guest.emailBody", { url: window.location.href });
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setOpen(false);
   };
 
   const submit = async () => {
@@ -114,11 +125,7 @@ export function ReportDialog({
       disabled={reported || isAuthLoading}
       className={cn("gap-2", className)}
       onClick={
-        !isAuthenticated
-          ? requireAuthentication
-          : canReport
-            ? undefined
-            : requireEmailVerification
+        !isAuthenticated || canReport ? undefined : requireEmailVerification
       }
       aria-label={reported ? t("reported") : t("trigger")}
     >
@@ -126,6 +133,42 @@ export function ReportDialog({
       {showLabel ? <span>{reported ? t("reported") : t("trigger")}</span> : null}
     </Button>
   );
+
+  if (!isAuthenticated && !isAuthLoading) {
+    return (
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger asChild>{trigger}</DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("title")}</DialogTitle>
+            <DialogDescription>{t("guest.description")}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              className="gap-2"
+              onClick={reportByEmail}
+            >
+              <Mail className="size-4" />
+              {t("guest.email")}
+            </Button>
+            <Button
+              type="button"
+              className="gap-2"
+              onClick={(event) => {
+                setOpen(false);
+                requireAuthentication(event);
+              }}
+            >
+              <LogIn className="size-4" />
+              {t("guest.login")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    );
+  }
 
   if (!canReport) return trigger;
 

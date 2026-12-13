@@ -28,5 +28,18 @@
     "provider_pending_review": "Nouvelle page prestataire « {title} » soumise par {name}",
     "job_contact_bounced": "L’e-mail de contact de votre offre « {title} » ne fonctionne pas : les candidatures ne vous parviennent pas. Modifiez-le.",
     "rental_file_received": "{name} vous a envoyé son dossier de location pour « {title} »"
+  },
+  "rejection": {
+    "reason": "Motif : {reason}",
+    "appeal": "Pour contester cette décision, écrivez à {email}.",
+    "reasons": {
+      "incomplete": "Informations manquantes ou insuffisantes",
+      "misleading": "Contenu trompeur ou inexact",
+      "discriminatory": "Contenu discriminatoire",
+      "prohibited": "Contenu illégal ou interdit par les conditions d’utilisation",
+      "spam": "Doublon ou spam",
+      "off_topic": "Hors sujet pour Hallomada",
+      "other": "Autre motif"
+    }
   }
 }

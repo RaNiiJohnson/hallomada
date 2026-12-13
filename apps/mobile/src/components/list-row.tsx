@@ -9,6 +9,7 @@ import { useTheme } from '@/hooks/use-theme';
 export function ListRow({
   title,
   subtitle,
+  subtitleLines = 2,
   meta,
   highlighted,
   icon,
@@ -18,6 +19,8 @@ export function ListRow({
 }: {
   title: string;
   subtitle?: string;
+  /** Lines shown before the subtitle is cut; 0 shows it all. */
+  subtitleLines?: number;
   meta?: string;
   highlighted?: boolean;
   icon?: IconName;
@@ -52,7 +55,7 @@ export function ListRow({
           {title}
         </ThemedText>
         {subtitle ? (
-          <ThemedText type="small" themeColor="textSecondary" numberOfLines={2}>
+          <ThemedText type="small" themeColor="textSecondary" numberOfLines={subtitleLines}>
             {subtitle}
           </ThemedText>
         ) : null}

@@ -28,5 +28,18 @@
     "provider_pending_review": "New provider page “{title}” submitted by {name}",
     "job_contact_bounced": "The contact email of your job “{title}” doesn’t work, so applications aren’t reaching you. Please update it.",
     "rental_file_received": "{name} sent you their rental dossier for “{title}”"
+  },
+  "rejection": {
+    "reason": "Reason: {reason}",
+    "appeal": "To contest this decision, write to {email}.",
+    "reasons": {
+      "incomplete": "Missing or insufficient information",
+      "misleading": "Misleading or inaccurate content",
+      "discriminatory": "Discriminatory content",
+      "prohibited": "Illegal content or content prohibited by the terms of use",
+      "spam": "Duplicate or spam",
+      "off_topic": "Not relevant to Hallomada",
+      "other": "Other reason"
+    }
   }
 }
