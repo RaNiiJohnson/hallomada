@@ -143,9 +143,6 @@ export function ReportDialog({
             <DialogTitle>{t("title")}</DialogTitle>
             <DialogDescription>{t("guest.description")}</DialogDescription>
           </DialogHeader>
-          <p className="text-sm text-muted-foreground">
-            {t("guest.emailHint", { email: SUPPORT_EMAIL })}
-          </p>
           <DialogFooter>
             <Button
               type="button"
