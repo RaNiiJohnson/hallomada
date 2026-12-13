@@ -16,6 +16,13 @@ describe("listing contact links", () => {
     });
   });
 
+  it("gives no email link for an address carrying mailto parameters", () => {
+    expect(
+      getListingContactLinks({ email: "owner@example.com?subject=Urgent&body=Click" })
+        .emailHref,
+    ).toBeNull();
+  });
+
   it("returns no action for legacy listings without contact details", () => {
     expect(getListingContactLinks(null)).toEqual({
       whatsappHref: null,

@@ -221,6 +221,15 @@ describe("Listings", () => {
       }),
     ).rejects.toThrow("Invalid contact email");
 
+    // Would prefill the visitor's mail through the mailto: link.
+    await expect(
+      t.mutation(api.listings.mutations.updateListing, {
+        listingId,
+        patch: {},
+        contact: { email: "owner@example.com?subject=Urgent&body=Click" },
+      }),
+    ).rejects.toThrow("Invalid contact email");
+
     await expect(
       t.mutation(api.listings.mutations.updateListing, {
         listingId,

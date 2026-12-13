@@ -9,6 +9,7 @@ import { ThemedView } from '@/components/themed-view';
 import { Colors, Spacing } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { backend } from '@/lib/backend';
+import '@/lib/web-alert';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -118,6 +119,15 @@ export default function RootLayout() {
             />
             <Stack.Screen name="me/profile" options={{ title: 'Mon profil' }} />
             <Stack.Screen name="me/dossier" options={{ title: 'Dossier de location' }} />
+            <Stack.Screen name="admin/index" options={{ title: 'Espace admin' }} />
+            <Stack.Screen name="admin/users" options={{ title: 'Membres' }} />
+            <Stack.Screen
+              name="admin/new-user"
+              options={{ title: 'Créer un compte', presentation: 'modal' }}
+            />
+            <Stack.Screen name="admin/moderation" options={{ title: 'Modération' }} />
+            <Stack.Screen name="admin/quotas" options={{ title: 'Quotas & fondateurs' }} />
+            <Stack.Screen name="admin/audit" options={{ title: 'Journal d’audit' }} />
           </Stack>
         </ConvexBetterAuthProvider>
       ) : (

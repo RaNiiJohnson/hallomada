@@ -1,5 +1,5 @@
 import { api } from '@convex/_generated/api';
-import { useConvexAuth, useMutation, useQuery } from 'convex/react';
+import { useAction, useConvex, useConvexAuth, useMutation, useQuery } from 'convex/react';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
@@ -17,8 +17,10 @@ import { OwnerPanel, ReceivedList } from '@/components/owner-panel';
 import { ReportButton } from '@/components/report-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { TranslateControl } from '@/components/translate-control';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useApplicationQuota } from '@/hooks/use-application-quota';
+import { freshTranslation, useContentTranslation } from '@/hooks/use-content-translation';
 import { useRecordView } from '@/hooks/use-record-view';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDate } from '@/lib/job-labels';
@@ -30,7 +32,7 @@ import {
   propertyTypeLabel,
 } from '@/lib/listing-labels';
 import { resendVerificationEmail } from '@/lib/verify-email';
-import { webUrl } from '@/lib/web';
+import { mailtoUrl, webUrl } from '@/lib/web';
 
 type Listing = NonNullable<
   ReturnType<typeof useQuery<typeof api.listings.queries.getListingWithContact>>
@@ -45,6 +47,17 @@ export default function ListingDetailScreen() {
   const [contactOpen, setContactOpen] = useState(false);
   const [now] = useState(() => Date.now());
   useRecordView(listing ? { type: 'listing', id: listing._id } : null);
+  const convex = useConvex();
+  const translateListing = useAction(api.listings.translate.translateListing);
+  const translation = useContentTranslation({
+    sourceKey: listing ? `${listing._id}:${listing.updatedAt}` : null,
+    translate: (language) => translateListing({ listingId: listing!._id, targetLanguage: language }),
+    loadCached: async (language) =>
+      freshTranslation(
+        await convex.query(api.listings.translate.getTranslation, { listingId: listing!._id, language }),
+        listing!.updatedAt,
+      ),
+  });
 
   if (listing === undefined) return <LoadingScreen />;
   if (listing === null) {
@@ -58,6 +71,9 @@ export default function ListingDetailScreen() {
 
   const isRent = listing.listingMode === 'rent';
   const isOwner = user?._id === listing.authorId;
+  const title = translation.data?.title ?? listing.title;
+  const description = translation.data?.description ?? listing.description;
+  const city = translation.data?.city ?? listing.city;
   const rentRows: [string, string][] = isRent
     ? ([
         ['Charges mensuelles', listing.charges !== undefined ? `${formatEuro(listing.charges)} /mois` : undefined],
@@ -101,11 +117,11 @@ export default function ListingDetailScreen() {
               <Badge label={listingModeLabel(listing.listingMode)} tone="solid" />
               {listing.status === 'closed' ? <Badge label="Clôturée" icon="lock-closed-outline" /> : null}
             </View>
-            <ThemedText style={styles.title}>{listing.title}</ThemedText>
+            <ThemedText style={styles.title}>{title}</ThemedText>
             <View style={styles.meta}>
               <Icon name="location-outline" size={16} themeColor="textSecondary" />
               <ThemedText type="small" themeColor="textSecondary" style={styles.flex}>
-                {placeLabel(listing)}
+                {placeLabel({ neighborhood: listing.neighborhood, city })}
               </ThemedText>
             </View>
           </View>
@@ -164,7 +180,8 @@ export default function ListingDetailScreen() {
 
           <View style={styles.section}>
             <ThemedText style={styles.sectionTitle}>Description</ThemedText>
-            <ThemedText style={styles.body}>{listing.description}</ThemedText>
+            <ThemedText style={styles.body}>{description}</ThemedText>
+            <TranslateControl translation={translation} />
           </View>
 
           {listing.extras?.length ? (
@@ -290,7 +307,7 @@ function OwnerSection({ listing }: { listing: Listing }) {
           empty="Aucun dossier reçu pour le moment."
           closedHint="Accès retiré par le candidat ou expiré."
           rows={dossiers?.map((row) => {
-            const url = row.token ? webUrl(`/dossier/${row.token}`) : undefined;
+            const url = row.token ? webUrl(`/dossier/${encodeURIComponent(row.token)}`) : undefined;
             return {
               _id: row._id,
               name: row.candidateName,
@@ -358,8 +375,13 @@ function ContactSection({ listing }: { listing: Listing }) {
           onPress={() => Linking.openURL(`https://wa.me/${phone.replace(/\D/g, '')}`)}
         />
       ) : null}
-      {email ? (
-        <Button label="Envoyer un e-mail" icon="mail-outline" variant="outline" onPress={() => Linking.openURL(`mailto:${email}`)} />
+      {mailtoUrl(email) ? (
+        <Button
+          label="Envoyer un e-mail"
+          icon="mail-outline"
+          variant="outline"
+          onPress={() => Linking.openURL(mailtoUrl(email)!)}
+        />
       ) : null}
       {listing.contactAccessRequired ? (
         listing.contactVerificationRequired ? (

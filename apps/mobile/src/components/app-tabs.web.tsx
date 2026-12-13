@@ -7,6 +7,7 @@ import {
   type TabListProps,
 } from 'expo-router/ui';
 import { Pressable, type PressableProps, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from './icon';
 import { ThemedText } from './themed-text';
@@ -68,7 +69,8 @@ function TabButton({ children, isFocused, icon, ...props }: TabTriggerSlotProps 
         {...(props as PressableProps)}
         style={({ pressed }) => [styles.compactButton, pressed && styles.pressed]}>
         <Icon name={isFocused ? icon : (`${icon}-outline` as IconName)} size={22} color={color} />
-        <ThemedText numberOfLines={1} style={[styles.compactLabel, { color, fontWeight: isFocused ? 600 : 500 }]}>
+        {/* Same weight in both states: bold made "Communautés" overflow its column on 375px phones. */}
+        <ThemedText numberOfLines={1} style={[styles.compactLabel, { color }]}>
           {children}
         </ThemedText>
       </Pressable>
@@ -92,12 +94,16 @@ function TabButton({ children, isFocused, icon, ...props }: TabTriggerSlotProps 
 function CustomTabList(props: TabListProps) {
   const theme = useTheme();
   const compact = useCompact();
+  const insets = useSafeAreaInsets();
 
   if (compact) {
     return (
       <View
         {...props}
-        style={[styles.compactBar, { backgroundColor: theme.card, borderTopColor: theme.border }]}>
+        style={[
+          styles.compactBar,
+          { backgroundColor: theme.card, borderTopColor: theme.border, paddingBottom: Spacing.two + insets.bottom },
+        ]}>
         {props.children}
       </View>
     );
@@ -150,7 +156,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopWidth: StyleSheet.hairlineWidth,
     paddingTop: Spacing.one + 2,
-    paddingBottom: Spacing.two,
   },
   compactButton: {
     flex: 1,
@@ -159,5 +164,5 @@ const styles = StyleSheet.create({
     gap: 2,
     paddingVertical: Spacing.one,
   },
-  compactLabel: { fontSize: 11, lineHeight: 14 },
+  compactLabel: { fontSize: 11, lineHeight: 14, fontWeight: 500, letterSpacing: -0.1 },
 });

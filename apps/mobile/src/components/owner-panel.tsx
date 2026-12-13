@@ -14,6 +14,7 @@ import { ThemedText } from './themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { errorMessage } from '@/lib/errors';
+import { safeExternalUrl } from '@/lib/web';
 import { publicationStatusLabels } from '@/lib/status-labels';
 import { timeAgo } from '@/lib/time';
 
@@ -162,6 +163,9 @@ function ReceivedItem({ row, closedHint }: { row: ReceivedRow; closedHint: strin
   const router = useRouter();
   const theme = useTheme();
   const name = row.name ?? 'Candidat';
+  // CV and dossier links come from the backend; still only open http(s) ones.
+  const safeUrl = safeExternalUrl(row.link?.url);
+  const link = row.link && safeUrl ? { ...row.link, url: safeUrl } : null;
   const header: ReactNode = (
     <View style={styles.row}>
       <Avatar name={name} size={36} />
@@ -192,14 +196,14 @@ function ReceivedItem({ row, closedHint }: { row: ReceivedRow; closedHint: strin
           {row.message}
         </ThemedText>
       ) : null}
-      {row.link ? (
+      {link ? (
         <Button
-          label={row.link.label}
-          icon={row.link.icon}
+          label={link.label}
+          icon={link.icon}
           size="sm"
           variant="outline"
           style={styles.linkButton}
-          onPress={() => WebBrowser.openBrowserAsync(row.link!.url)}
+          onPress={() => WebBrowser.openBrowserAsync(link.url)}
         />
       ) : (
         <ThemedText type="caption" themeColor="textSecondary">

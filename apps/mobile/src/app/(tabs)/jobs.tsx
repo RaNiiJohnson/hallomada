@@ -6,7 +6,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { IconButton } from '@/components/button';
 import { JobCard } from '@/components/job-card';
 import { ScreenHeader } from '@/components/screen-header';
 import { SearchBar } from '@/components/search-bar';
@@ -74,15 +74,11 @@ export default function JobsScreen() {
       header={
         <ScreenHeader
           title="Emplois"
-          subtitle="Jobs, stages, au pair et formations en Allemagne">
+          subtitle="Jobs, stages, au pair et formations en Allemagne"
+          actions={<IconButton icon="add" tone="primary" label="Publier une offre" onPress={publish} />}>
           <View style={styles.filters}>
-            <View style={styles.searchRow}>
-              <View style={styles.flex}>
-                <SearchBar value={input} onChangeText={setInput} placeholder="Poste, entreprise, ville…" />
-              </View>
-              <Button label="Publier" icon="add" primary onPress={publish} />
-            </View>
-            <Segmented scroll options={typeOptions} value={type} onChange={setType} />
+            <SearchBar value={input} onChangeText={setInput} placeholder="Poste, entreprise, ville…" />
+            <Segmented scroll bleed options={typeOptions} value={type} onChange={setType} />
             <View style={styles.toolbar}>
               <FilterToggle open={showFilters} count={extraCount} onPress={() => setShowFilters((v) => !v)} />
               {isAuthenticated ? (
@@ -121,7 +117,5 @@ export default function JobsScreen() {
 
 const styles = StyleSheet.create({
   filters: { gap: Spacing.two },
-  searchRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
-  flex: { flex: 1, minWidth: 0 },
   toolbar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.two },
 });
