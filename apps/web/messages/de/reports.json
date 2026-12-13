@@ -23,7 +23,6 @@
     },
     "guest": {
       "description": "Melden Sie sich an, um diesen Inhalt mit wenigen Klicks zu melden. Ohne Konto können Sie ihn auch per E-Mail melden.",
-      "emailHint": "Die E-Mail an {email} öffnet sich mit dem Link zu dieser Seite. Ergänzen Sie, warum der Inhalt aus Ihrer Sicht rechtswidrig ist, und Ihren Namen.",
       "login": "Zum Melden anmelden",
       "email": "Per E-Mail melden",
       "emailSubject": "Meldung eines Inhalts auf Hallomada",

@@ -23,7 +23,6 @@
     },
     "guest": {
       "description": "Connectez-vous pour signaler ce contenu en quelques clics. Sans compte, vous pouvez aussi le signaler par e-mail.",
-      "emailHint": "L'e-mail s'ouvre déjà rempli avec le lien de cette page, adressé à {email}. Ajoutez la raison pour laquelle le contenu vous paraît illicite, ainsi que votre nom.",
       "login": "Se connecter pour signaler",
       "email": "Signaler par e-mail",
       "emailSubject": "Signalement d'un contenu sur Hallomada",
