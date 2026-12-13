@@ -58,7 +58,7 @@ const fromTri = (value: Tri) => (value === 'unset' ? undefined : value === 'yes'
 
 export default function RentalDossierScreen() {
   const mine = useQuery(api.rentalFiles.queries.getMine);
-  if (mine === undefined) return <LoadingScreen />;
+  if (mine === undefined) return <LoadingScreen form />;
   if (mine === null) {
     return <CenteredMessage icon="folder-open-outline" title="Connexion requise" description="Connectez-vous pour préparer votre dossier." />;
   }

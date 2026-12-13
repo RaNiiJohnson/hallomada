@@ -2,7 +2,7 @@ import { api } from '@convex/_generated/api';
 import { useQuery } from 'convex/react';
 import { type Href, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AdminGate } from '@/components/admin-gate';
 import { Avatar } from '@/components/avatar';
@@ -12,7 +12,8 @@ import { Icon } from '@/components/icon';
 import { ListRow } from '@/components/list-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { Skeleton } from '@/components/skeleton';
+import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { longDate, roleLabels } from '@/lib/admin-labels';
 import { timeAgo } from '@/lib/time';
@@ -61,7 +62,13 @@ function Dashboard() {
         ) : null}
 
         {dashboard === undefined ? (
-          <ActivityIndicator style={styles.loader} />
+          <View style={styles.metrics}>
+            {[0, 1, 2].map((i) => (
+              <View key={i} style={styles.metric}>
+                <Skeleton height={76} radius={Radius.lg} />
+              </View>
+            ))}
+          </View>
         ) : (
           <>
             <View style={styles.metrics}>
@@ -167,7 +174,6 @@ const styles = StyleSheet.create({
   container: { flex: 1, flexDirection: 'row', justifyContent: 'center' },
   scroll: { flex: 1, maxWidth: MaxContentWidth },
   content: { padding: Spacing.three, paddingBottom: Spacing.six, gap: Spacing.three },
-  loader: { marginVertical: Spacing.four },
   alert: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
   flex: { flex: 1, gap: 2 },
   metrics: { flexDirection: 'row', gap: Spacing.two },

@@ -12,7 +12,7 @@ export default function NewJobScreen() {
   const user = useQuery(api.auth.auth.getCurrentUser);
   const createJob = useMutation(api.jobs.mutations.createJob);
 
-  if (user === undefined) return <LoadingScreen />;
+  if (user === undefined) return <LoadingScreen form />;
   return (
     <JobForm
       initialEmail={user?.email ?? ''}

@@ -14,7 +14,7 @@ export default function EditJobScreen() {
   const contact = useQuery(api.jobs.queries.getJobContactForEdit, job ? { id: job._id } : 'skip');
   const updateJob = useMutation(api.jobs.mutations.updateJob);
 
-  if (job === undefined || (job && contact === undefined)) return <LoadingScreen />;
+  if (job === undefined || (job && contact === undefined)) return <LoadingScreen form />;
   if (job === null || contact === null) {
     return <CenteredMessage icon="lock-closed-outline" title="Modification impossible" description="Seul l’auteur peut modifier cette offre." />;
   }

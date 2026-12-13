@@ -1,8 +1,9 @@
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Card } from './card';
 import { EmptyState } from './empty-state';
 import { Icon, type IconName } from './icon';
+import { SkeletonDetail, SkeletonFormScreen } from './skeleton';
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
 import { Radius, Spacing } from '@/constants/theme';
@@ -140,12 +141,9 @@ export function ActionRow({ children }: { children: React.ReactNode }) {
   return <View style={styles.actionRow}>{children}</View>;
 }
 
-export function LoadingScreen() {
-  return (
-    <ThemedView style={styles.centered}>
-      <ActivityIndicator size="large" />
-    </ThemedView>
-  );
+/** Placeholder for a whole screen while its data loads: a detail page or a form. */
+export function LoadingScreen({ form, cover = true }: { form?: boolean; cover?: boolean }) {
+  return form ? <SkeletonFormScreen /> : <SkeletonDetail cover={cover} />;
 }
 
 const styles = StyleSheet.create({

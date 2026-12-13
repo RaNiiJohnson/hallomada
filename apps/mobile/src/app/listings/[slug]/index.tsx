@@ -18,6 +18,7 @@ import { ReportButton } from '@/components/report-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { TranslateControl } from '@/components/translate-control';
+import { SkeletonButton } from '@/components/skeleton';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useApplicationQuota } from '@/hooks/use-application-quota';
 import { freshTranslation, useContentTranslation } from '@/hooks/use-content-translation';
@@ -344,6 +345,8 @@ function ContactSection({ listing }: { listing: Listing }) {
       {acceptsDossier ? (
         !isAuthenticated ? (
           <Button label="Envoyer mon dossier" icon="folder-open-outline" size="md" primary onPress={() => router.navigate('/account')} />
+        ) : alreadySent === undefined ? (
+          <SkeletonButton />
         ) : alreadySent ? (
           <Button label="Dossier envoyé" icon="checkmark-circle-outline" onPress={() => {}} disabled />
         ) : (
@@ -353,7 +356,6 @@ function ContactSection({ listing }: { listing: Listing }) {
               icon="folder-open-outline"
               size="md"
               primary
-              loading={alreadySent === undefined}
               disabled={quotaReached}
               onPress={() =>
                 router.push({ pathname: '/listings/[slug]/dossier', params: { slug: listing.slug } })

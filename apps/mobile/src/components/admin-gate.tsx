@@ -1,11 +1,12 @@
 import { api } from '@convex/_generated/api';
 import { useConvexAuth, useQuery } from 'convex/react';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { EmptyState } from './empty-state';
+import { SkeletonList } from './skeleton';
 import { ThemedView } from './themed-view';
-import { Spacing } from '@/constants/theme';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
 
 /**
  * Renders `children` only for a signed-in administrator, so the admin
@@ -18,7 +19,9 @@ export function AdminGate({ children }: { children: ReactNode }) {
   if (isLoading || user === undefined) {
     return (
       <ThemedView style={styles.container}>
-        <ActivityIndicator style={styles.loader} />
+        <View style={styles.content}>
+          <SkeletonList count={4} />
+        </View>
       </ThemedView>
     );
   }
@@ -50,5 +53,5 @@ export function AdminGate({ children }: { children: ReactNode }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  loader: { marginTop: Spacing.four },
+  content: { padding: Spacing.three, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
 });

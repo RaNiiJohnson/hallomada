@@ -3,7 +3,6 @@ import { useAction, useQuery } from 'convex/react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
@@ -17,6 +16,7 @@ import { Button } from '@/components/button';
 import { CenteredMessage } from '@/components/detail';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { SkeletonFormScreen } from '@/components/skeleton';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -34,7 +34,7 @@ export default function SendDossierScreen() {
   const [sending, setSending] = useState(false);
 
   if (listing === undefined || mine === undefined) {
-    return <ActivityIndicator style={styles.loader} />;
+    return <SkeletonFormScreen fields={1} />;
   }
   if (listing === null) return <CenteredMessage title="Annonce introuvable" />;
 
@@ -106,7 +106,6 @@ export default function SendDossierScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  loader: { marginTop: Spacing.five },
   content: { padding: Spacing.three, gap: Spacing.three },
   block: { gap: Spacing.two },
   textarea: {

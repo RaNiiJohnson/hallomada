@@ -3,7 +3,7 @@ import type { Id } from '@convex/_generated/dataModel';
 import { useAction, useConvexAuth, useMutation, usePaginatedQuery, useQuery } from 'convex/react';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Share, StyleSheet, View } from 'react-native';
+import { Alert, FlatList, Share, StyleSheet, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { Badge } from '@/components/badge';
@@ -16,6 +16,7 @@ import { PostCard } from '@/components/post-card';
 import { ReportButton } from '@/components/report-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { SkeletonButton, SkeletonItem, SkeletonList } from '@/components/skeleton';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { errorMessage } from '@/lib/errors';
 import { webUrl } from '@/lib/web';
@@ -38,7 +39,7 @@ export default function CommunityScreen() {
     { initialNumItems: PAGE_SIZE },
   );
 
-  if (community === undefined) return <LoadingScreen />;
+  if (community === undefined) return <LoadingScreen cover={false} />;
   if (community === null) {
     return <CenteredMessage icon="people-outline" title="Communauté introuvable" description="Elle a peut-être été supprimée." />;
   }
@@ -151,7 +152,7 @@ export default function CommunityScreen() {
               description="Rejoignez-la pour voir ses publications."
             />
           ) : status === 'LoadingFirstPage' ? (
-            <ActivityIndicator style={styles.loader} />
+            <SkeletonList variant="post" count={3} gap={0} />
           ) : (
             <EmptyState
               icon="chatbubbles-outline"
@@ -160,7 +161,7 @@ export default function CommunityScreen() {
             />
           )
         }
-        ListFooterComponent={status === 'LoadingMore' ? <ActivityIndicator style={styles.loader} /> : undefined}
+        ListFooterComponent={status === 'LoadingMore' ? <SkeletonItem variant="post" /> : undefined}
         onEndReached={() => {
           if (canSeePosts && status === 'CanLoadMore') loadMore(PAGE_SIZE);
         }}
@@ -201,7 +202,7 @@ function MembershipActions({
       <Button label="Se connecter pour rejoindre" icon="log-in-outline" primary onPress={() => router.navigate('/account')} />
     );
   }
-  if (membershipRole === undefined) return <Button label="Rejoindre" loading onPress={() => {}} />;
+  if (membershipRole === undefined) return <SkeletonButton width={140} />;
 
   const run = async (action: () => Promise<unknown>) => {
     setPending(true);
@@ -255,7 +256,6 @@ function MembershipActions({
 const styles = StyleSheet.create({
   container: { flex: 1 },
   flex: { flex: 1 },
-  loader: { marginTop: Spacing.five },
   list: {
     padding: Spacing.three,
     paddingBottom: Spacing.six,

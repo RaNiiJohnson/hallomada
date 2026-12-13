@@ -17,6 +17,7 @@ import { ReportButton } from '@/components/report-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { TranslateControl } from '@/components/translate-control';
+import { SkeletonButton } from '@/components/skeleton';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useApplicationQuota } from '@/hooks/use-application-quota';
 import { freshTranslation, useContentTranslation } from '@/hooks/use-content-translation';
@@ -54,7 +55,7 @@ export default function JobDetailScreen() {
       ),
   });
 
-  if (job === undefined) return <LoadingScreen />;
+  if (job === undefined) return <LoadingScreen cover={false} />;
 
   if (job === null) {
     return (
@@ -373,7 +374,7 @@ function ApplySection({ job }: { job: Job }) {
   const retry = useAction(api.jobs.actions.retryApplicationEmail);
   const [retrying, setRetrying] = useState(false);
 
-  if (isLoading || user === undefined) return null;
+  if (isLoading || user === undefined) return <SkeletonButton />;
 
   const accepting = job.status === undefined || job.status === 'active';
   const externalUrl = safeExternalUrl(job.externalApplicationUrl);
@@ -407,7 +408,7 @@ function ApplySection({ job }: { job: Job }) {
   } else if (status === 'failed') {
     primary = <Button label="Renvoyer la candidature" icon="refresh-outline" size="md" variant="outline" loading={retrying} onPress={retryEmail} />;
   } else if (status === undefined) {
-    primary = <Button label="Postuler" size="md" onPress={() => {}} loading />;
+    primary = <SkeletonButton />;
   } else if (status !== 'none') {
     primary = <Button label="Candidature envoyée" icon="checkmark-circle-outline" size="md" onPress={() => {}} disabled />;
   } else {

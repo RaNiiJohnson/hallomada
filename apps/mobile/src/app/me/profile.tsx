@@ -47,7 +47,7 @@ type User = Doc<'user'>;
 
 export default function MyProfileScreen() {
   const user = useQuery(api.auth.auth.getCurrentUser);
-  if (user === undefined) return <LoadingScreen />;
+  if (user === undefined) return <LoadingScreen form />;
   if (user === null) {
     return <CenteredMessage icon="person-outline" title="Connexion requise" description="Connectez-vous pour modifier votre profil." />;
   }

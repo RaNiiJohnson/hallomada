@@ -2,7 +2,7 @@ import { api } from '@convex/_generated/api';
 import { AuthLoading, Authenticated, Unauthenticated, useAction, useQuery } from 'convex/react';
 import { type Href, useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { Badge } from '@/components/badge';
@@ -10,6 +10,7 @@ import { Card } from '@/components/card';
 import { Icon, type IconName } from '@/components/icon';
 import { ListRow } from '@/components/list-row';
 import { SignInForm } from '@/components/sign-in-form';
+import { SkeletonAccount } from '@/components/skeleton';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
@@ -27,7 +28,7 @@ export default function AccountScreen() {
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled">
         <AuthLoading>
-          <ActivityIndicator style={styles.loader} />
+          <SkeletonAccount />
         </AuthLoading>
         <Unauthenticated>
           <Welcome />
@@ -114,7 +115,7 @@ function PersonalSpace() {
   const user = useQuery(api.auth.auth.getCurrentUser);
   const unread = useQuery(api.notifications.queries.getUnreadCount);
 
-  if (user === undefined) return <ActivityIndicator style={styles.loader} />;
+  if (user === undefined) return <SkeletonAccount />;
   const go = (href: Href) => () => router.push(href);
 
   const activity: Entry[] = [
@@ -269,7 +270,6 @@ const styles = StyleSheet.create({
   welcome: { gap: Spacing.two, paddingTop: Spacing.two },
   perks: { gap: Spacing.two, marginTop: Spacing.two },
   perk: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
-  loader: { marginTop: Spacing.four },
   space: { gap: Spacing.four },
   profile: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
   flex: { flex: 1, gap: 2 },

@@ -11,6 +11,7 @@ import { Card } from './card';
 import { SectionTitle } from './detail';
 import { Icon, type IconName } from './icon';
 import { ThemedText } from './themed-text';
+import { SkeletonList } from './skeleton';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { errorMessage } from '@/lib/errors';
@@ -143,10 +144,8 @@ export function ReceivedList({
     <View style={styles.received}>
       <SectionTitle title={rows ? `${title} (${rows.length})` : title} icon="file-tray-full-outline" />
       {rows === undefined ? (
-        <ThemedText type="small" themeColor="textSecondary">
-          Chargement…
-        </ThemedText>
-      ) : rows.length === 0 ? (
+        <SkeletonList count={2} gap={Spacing.two} />
+      ) :  rows.length === 0 ? (
         <Card>
           <ThemedText type="small" themeColor="textSecondary">
             {empty}

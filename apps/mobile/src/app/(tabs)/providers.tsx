@@ -41,6 +41,7 @@ export default function ProvidersScreen() {
     <TabList
       data={results}
       renderItem={(provider) => <ProviderCard provider={provider} />}
+      skeleton="provider"
       loading={status === 'LoadingFirstPage'}
       loadingMore={status === 'LoadingMore'}
       onEndReached={() => status === 'CanLoadMore' && loadMore(PAGE_SIZE)}

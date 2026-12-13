@@ -2,7 +2,7 @@ import { api } from '@convex/_generated/api';
 import { useConvexAuth, usePaginatedQuery, useQuery } from 'convex/react';
 import { type Href, useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AccountButton, NotificationsButton } from '@/components/account-button';
@@ -12,6 +12,7 @@ import { JobCard } from '@/components/job-card';
 import { ListingCard } from '@/components/listing-card';
 import { PostCard } from '@/components/post-card';
 import { ProviderCard } from '@/components/provider-card';
+import { SkeletonItem, SkeletonList } from '@/components/skeleton';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
@@ -223,8 +224,18 @@ function Publish() {
   );
 }
 
-function Preview({ loading, empty, children }: { loading: boolean; empty: boolean; children: ReactNode }) {
-  if (loading) return <ActivityIndicator style={styles.loader} />;
+function Preview({
+  loading,
+  placeholder,
+  empty,
+  children,
+}: {
+  loading: boolean;
+  placeholder: ReactNode;
+  empty: boolean;
+  children: ReactNode;
+}) {
+  if (loading) return placeholder;
   if (empty) {
     return (
       <ThemedText type="small" themeColor="textSecondary">
@@ -235,13 +246,29 @@ function Preview({ loading, empty, children }: { loading: boolean; empty: boolea
   return children;
 }
 
+/** Two placeholder slides laid out like the horizontal carousels. */
+function SkeletonCarousel({ variant, slideStyle }: { variant: 'listing' | 'provider'; slideStyle: StyleProp<ViewStyle> }) {
+  return (
+    <View style={[styles.bleed, styles.carousel, styles.skeletonRow]}>
+      {[0, 1].map((i) => (
+        <View key={i} style={slideStyle}>
+          <SkeletonItem variant={variant} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
 function LatestJobs() {
   const { results, status } = usePaginatedQuery(api.jobs.queries.getJobs, {}, { initialNumItems: 3 });
   const jobs = results.slice(0, 3);
   return (
     <View style={styles.section}>
       <SectionHeader title="Dernières offres" action="Tout voir" href="/jobs" />
-      <Preview loading={status === 'LoadingFirstPage'} empty={jobs.length === 0}>
+      <Preview
+        loading={status === 'LoadingFirstPage'}
+        placeholder={<SkeletonList variant="job" count={3} />}
+        empty={jobs.length === 0}>
         <View style={styles.stack}>
           {jobs.map((job) => (
             <JobCard key={job._id} job={job} />
@@ -257,7 +284,10 @@ function LatestListings() {
   return (
     <View style={styles.section}>
       <SectionHeader title="Logements récents" action="Tout voir" href="/listings" />
-      <Preview loading={status === 'LoadingFirstPage'} empty={results.length === 0}>
+      <Preview
+        loading={status === 'LoadingFirstPage'}
+        placeholder={<SkeletonCarousel variant="listing" slideStyle={styles.slide} />}
+        empty={results.length === 0}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.carousel}>
           {results.slice(0, 6).map((listing) => (
             <View key={listing._id} style={styles.slide}>
@@ -275,7 +305,10 @@ function LatestPosts() {
   return (
     <View style={styles.section}>
       <SectionHeader title="Discussions récentes" action="Tout voir" href="/communities" />
-      <Preview loading={feed === undefined} empty={(feed?.posts.length ?? 0) === 0}>
+      <Preview
+        loading={feed === undefined}
+        placeholder={<SkeletonList variant="post" count={3} gap={0} />}
+        empty={(feed?.posts.length ?? 0) === 0}>
         <View>
           {feed?.posts.map((post, index) => (
             <PostCard key={post._id} post={post} divider={index < feed.posts.length - 1} />
@@ -291,7 +324,10 @@ function LatestProviders() {
   return (
     <View style={styles.section}>
       <SectionHeader title="Prestataires" action="Tout voir" href="/providers" />
-      <Preview loading={status === 'LoadingFirstPage'} empty={results.length === 0}>
+      <Preview
+        loading={status === 'LoadingFirstPage'}
+        placeholder={<SkeletonCarousel variant="provider" slideStyle={styles.providerSlide} />}
+        empty={results.length === 0}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.carousel}>
           {results.slice(0, 6).map((provider) => (
             <View key={provider._id} style={styles.providerSlide}>
@@ -393,7 +429,7 @@ const styles = StyleSheet.create({
   carousel: { gap: Spacing.three, paddingHorizontal: Spacing.three, paddingBottom: Spacing.one },
   slide: { width: 260 },
   providerSlide: { width: 230 },
-  loader: { marginVertical: Spacing.three },
+  skeletonRow: { flexDirection: 'row', overflow: 'hidden' },
   footer: { alignItems: 'center', gap: Spacing.two, paddingTop: Spacing.two },
   footerLinks: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: Spacing.four },
 });

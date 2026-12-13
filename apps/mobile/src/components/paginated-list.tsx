@@ -1,7 +1,8 @@
 import type { ReactElement } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet } from 'react-native';
+import { FlatList, StyleSheet } from 'react-native';
 
 import { EmptyState } from './empty-state';
+import { SkeletonItem, SkeletonList, type SkeletonVariant } from './skeleton';
 import type { IconName } from './icon';
 import { ThemedView } from './themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
@@ -18,6 +19,7 @@ export function PaginatedList<Item extends { _id: string }>({
   empty,
   header,
   inverted,
+  skeleton = 'row',
 }: {
   results: Item[];
   status: Status;
@@ -27,6 +29,8 @@ export function PaginatedList<Item extends { _id: string }>({
   empty: string | { title: string; description?: string; icon?: IconName };
   header?: ReactElement;
   inverted?: boolean;
+  /** Shape of the placeholders shown while the list loads. */
+  skeleton?: SkeletonVariant;
 }) {
   return (
     <ThemedView style={styles.container}>
@@ -39,13 +43,13 @@ export function PaginatedList<Item extends { _id: string }>({
         ListHeaderComponent={header}
         ListEmptyComponent={
           status === 'LoadingFirstPage' ? (
-            <ActivityIndicator style={styles.loader} />
+            <SkeletonList variant={skeleton} count={5} gap={Spacing.two} />
           ) : (
             <EmptyState {...(typeof empty === 'string' ? { title: empty } : empty)} />
           )
         }
         ListFooterComponent={
-          status === 'LoadingMore' ? <ActivityIndicator style={styles.loader} /> : undefined
+          status === 'LoadingMore' ? <SkeletonItem variant={skeleton} /> : undefined
         }
         onEndReached={() => {
           if (status === 'CanLoadMore') loadMore(pageSize);
@@ -65,5 +69,4 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
   },
-  loader: { marginVertical: Spacing.four },
 });

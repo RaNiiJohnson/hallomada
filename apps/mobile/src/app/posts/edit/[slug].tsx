@@ -17,7 +17,7 @@ export default function EditPostScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const post = useQuery(api.posts.queries.getPostWithMeta, { slug });
 
-  if (post === undefined) return <LoadingScreen />;
+  if (post === undefined) return <LoadingScreen form />;
   if (post === null) return <CenteredMessage title="Publication introuvable" />;
   return <EditPostForm postId={post._id} initialTitle={post.title} initialContent={post.content} />;
 }

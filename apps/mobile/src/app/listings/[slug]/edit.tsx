@@ -14,7 +14,7 @@ export default function EditListingScreen() {
   const listing = useQuery(api.listings.queries.getListingWithContact, { slug });
   const updateListing = useMutation(api.listings.mutations.updateListing);
 
-  if (listing === undefined || user === undefined) return <LoadingScreen />;
+  if (listing === undefined || user === undefined) return <LoadingScreen form />;
   if (listing === null || user?._id !== listing.authorId) {
     return <CenteredMessage icon="lock-closed-outline" title="Modification impossible" description="Seul l’auteur peut modifier cette annonce." />;
   }

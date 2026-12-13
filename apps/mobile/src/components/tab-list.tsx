@@ -1,8 +1,9 @@
 import type { ReactElement } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet } from 'react-native';
+import { FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { EmptyState } from './empty-state';
+import { SkeletonItem, SkeletonList, type SkeletonVariant } from './skeleton';
 import type { IconName } from './icon';
 import { ThemedView } from './themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
@@ -25,6 +26,7 @@ export function TabList<Item extends { _id: string }>({
   onEndReached,
   empty,
   flat,
+  skeleton = 'card',
 }: {
   data: Item[];
   renderItem: (item: Item) => ReactElement | null;
@@ -35,6 +37,8 @@ export function TabList<Item extends { _id: string }>({
   empty: EmptyConfig;
   /** No gap between rows, for feeds whose items draw their own divider. */
   flat?: boolean;
+  /** Shape of the placeholders shown while the list loads. */
+  skeleton?: SkeletonVariant;
 }) {
   return (
     <ThemedView style={styles.container}>
@@ -49,9 +53,9 @@ export function TabList<Item extends { _id: string }>({
           keyboardDismissMode="on-drag"
           ListHeaderComponent={header}
           ListEmptyComponent={
-            loading ? <ActivityIndicator style={styles.loader} /> : <EmptyState {...empty} />
+            loading ? <SkeletonList variant={skeleton} count={4} gap={flat ? 0 : Spacing.three} /> : <EmptyState {...empty} />
           }
-          ListFooterComponent={loadingMore ? <ActivityIndicator style={styles.loader} /> : undefined}
+          ListFooterComponent={loadingMore ? <SkeletonItem variant={skeleton} /> : undefined}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.5}
         />
@@ -69,5 +73,4 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
   },
   flat: { gap: 0 },
-  loader: { marginVertical: Spacing.four },
 });
