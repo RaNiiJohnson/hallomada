@@ -41,6 +41,9 @@ export const Colors = {
     destructiveSoft: '#fee2e2',
     violet: '#4b5563',
     violetSoft: '#f3f4f6',
+    // Lease takeovers and sublets: web `bg-sky-600 text-white` in both themes.
+    sky: '#0284c7',
+    skyForeground: '#ffffff',
     shadow: '#64748b',
   },
   dark: {
@@ -71,6 +74,9 @@ export const Colors = {
     destructiveSoft: '#450a0a',
     violet: '#cbd5e1',
     violetSoft: '#334155',
+    // Lease takeovers and sublets: web `bg-sky-600 text-white` in both themes.
+    sky: '#0284c7',
+    skyForeground: '#ffffff',
     shadow: '#000000',
   },
 } as const;

@@ -1,6 +1,7 @@
 import type { FunctionReturnType } from 'convex/server';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { api } from '@convex/_generated/api';
@@ -11,7 +12,7 @@ import { Icon } from './icon';
 import { ThemedText } from './themed-text';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { formatEuro, propertyTypeLabel } from '@/lib/listing-labels';
+import { formatEuro, propertyTypeLabel, rentalKindBadgeLabel } from '@/lib/listing-labels';
 
 type Listing = FunctionReturnType<typeof api.listings.queries.getListing>['page'][number];
 
@@ -23,6 +24,8 @@ export function ListingCard({ listing }: { listing: Listing }) {
   const router = useRouter();
   const theme = useTheme();
   const cover = listing.images.find((image) => image.url)?.url;
+  const [now] = useState(() => Date.now());
+  const rentalBadge = rentalKindBadgeLabel(listing, now);
 
   return (
     <View style={[styles.card, { backgroundColor: theme.muted, shadowColor: theme.shadow }]}>
@@ -40,6 +43,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
         )}
         <View style={styles.badges}>
           <Badge tone="solid" label={propertyTypeLabel(listing.propertyType)} />
+          {rentalBadge ? <Badge tone="sky" label={rentalBadge} /> : null}
           {listing.status === 'pending' ? <Badge tone="warning" label="En attente" /> : null}
         </View>
         <View style={[styles.panel, { backgroundColor: theme.background, borderColor: theme.border }]}>
@@ -83,7 +87,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   pressed: { opacity: 0.9 },
   placeholder: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  badges: { position: 'absolute', top: Spacing.two, left: Spacing.two, gap: Spacing.one },
+  badges: { position: 'absolute', top: Spacing.two, left: Spacing.two, right: 56, alignItems: 'flex-start', gap: Spacing.one },
   bookmark: { position: 'absolute', top: Spacing.two, right: Spacing.two },
   panel: {
     position: 'absolute',

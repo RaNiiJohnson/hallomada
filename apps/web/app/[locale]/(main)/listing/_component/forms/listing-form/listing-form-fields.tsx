@@ -28,9 +28,16 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
 import { LocationPicker } from "@/lib/LocationPicker";
 import {
+  isRoomPropertyType,
+  needsLandlordConsent,
+} from "@hallomada/shared/listing-options";
+import {
+  formatLocalCalendarDate,
+  homeDetailFields,
   listingModeValues,
   listingTypeValues,
   optionalListingFields,
+  rentalKindValues,
   type ListingFormValues,
 } from "./listing-form-schema";
 
@@ -47,11 +54,22 @@ export function ListingFormFields({
   const [extraInput, setExtraInput] = useState("");
 
   const listingMode = useWatch({ control, name: "listingMode" });
+  const propertyType = useWatch({ control, name: "propertyType" });
+  const rentalKind = useWatch({ control, name: "rentalKind" });
+  const availableFrom = useWatch({ control, name: "availableFrom" });
   const showMap = useWatch({ control, name: "showMap" });
   const description = useWatch({ control, name: "description" });
   const extras = useWatch({ control, name: "extras" }) ?? [];
   const { errors } = form.formState;
-  const optionalHasError = optionalListingFields.some((name) => errors[name]);
+  const isRental = listingMode === "rent";
+  // A room or a shared flat: whole-home details become optional extras.
+  const isRoom = isRoomPropertyType(propertyType);
+  const activeRentalKind = isRental ? rentalKind : undefined;
+  const optionalHasError =
+    optionalListingFields.some((name) => errors[name]) ||
+    (isRoom && homeDetailFields.some((name) => errors[name]));
+  // The sublet end date cannot be in the past.
+  const [today] = useState(() => formatLocalCalendarDate(Date.now()));
   const contactChoiceMessage = t("form.validation.contactReq");
 
   const addExtra = () => {
@@ -86,6 +104,13 @@ export function ListingFormFields({
               value,
               label: label(`labels.listingTypes.${value}`),
             }))}
+            onValueChange={() => {
+              // A room makes bedrooms, bathrooms and floor optional: check them
+              // again so an error from an earlier submit does not stay on screen.
+              if (form.formState.isSubmitted) {
+                void form.trigger([...homeDetailFields, "area"]);
+              }
+            }}
           />
           <SelectFormField
             control={control}
@@ -99,10 +124,60 @@ export function ListingFormFields({
             onValueChange={(value) => {
               if (value === "sale") {
                 form.setValue("deposit", "", { shouldDirty: true });
+                form.setValue("rentalKind", undefined, { shouldDirty: true });
+                form.setValue("availableUntil", "", { shouldDirty: true });
+                form.setValue("landlordConsent", false, { shouldDirty: true });
               }
             }}
           />
         </div>
+        {isRental && (
+          <Controller
+            name="rentalKind"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel>{t("form.labels.rentalKind")}</FieldLabel>
+                <RadioGroup
+                  value={field.value ?? ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                    // Each kind has its own agreement text: confirm it again.
+                    form.setValue("landlordConsent", false, { shouldDirty: true });
+                    if (value !== "sublet") {
+                      form.setValue("availableUntil", "", { shouldDirty: true });
+                    }
+                  }}
+                  className="gap-3"
+                  aria-invalid={fieldState.invalid}
+                >
+                  {rentalKindValues.map((value) => (
+                    <label
+                      key={value}
+                      htmlFor={`rental-kind-${value}`}
+                      className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5"
+                    >
+                      <RadioGroupItem
+                        id={`rental-kind-${value}`}
+                        value={value}
+                        className="mt-0.5"
+                      />
+                      <span className="space-y-0.5">
+                        <span className="block text-sm font-medium">
+                          {t(`form.rentalKind.${value}.title`)}
+                        </span>
+                        <span className="block text-sm text-muted-foreground">
+                          {t(`form.rentalKind.${value}.text`)}
+                        </span>
+                      </span>
+                    </label>
+                  ))}
+                </RadioGroup>
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
+        )}
         <TextFormField
           control={control}
           name="city"
@@ -126,37 +201,62 @@ export function ListingFormFields({
             inputMode="decimal"
             min="0"
             step="0.1"
-            label={t("form.labels.area")}
+            label={t(isRoom ? "form.labels.roomArea" : "form.labels.area")}
           />
-          <TextFormField
-            control={control}
-            name="bedrooms"
-            type="number"
-            min="0"
-            step="1"
-            label={t("form.labels.bedrooms")}
-          />
-          <TextFormField
-            control={control}
-            name="bathrooms"
-            type="number"
-            min="0"
-            step="1"
-            label={t("form.labels.bathrooms")}
-          />
-          <TextFormField
-            control={control}
-            name="floor"
-            type="number"
-            step="1"
-            label={t("form.labels.floor")}
-          />
+          {isRoom ? (
+            <TextFormField
+              control={control}
+              name="flatmates"
+              type="number"
+              min="0"
+              step="1"
+              placeholder={t("form.placeholders.flatmates")}
+              label={t("form.labels.flatmates")}
+            />
+          ) : (
+            <HomeDetailFields form={form} optional={false} />
+          )}
           <DateFormField
             control={control}
             name="availableFrom"
             label={t("form.labels.availableFrom")}
           />
+          {activeRentalKind === "sublet" && (
+            <DateFormField
+              control={control}
+              name="availableUntil"
+              label={t("form.labels.availableUntil")}
+              description={t("form.labels.availableUntilHint")}
+              min={availableFrom && availableFrom > today ? availableFrom : today}
+            />
+          )}
         </div>
+        {activeRentalKind && needsLandlordConsent(activeRentalKind) && (
+          <Controller
+            name="landlordConsent"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <div className="flex items-start gap-3 rounded-lg border p-3">
+                  <Checkbox
+                    id="landlordConsent"
+                    checked={field.value}
+                    onCheckedChange={(checked) => field.onChange(checked === true)}
+                    aria-invalid={fieldState.invalid}
+                    className="mt-0.5"
+                  />
+                  <FieldLabel
+                    htmlFor="landlordConsent"
+                    className="cursor-pointer font-normal leading-snug"
+                  >
+                    {t(`form.landlordConsent.${activeRentalKind}`)}
+                  </FieldLabel>
+                </div>
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
+        )}
         <TextareaFormField
           control={control}
           name="description"
@@ -278,6 +378,11 @@ export function ListingFormFields({
           label={t("form.labels.neighborhood")}
           placeholder={t("form.placeholders.neighborhood")}
         />
+        {isRoom && (
+          <div className="grid gap-4 sm:grid-cols-3">
+            <HomeDetailFields form={form} optional />
+          </div>
+        )}
         {listingMode === "rent" && (
           <div className="grid gap-4 sm:grid-cols-2">
             <TextFormField
@@ -400,5 +505,44 @@ export function ListingFormFields({
         </Field>
       </OptionalSection>
     </div>
+  );
+}
+
+/** Bedrooms, bathrooms and floor: required for a whole home, optional for a room. */
+function HomeDetailFields({
+  form,
+  optional,
+}: {
+  form: UseFormReturn<ListingFormValues>;
+  optional: boolean;
+}) {
+  const t = useTranslations("listing");
+  const suffix = optional ? "Optional" : "";
+  return (
+    <>
+      <TextFormField
+        control={form.control}
+        name="bedrooms"
+        type="number"
+        min="0"
+        step="1"
+        label={t(`form.labels.bedrooms${suffix}`)}
+      />
+      <TextFormField
+        control={form.control}
+        name="bathrooms"
+        type="number"
+        min="0"
+        step="1"
+        label={t(`form.labels.bathrooms${suffix}`)}
+      />
+      <TextFormField
+        control={form.control}
+        name="floor"
+        type="number"
+        step="1"
+        label={t(`form.labels.floor${suffix}`)}
+      />
+    </>
   );
 }

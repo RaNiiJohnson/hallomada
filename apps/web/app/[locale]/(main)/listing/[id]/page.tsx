@@ -54,6 +54,11 @@ export default function PropertyPage() {
         <ListingLifecycleActions
           listingId={property._id}
           status={property.status}
+          subletEndsAt={
+            property.listingMode === "rent" && property.rentalKind === "sublet"
+              ? property.availableUntil
+              : undefined
+          }
         />
       )}
       <ShareButton text={property.title} showLabel />

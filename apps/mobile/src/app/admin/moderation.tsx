@@ -19,10 +19,11 @@ import { PaginatedList } from '@/components/paginated-list';
 import { Segmented } from '@/components/segmented';
 import { ThemedText } from '@/components/themed-text';
 import { SkeletonList } from '@/components/skeleton';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { publicationTypeLabels, reportReasonLabels, reportTargetLabels } from '@/lib/admin-labels';
 import { errorMessage } from '@/lib/errors';
+import { formatDate } from '@/lib/job-labels';
 import { rejectionReasonLabels } from '@/lib/rejection-reasons';
 import { openWebPath } from '@/lib/routes';
 import { timeAgo } from '@/lib/time';
@@ -127,6 +128,7 @@ function PendingPublications() {
             <ThemedText type="caption" themeColor="textSecondary">
               {item.authorName ? `${item.authorName} · ` : ''}Soumis {timeAgo(item.submittedAt)}
             </ThemedText>
+            {'rental' in item && item.rental ? <PendingRental rental={item.rental} /> : null}
             <View style={styles.buttons}>
               <Button
                 label="Approuver"
@@ -134,7 +136,8 @@ function PendingPublications() {
                 primary
                 size="sm"
                 loading={busyId === item.resource.id}
-                disabled={busyId !== null}
+                // The server refuses an ended sublet: it can only be rejected.
+                disabled={busyId !== null || ('rental' in item && item.rental?.ended === true)}
                 onPress={() => void run(item, 'approved')}
                 style={styles.flex}
               />
@@ -165,6 +168,58 @@ function PendingPublications() {
 }
 
 type Rejection = { reason: RejectionReason; note?: string };
+
+type PendingRentalInfo = {
+  kind: 'successor' | 'sublet';
+  availableFrom?: number;
+  availableUntil?: number;
+  landlordConsent: boolean;
+  ended: boolean;
+};
+
+const rentalKindLabels = {
+  successor: 'Reprise de bail (Nachmieter)',
+  sublet: 'Sous-location (Zwischenmiete)',
+} as const;
+
+/** What to check before approving a lease takeover or a sublet. */
+function PendingRental({ rental }: { rental: PendingRentalInfo }) {
+  const theme = useTheme();
+  const dates =
+    rental.availableUntil === undefined
+      ? null
+      : rental.availableFrom === undefined
+        ? `Jusqu'au ${formatDate(rental.availableUntil)}`
+        : `Du ${formatDate(rental.availableFrom)} au ${formatDate(rental.availableUntil)}`;
+  return (
+    <View style={[styles.rental, { backgroundColor: theme.muted }]}>
+      <ThemedText type="smallBold">{rentalKindLabels[rental.kind]}</ThemedText>
+      {dates ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          {dates}
+        </ThemedText>
+      ) : null}
+      <View style={styles.rentalRow}>
+        <Icon
+          name={rental.landlordConsent ? 'checkmark-circle' : 'close-circle'}
+          size={16}
+          color={rental.landlordConsent ? theme.primary : theme.destructive}
+        />
+        <ThemedText type="small" style={styles.flex}>
+          {rental.landlordConsent ? "Accord du propriétaire confirmé par l'auteur" : 'Accord du propriétaire non confirmé'}
+        </ThemedText>
+      </View>
+      {rental.ended ? (
+        <View style={styles.rentalRow}>
+          <Icon name="warning-outline" size={16} color={theme.warning} />
+          <ThemedText type="small" style={[styles.flex, { color: theme.warning }]}>
+            Date de fin dépassée : cette annonce ne peut plus être validée.
+          </ThemedText>
+        </View>
+      ) : null}
+    </View>
+  );
+}
 
 /** Asks why a publication is rejected: the author gets it in their notification (DSA Art. 17). */
 function RejectSheet({
@@ -295,6 +350,8 @@ const styles = StyleSheet.create({
   link: { textDecorationLine: 'underline' },
   buttons: { flexDirection: 'row', gap: Spacing.two },
   flex: { flex: 1 },
+  rental: { gap: Spacing.one, padding: Spacing.two, borderRadius: Radius.md },
+  rentalRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
   sheet: { gap: Spacing.three },
   reason: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, padding: Spacing.three },
 });

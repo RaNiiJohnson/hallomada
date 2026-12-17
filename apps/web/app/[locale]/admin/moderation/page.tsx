@@ -8,7 +8,15 @@ import { api } from "@convex/_generated/api";
 import { usePaginatedQuery, useQuery } from "convex-helpers/react/cache";
 import { useMutation } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
-import { Check, ExternalLink, Flag, Loader2, X, Zap } from "lucide-react";
+import {
+  AlertTriangle,
+  Check,
+  ExternalLink,
+  Flag,
+  Loader2,
+  X,
+  Zap,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -60,6 +68,10 @@ export default function ModerationPage() {
     api.reports.list,
     queryArgs,
     { initialNumItems: PAGE_SIZE },
+  );
+  const dayFormatter = useMemo(
+    () => new Intl.DateTimeFormat(locale, { dateStyle: "medium" }),
+    [locale],
   );
   const dateFormatter = useMemo(
     () =>
@@ -177,6 +189,12 @@ export default function ModerationPage() {
                           ),
                         })}
                       </p>
+                      {"rental" in publication && publication.rental && (
+                        <PendingRentalDetails
+                          rental={publication.rental}
+                          formatDay={(time) => dayFormatter.format(time)}
+                        />
+                      )}
                     </div>
                     <div className="flex shrink-0 flex-wrap gap-2">
                       <Button
@@ -196,7 +214,11 @@ export default function ModerationPage() {
                       <Button
                         type="button"
                         size="sm"
-                        disabled={isPending}
+                        disabled={
+                          isPending ||
+                          ("rental" in publication &&
+                            publication.rental?.ended === true)
+                        }
                         onClick={() =>
                           handlePublicationDecision(publication, "approved")
                         }
@@ -370,6 +392,50 @@ export default function ModerationPage() {
           </div>
         ) : null}
       </section>
+    </div>
+  );
+}
+
+type PendingRental = NonNullable<
+  Extract<PendingPublication, { resource: { type: "listing" } }>["rental"]
+>;
+
+/** Rental kind, dates and the landlord's agreement of a successor or sublet listing. */
+function PendingRentalDetails({
+  rental,
+  formatDay,
+}: {
+  rental: PendingRental;
+  formatDay: (time: number) => string;
+}) {
+  const t = useTranslations("admin.moderation.publications.rental");
+  return (
+    <div className="space-y-1 rounded-lg bg-muted/50 p-2 text-xs">
+      <p className="font-medium">{t(`kinds.${rental.kind}`)}</p>
+      {rental.kind === "sublet" && rental.availableUntil !== undefined && (
+        <p>
+          {rental.availableFrom === undefined
+            ? t("datesUntil", { until: formatDay(rental.availableUntil) })
+            : t("dates", {
+                from: formatDay(rental.availableFrom),
+                until: formatDay(rental.availableUntil),
+              })}
+        </p>
+      )}
+      <p className="flex items-center gap-1">
+        {rental.landlordConsent ? (
+          <Check className="size-3.5 text-emerald-600" />
+        ) : (
+          <X className="size-3.5 text-destructive" />
+        )}
+        {t(rental.landlordConsent ? "consentGiven" : "consentMissing")}
+      </p>
+      {rental.ended && (
+        <p className="flex items-center gap-1 font-medium text-destructive">
+          <AlertTriangle className="size-3.5" />
+          {t("ended")}
+        </p>
+      )}
     </div>
   );
 }

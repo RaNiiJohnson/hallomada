@@ -8,6 +8,12 @@ import {
   MAX_LISTING_ROOMS,
   MIN_LISTING_FLOOR,
 } from '@hallomada/shared/listing-limits';
+import {
+  isRoomPropertyType,
+  LISTING_RENTAL_KINDS,
+  type ListingRentalKind,
+  needsLandlordConsent,
+} from '@hallomada/shared/listing-options';
 import { useAction, useMutation } from 'convex/react';
 import type { FunctionArgs } from 'convex/server';
 import { Image } from 'expo-image';
@@ -23,18 +29,24 @@ import {
 } from 'react-native';
 
 import { Button } from './button';
+import { Card } from './card';
 import { Icon } from './icon';
 import { FormField } from './form-field';
 import { Segmented } from './segmented';
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import { errorMessage, parseDateOnly, parseNumber } from '@/lib/errors';
 import {
+  formatLocalCalendarDate,
+  landlordConsentLabels,
   type ListingMode,
   listingModeLabel,
+  parseLocalCalendarDate,
   type PropertyType,
   propertyTypeLabel,
+  rentalKinds,
 } from '@/lib/listing-labels';
 import { pickPhotos } from '@/lib/photos';
 import { uploadLocalFile } from '@/lib/upload';
@@ -65,7 +77,9 @@ export type ListingInitial = Omit<Partial<ListingValues>, 'images' | 'contact'> 
   contact?: { phone?: string; email?: string } | null;
 };
 
-const toDateInput = (time?: number) => (time ? new Date(time).toISOString().slice(0, 10) : '');
+// Calendar days in local time, as the web form reads and stores them.
+const toDateInput = (time?: number) => (time ? formatLocalCalendarDate(time) : '');
+const fromDateInput = (date: string | null | undefined) => (date ? parseLocalCalendarDate(date) : undefined);
 const text = (value?: string | number) => (value === undefined ? '' : String(value));
 
 /** Create/edit form for a real-estate listing, photos included. */
@@ -96,7 +110,15 @@ export function ListingForm({
   const [bathrooms, setBathrooms] = useState(text(initial?.bathrooms));
   const [floor, setFloor] = useState(text(initial?.floor));
   const [pets, setPets] = useState<'yes' | 'no'>(initial?.pets ? 'yes' : 'no');
+  const [flatmates, setFlatmates] = useState(text(initial?.flatmates));
   const [availableFrom, setAvailableFrom] = useState(toDateInput(initial?.availableFrom));
+  // Rentals saved before rental kinds existed are regular rentals; a new
+  // listing has no default, the owner has to choose.
+  const [rentalKind, setRentalKind] = useState<ListingRentalKind | undefined>(
+    initial?.listingMode === 'rent' ? (initial.rentalKind ?? 'regular') : undefined,
+  );
+  const [availableUntil, setAvailableUntil] = useState(toDateInput(initial?.availableUntil));
+  const [landlordConsent, setLandlordConsent] = useState(initial?.landlordConsent ?? false);
   const [contactMode, setContactMode] = useState<'dossier' | 'contact'>(
     initial?.acceptsRentalFile === false ? 'contact' : 'dossier',
   );
@@ -111,6 +133,17 @@ export function ListingForm({
   const [status, setStatus] = useState<string>();
 
   const isRent = mode === 'rent';
+  const isRoom = isRoomPropertyType(propertyType);
+  const activeRentalKind = isRent ? rentalKind : undefined;
+  const isSublet = activeRentalKind === 'sublet';
+  const needsConsent = needsLandlordConsent(activeRentalKind);
+
+  function chooseRentalKind(next: ListingRentalKind) {
+    if (next === rentalKind) return;
+    setRentalKind(next);
+    // Consent is given for one kind of rental: ask again after a change.
+    setLandlordConsent(false);
+  }
 
   async function addPhotos() {
     const remaining = MAX_LISTING_PHOTOS - photos.length;
@@ -130,30 +163,46 @@ export function ListingForm({
   }
 
   function validate() {
-    const numbers = [price, charges, deposit, area, bedrooms, bathrooms, floor].map(parseNumber);
+    const numbers = [price, charges, deposit, area, bedrooms, bathrooms, floor, flatmates].map(parseNumber);
     if (!title.trim()) return 'Le titre est requis.';
     if (!city.trim()) return 'La ville est requise.';
     if (numbers.some((value) => value === null)) return 'Les montants et surfaces doivent être des nombres.';
-    const [p, c, d, a, beds, baths, fl] = numbers as (number | undefined)[];
+    const [p, c, d, a, beds, baths, fl, mates] = numbers as (number | undefined)[];
     if (p === undefined || p < 0 || p > MAX_LISTING_AMOUNT) return 'Indiquez un prix valide.';
     if ((c ?? 0) < 0 || (c ?? 0) > MAX_LISTING_AMOUNT || (d ?? 0) < 0 || (d ?? 0) > MAX_LISTING_AMOUNT) {
       return 'Les charges et la caution doivent être des montants valides.';
     }
-    if (a === undefined || a <= 0 || a > MAX_LISTING_AREA) return 'Indiquez une surface valide.';
+    if (a === undefined || a <= 0 || a > MAX_LISTING_AREA) {
+      return isRoom ? 'Indiquez une surface de chambre valide.' : 'Indiquez une surface valide.';
+    }
+    // Whole-home details: required, except for a room or a shared flat.
     for (const [value, label] of [
       [beds, 'chambres'],
       [baths, 'salles de bain'],
     ] as const) {
-      if (value === undefined || !Number.isInteger(value) || value < 0 || value > MAX_LISTING_ROOMS) {
+      if (value === undefined ? !isRoom : !Number.isInteger(value) || value < 0 || value > MAX_LISTING_ROOMS) {
         return `Indiquez un nombre de ${label} valide.`;
       }
     }
-    if (fl === undefined || !Number.isInteger(fl) || fl < MIN_LISTING_FLOOR || fl > MAX_LISTING_FLOOR) {
+    if (fl === undefined ? !isRoom : !Number.isInteger(fl) || fl < MIN_LISTING_FLOOR || fl > MAX_LISTING_FLOOR) {
       return 'Indiquez un étage valide (0 pour le rez-de-chaussée).';
     }
+    if (isRoom && mates !== undefined && (!Number.isInteger(mates) || mates < 0 || mates > MAX_LISTING_ROOMS)) {
+      return 'Indiquez un nombre de colocataires valide.';
+    }
+    if (isRent && !rentalKind) return 'Choisissez le type de location.';
     const date = parseDateOnly(availableFrom);
     if (date === null) return 'La date doit être au format AAAA-MM-JJ.';
     if (isRent && !date) return 'La date de disponibilité est requise.';
+    if (isSublet) {
+      const until = parseDateOnly(availableUntil);
+      if (until === null) return 'La date de fin doit être au format AAAA-MM-JJ.';
+      if (!until) return 'La date de fin est requise pour une sous-location.';
+      // Calendar days in YYYY-MM-DD order compare as strings.
+      if (date && until <= date) return 'La date de fin doit être après la date de disponibilité.';
+      if (until < formatLocalCalendarDate(Date.now())) return 'La date de fin est déjà passée.';
+    }
+    if (needsConsent && !landlordConsent) return "L'accord du propriétaire est requis.";
     if (!phone.trim() && !email.trim()) return 'Indiquez un numéro WhatsApp ou un e-mail.';
     if (phone.trim() && !/^\+?[0-9 ()-]{6,30}$/.test(phone.trim())) return 'Numéro WhatsApp invalide.';
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return 'Adresse e-mail invalide.';
@@ -200,9 +249,11 @@ export function ListingForm({
         charges: isRent ? number(charges) : undefined,
         deposit: isRent ? number(deposit) : undefined,
         area: number(area)!,
-        bedrooms: number(bedrooms)!,
-        bathrooms: number(bathrooms)!,
-        floor: number(floor)!,
+        // Checked by validate(): set for a whole home, optional for a room.
+        bedrooms: number(bedrooms),
+        bathrooms: number(bathrooms),
+        floor: number(floor),
+        flatmates: isRoom ? number(flatmates) : undefined,
         pets: pets === 'yes',
         images,
         description: description.trim(),
@@ -211,7 +262,10 @@ export function ListingForm({
           .map((extra) => extra.trim())
           .filter(Boolean)
           .map((extra) => extra.slice(0, MAX_LENGTH.listItem)),
-        availableFrom: date ? Date.parse(date) : undefined,
+        availableFrom: fromDateInput(date),
+        rentalKind: activeRentalKind,
+        availableUntil: isSublet ? fromDateInput(parseDateOnly(availableUntil)) : undefined,
+        landlordConsent: needsConsent ? landlordConsent : undefined,
         acceptsRentalFile: isRent ? contactMode === 'dossier' : undefined,
         contact: {
           phone: phone.trim() || undefined,
@@ -237,6 +291,11 @@ export function ListingForm({
           <Choice label="Type de bien *">
             <Segmented options={typeOptions} value={propertyType} onChange={setPropertyType} />
           </Choice>
+          {isRent ? (
+            <Choice label="Type de location *">
+              <RentalKindPicker value={rentalKind} onChange={chooseRentalKind} />
+            </Choice>
+          ) : null}
           <FormField
             label="Titre *"
             value={title}
@@ -274,16 +333,35 @@ export function ListingForm({
               />
             </>
           ) : null}
-          <FormField label="Surface en m² *" value={area} onChangeText={setArea} keyboardType="decimal-pad" />
-          <FormField label="Chambres *" value={bedrooms} onChangeText={setBedrooms} keyboardType="number-pad" />
           <FormField
-            label="Salles de bain *"
+            label={isRoom ? 'Surface de la chambre en m² *' : 'Surface en m² *'}
+            value={area}
+            onChangeText={setArea}
+            keyboardType="decimal-pad"
+          />
+          {isRoom ? (
+            <FormField
+              label="Nombre de colocataires (facultatif)"
+              value={flatmates}
+              onChangeText={setFlatmates}
+              keyboardType="number-pad"
+              placeholder="Ex : 2"
+            />
+          ) : null}
+          <FormField
+            label={isRoom ? 'Chambres dans le logement (facultatif)' : 'Chambres *'}
+            value={bedrooms}
+            onChangeText={setBedrooms}
+            keyboardType="number-pad"
+          />
+          <FormField
+            label={isRoom ? 'Salles de bain dans le logement (facultatif)' : 'Salles de bain *'}
             value={bathrooms}
             onChangeText={setBathrooms}
             keyboardType="number-pad"
           />
           <FormField
-            label="Étage *"
+            label={isRoom ? 'Étage (facultatif)' : 'Étage *'}
             hint="0 pour le rez-de-chaussée."
             value={floor}
             onChangeText={setFloor}
@@ -299,6 +377,23 @@ export function ListingForm({
             placeholder="AAAA-MM-JJ"
             keyboardType="numbers-and-punctuation"
           />
+          {isSublet ? (
+            <FormField
+              label="Disponible jusqu'au *"
+              hint="Dernier jour de la sous-location. L'annonce se clôture automatiquement après cette date."
+              value={availableUntil}
+              onChangeText={setAvailableUntil}
+              placeholder="AAAA-MM-JJ"
+              keyboardType="numbers-and-punctuation"
+            />
+          ) : null}
+          {needsConsent ? (
+            <ConsentCheckbox
+              label={landlordConsentLabels[activeRentalKind as keyof typeof landlordConsentLabels]}
+              checked={landlordConsent}
+              onChange={setLandlordConsent}
+            />
+          ) : null}
 
           <Choice label={`Photos * (${photos.length}/${MAX_LISTING_PHOTOS})`}>
             {photos.length ? (
@@ -383,6 +478,79 @@ export function ListingForm({
   );
 }
 
+/** The three kinds of rental as radio rows, each with a one-line explanation. */
+function RentalKindPicker({
+  value,
+  onChange,
+}: {
+  value: ListingRentalKind | undefined;
+  onChange: (value: ListingRentalKind) => void;
+}) {
+  const theme = useTheme();
+  return (
+    <Card padded={false}>
+      {LISTING_RENTAL_KINDS.map((kind, index) => {
+        const selected = kind === value;
+        return (
+          <Pressable
+            key={kind}
+            accessibilityRole="radio"
+            accessibilityState={{ selected }}
+            onPress={() => onChange(kind)}
+            style={[
+              styles.option,
+              index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.border },
+            ]}>
+            <View style={styles.flex}>
+              <ThemedText type="smallBold">{rentalKinds[kind].title}</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">
+                {rentalKinds[kind].text}
+              </ThemedText>
+            </View>
+            <Icon
+              name={selected ? 'radio-button-on' : 'radio-button-off'}
+              size={22}
+              color={selected ? theme.primary : theme.textSecondary}
+            />
+          </Pressable>
+        );
+      })}
+    </Card>
+  );
+}
+
+function ConsentCheckbox({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      onPress={() => onChange(!checked)}
+      style={[
+        styles.option,
+        styles.consent,
+        { backgroundColor: theme.card, borderColor: checked ? theme.primary : theme.border },
+      ]}>
+      <Icon
+        name={checked ? 'checkbox' : 'square-outline'}
+        size={22}
+        color={checked ? theme.primary : theme.textSecondary}
+      />
+      <ThemedText type="small" style={styles.flex}>
+        {label} *
+      </ThemedText>
+    </Pressable>
+  );
+}
+
 function Choice({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <View style={styles.choice}>
@@ -403,6 +571,14 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   choice: { gap: Spacing.two },
+  flex: { flex: 1, gap: 2 },
+  option: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+    padding: Spacing.three,
+  },
+  consent: { alignItems: 'flex-start', borderWidth: 1, borderRadius: Radius.md },
   photos: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   photo: { width: 96, height: 96, borderRadius: Radius.md },
   removeBadge: {

@@ -2,6 +2,7 @@ import { v, type Infer } from "convex/values";
 import { grantFounderIfEligible } from "./founders";
 import { adminMutation, adminQuery } from "./functions";
 import { hasPremium } from "./premium";
+import { isEndedSublet } from "./listings/shape";
 import { rejectionValidator } from "./publicationModerationValues";
 import { throwNotFound, throwValidationError } from "./utils/errors";
 import { MAX_LENGTH } from "./utils/limits";
@@ -11,6 +12,15 @@ const moderationResourceValidator = v.union(
   v.object({ type: v.literal("listing"), id: v.id("RealestateListing") }),
   v.object({ type: v.literal("provider"), id: v.id("providers") }),
 );
+
+// What a moderator must check on a successor or sublet listing.
+const pendingRentalValidator = v.object({
+  kind: v.union(v.literal("successor"), v.literal("sublet")),
+  availableFrom: v.optional(v.number()),
+  availableUntil: v.optional(v.number()),
+  landlordConsent: v.boolean(),
+  ended: v.boolean(),
+});
 
 const pendingPublicationValidator = v.union(
   v.object({
@@ -33,6 +43,7 @@ const pendingPublicationValidator = v.union(
     href: v.string(),
     // Submitted by a Premium member: reviewed first.
     priority: v.boolean(),
+    rental: v.optional(pendingRentalValidator),
   }),
   v.object({
     resource: v.object({ type: v.literal("provider"), id: v.id("providers") }),
@@ -93,6 +104,18 @@ export const listPending = adminQuery({
         submittedAt: listing.updatedAt,
         href: `/listing/${listing.slug}`,
         priority: await isPriority(listing.authorId),
+        rental:
+          listing.listingMode === "rent" &&
+          (listing.rentalKind === "successor" ||
+            listing.rentalKind === "sublet")
+            ? {
+                kind: listing.rentalKind,
+                availableFrom: listing.availableFrom,
+                availableUntil: listing.availableUntil,
+                landlordConsent: listing.landlordConsent === true,
+                ended: isEndedSublet(listing),
+              }
+            : undefined,
       })),
       ...providers.map(async (provider) => ({
         resource: { type: "provider" as const, id: provider._id },
@@ -204,6 +227,9 @@ export const decide = adminMutation({
     if (!listing) throwNotFound("Listing not found");
     if (listing.status !== "pending") {
       throwValidationError("This listing is no longer pending moderation");
+    }
+    if (decision === "approved" && isEndedSublet(listing)) {
+      throwValidationError("This sublet has already ended: reject it instead");
     }
     await ctx.db.patch(listing._id, {
       status: nextStatus,

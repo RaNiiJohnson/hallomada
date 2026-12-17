@@ -14,6 +14,10 @@ import { useFileUpload } from "@/hooks/use-file-upload";
 import { useTypedR2Upload } from "@/hooks/use-r2-typed-upload";
 import type { ListingListDetails } from "@/lib/convexTypes";
 import { api } from "@convex/_generated/api";
+import {
+  isRoomPropertyType,
+  needsLandlordConsent,
+} from "@hallomada/shared/listing-options";
 import { ListingFormFields } from "./listing-form/listing-form-fields";
 import {
   createListingFormSchema,
@@ -31,6 +35,11 @@ export {
   listingModeValues,
   listingTypeValues,
 } from "./listing-form/listing-form-schema";
+
+/** An empty optional number input means "no value". */
+function optionalNumber(raw: string) {
+  return raw.trim() ? Number(raw) : undefined;
+}
 
 const missingImagePreview =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect width='100%25' height='100%25' fill='%23e5e7eb'/%3E%3C/svg%3E";
@@ -140,6 +149,8 @@ export function ListingForm({ listing, onSuccess }: ListingFormProps) {
       );
 
       const isRental = data.listingMode === "rent";
+      const isRoom = isRoomPropertyType(data.propertyType);
+      const rentalKind = isRental ? data.rentalKind : undefined;
       const values = {
         title: data.title,
         propertyType: data.propertyType,
@@ -148,9 +159,6 @@ export function ListingForm({ listing, onSuccess }: ListingFormProps) {
         neighborhood: data.neighborhood || undefined,
         price: Number(data.price),
         area: Number(data.area),
-        bedrooms: Number(data.bedrooms),
-        bathrooms: Number(data.bathrooms),
-        floor: Number(data.floor),
         pets: data.pets,
         description: data.description,
         extras: data.extras ?? [],
@@ -166,6 +174,20 @@ export function ListingForm({ listing, onSuccess }: ListingFormProps) {
       const charges = isRental && data.charges ? Number(data.charges) : undefined;
       const deposit = isRental && data.deposit ? Number(data.deposit) : undefined;
       const location = data.showMap ? data.location : undefined;
+      // Only the fields that apply are sent; the server rejects the others.
+      const homeDetails = {
+        bedrooms: optionalNumber(data.bedrooms),
+        bathrooms: optionalNumber(data.bathrooms),
+        floor: optionalNumber(data.floor),
+        flatmates: isRoom ? optionalNumber(data.flatmates) : undefined,
+      };
+      const availableUntil =
+        rentalKind === "sublet" && data.availableUntil
+          ? parseLocalCalendarDate(data.availableUntil).getTime()
+          : undefined;
+      const landlordConsent = needsLandlordConsent(rentalKind)
+        ? data.landlordConsent
+        : undefined;
 
       if (listing) {
         await updateListing({
@@ -180,6 +202,13 @@ export function ListingForm({ listing, onSuccess }: ListingFormProps) {
             charges: charges ?? null,
             deposit: deposit ?? null,
             availableFrom: availableFrom ?? null,
+            bedrooms: homeDetails.bedrooms ?? null,
+            bathrooms: homeDetails.bathrooms ?? null,
+            floor: homeDetails.floor ?? null,
+            flatmates: homeDetails.flatmates ?? null,
+            rentalKind,
+            availableUntil: availableUntil ?? null,
+            landlordConsent: landlordConsent ?? null,
           },
         });
       } else {
@@ -193,6 +222,10 @@ export function ListingForm({ listing, onSuccess }: ListingFormProps) {
           charges,
           deposit,
           availableFrom,
+          ...homeDetails,
+          rentalKind,
+          availableUntil,
+          landlordConsent,
         });
       }
 

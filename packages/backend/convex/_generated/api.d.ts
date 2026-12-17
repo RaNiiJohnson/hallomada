@@ -53,6 +53,7 @@ import type * as listings_imageUrls from "../listings/imageUrls.js";
 import type * as listings_mutations from "../listings/mutations.js";
 import type * as listings_privacy from "../listings/privacy.js";
 import type * as listings_queries from "../listings/queries.js";
+import type * as listings_shape from "../listings/shape.js";
 import type * as listings_translate from "../listings/translate.js";
 import type * as me_queries from "../me/queries.js";
 import type * as notifications_admin from "../notifications/admin.js";
@@ -142,6 +143,7 @@ declare const fullApi: ApiFromModules<{
   "listings/mutations": typeof listings_mutations;
   "listings/privacy": typeof listings_privacy;
   "listings/queries": typeof listings_queries;
+  "listings/shape": typeof listings_shape;
   "listings/translate": typeof listings_translate;
   "me/queries": typeof me_queries;
   "notifications/admin": typeof notifications_admin;

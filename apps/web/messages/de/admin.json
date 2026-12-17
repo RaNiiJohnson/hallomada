@@ -67,7 +67,18 @@
       "submittedBy": "Eingereicht von {name} am {date}",
       "approve": "Freigeben",
       "reject": "Ablehnen",
-      "priority": "Priorität"
+      "priority": "Priorität",
+      "rental": {
+        "kinds": {
+          "successor": "Nachmieter gesucht",
+          "sublet": "Zwischenmiete"
+        },
+        "dates": "Vom {from} bis {until}",
+        "datesUntil": "Bis {until}",
+        "consentGiven": "Zustimmung des Vermieters vom Autor bestätigt",
+        "consentMissing": "Zustimmung des Vermieters nicht bestätigt",
+        "ended": "Enddatum überschritten: Diese Anzeige kann nicht mehr freigegeben werden."
+      }
     },
     "toast": {
       "approved": "Anzeige freigegeben und veröffentlicht.",

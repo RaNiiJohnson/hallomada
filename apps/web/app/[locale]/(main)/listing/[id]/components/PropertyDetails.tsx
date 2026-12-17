@@ -35,6 +35,7 @@ import {
   Bed,
   Calendar,
   Clock3,
+  Info,
   Layers3,
   Mail,
   MapPin,
@@ -42,6 +43,7 @@ import {
   PawPrint,
   Square,
   User,
+  Users,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -49,6 +51,11 @@ import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import { toast } from "sonner";
 import { PriceDisplay } from "../../_component/price";
+import {
+  RentalKindBadge,
+  specialRentalKind,
+} from "../../_component/rental-kind-badge";
+import { isRoomPropertyType } from "@hallomada/shared/listing-options";
 import { ImageGrid } from "./ImageGrid";
 
 interface PropertyDetailsProps {
@@ -129,6 +136,41 @@ export function PropertyDetails({
     property.status === undefined || property.status === "active";
   const formatNumber = (value: number) =>
     new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
+  const rentalKind = specialRentalKind(property);
+  const isRoom = isRoomPropertyType(property.propertyType);
+  // Whole-home details are optional for a room, so show only those given.
+  const features = [
+    property.bedrooms !== undefined && {
+      key: "bedrooms",
+      icon: Bed,
+      value: formatNumber(property.bedrooms),
+      label: tListing("details.bedrooms"),
+    },
+    property.bathrooms !== undefined && {
+      key: "bathrooms",
+      icon: Bath,
+      value: formatNumber(property.bathrooms),
+      label: tListing("details.bathrooms"),
+    },
+    {
+      key: "area",
+      icon: Square,
+      value: `${formatNumber(property.area)}\u00a0m²`,
+      label: tListing(isRoom ? "details.roomArea" : "details.area"),
+    },
+    property.floor !== undefined && {
+      key: "floor",
+      icon: Layers3,
+      value: formatNumber(property.floor),
+      label: tListing("details.floorLabel"),
+    },
+    property.flatmates !== undefined && {
+      key: "flatmates",
+      icon: Users,
+      value: formatNumber(property.flatmates),
+      label: tListing("details.flatmates"),
+    },
+  ].filter((feature) => feature !== false);
   const contactLinks = getListingContactLinks(property.contact);
   const [contactOpen, setContactOpen] = useState(false);
 
@@ -244,6 +286,7 @@ export function PropertyDetails({
                     >[0],
                   )}
                 </Badge>
+                <RentalKindBadge listing={property} />
                 {property.status === "closed" && (
                   <Badge variant="secondary">
                     {tListing("details.closed")}
@@ -354,55 +397,30 @@ export function PropertyDetails({
                 {tListing("details.featuresTitle")}
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                  <Bed className="h-5 w-5 text-primary" />
-                  <div>
-                    <div className="font-medium tabular-nums">
-                      {formatNumber(property.bedrooms)}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      {tListing("details.bedrooms")}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                  <Bath className="h-5 w-5 text-primary" />
-                  <div>
-                    <div className="font-medium tabular-nums">
-                      {formatNumber(property.bathrooms)}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      {tListing("details.bathrooms")}
+                {features.map(({ key, icon: Icon, value, label }) => (
+                  <div
+                    key={key}
+                    className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg"
+                  >
+                    <Icon className="h-5 w-5 text-primary" />
+                    <div>
+                      <div className="font-medium tabular-nums whitespace-nowrap">
+                        {value}
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        {label}
+                      </div>
                     </div>
                   </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                  <Square className="h-5 w-5 text-primary" />
-                  <div>
-                    <div className="font-medium tabular-nums whitespace-nowrap">
-                      {formatNumber(property.area)}
-                      {"\u00a0"}m²
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      {tListing("details.area")}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                  <Layers3 className="h-5 w-5 text-primary" />
-                  <div>
-                    <div className="font-medium">
-                      {formatNumber(property.floor)}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      {tListing("details.floorLabel")}
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
+
+              {rentalKind && (
+                <div className="mt-6 flex items-start gap-3 rounded-lg border border-sky-600/30 bg-sky-600/5 p-3 text-sm">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-400" />
+                  <span>{tListing(`details.rentalKindNotice.${rentalKind}`)}</span>
+                </div>
+              )}
 
               {/* Disponibilité et animaux */}
               <div className="mt-6 space-y-3">
@@ -425,6 +443,22 @@ export function PropertyDetails({
                     </span>
                   </div>
                 )}
+                {rentalKind === "sublet" &&
+                  property.availableUntil !== undefined && (
+                    <div className="flex items-center gap-3">
+                      <Calendar className="h-5 w-5 text-primary" />
+                      <span className="font-medium">
+                        {tListing("details.availableUntil")}
+                      </span>
+                      <span>
+                        {formatDateWithFallback(
+                          property.availableUntil,
+                          locale,
+                          "",
+                        )}
+                      </span>
+                    </div>
+                  )}
 
                 <div className="flex items-center gap-3">
                   <PawPrint className="h-5 w-5 text-primary" />

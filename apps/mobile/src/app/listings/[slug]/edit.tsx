@@ -24,14 +24,37 @@ export default function EditListingScreen() {
       initial={listing}
       initialEmail={user.email}
       submitLabel="Enregistrer"
-      onSubmit={async ({ contact, charges, deposit, availableFrom, ...patch }) => {
+      onSubmit={async ({
+        contact,
+        charges,
+        deposit,
+        availableFrom,
+        bedrooms,
+        bathrooms,
+        floor,
+        flatmates,
+        availableUntil,
+        landlordConsent,
+        ...patch
+      }) => {
         try {
           await updateListing({
             listingId: listing._id,
             // Without verified access the form never saw the stored contact: keep it.
             contact: listing.contact ? contact : undefined,
             // null clears a value the owner removed.
-            patch: { ...patch, charges: charges ?? null, deposit: deposit ?? null, availableFrom: availableFrom ?? null },
+            patch: {
+              ...patch,
+              charges: charges ?? null,
+              deposit: deposit ?? null,
+              availableFrom: availableFrom ?? null,
+              bedrooms: bedrooms ?? null,
+              bathrooms: bathrooms ?? null,
+              floor: floor ?? null,
+              flatmates: flatmates ?? null,
+              availableUntil: availableUntil ?? null,
+              landlordConsent: landlordConsent ?? null,
+            },
           });
           router.back();
           Alert.alert('Annonce modifiée', 'Vos modifications seront visibles après validation.');

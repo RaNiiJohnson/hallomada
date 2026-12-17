@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import type { MouseEvent } from "react";
 import { PriceDisplay } from "../price";
+import { RentalKindBadge } from "../rental-kind-badge";
 import { BookmarkButton } from "./bookmarkButton";
 
 /** Photo card with a floating title/price panel, shared by the listings grid and the home page preview. */
@@ -48,13 +49,16 @@ export function ListingCard({
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        <Badge className="absolute top-2 left-2 z-10">
-          {t(
-            `labels.listingTypes.${listing.propertyType}` as Parameters<
-              typeof t
-            >[0],
-          )}
-        </Badge>
+        <div className="absolute top-2 left-2 right-14 z-10 flex flex-wrap items-start gap-1">
+          <Badge>
+            {t(
+              `labels.listingTypes.${listing.propertyType}` as Parameters<
+                typeof t
+              >[0],
+            )}
+          </Badge>
+          <RentalKindBadge listing={listing} />
+        </div>
         {listing.status === "pending" ? (
           <Badge className="absolute right-2 top-12 z-10 bg-amber-500 text-amber-950 hover:bg-amber-500">
             {t("list.pending")}

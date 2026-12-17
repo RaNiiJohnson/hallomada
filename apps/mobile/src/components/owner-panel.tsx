@@ -62,11 +62,14 @@ export function OwnerPanel({
   noun,
   onSetStatus,
   onEdit,
+  reopenBlocked,
 }: {
   status?: PublicationStatus;
   noun: 'offre' | 'annonce' | 'page';
   onSetStatus: (next: OwnerStatus) => Promise<unknown>;
   onEdit?: () => void;
+  /** Why the publication cannot go back online for now; hides reactivate and republish. */
+  reopenBlocked?: string;
 }) {
   const [pending, setPending] = useState<OwnerStatus | null>(null);
 
@@ -100,7 +103,9 @@ export function OwnerPanel({
       </View>
       <View style={styles.actions}>
         {onEdit ? <Button label="Modifier" icon="create-outline" size="sm" onPress={onEdit} /> : null}
-        {transitions(status, noun).map((transition) => (
+        {transitions(status, noun)
+          .filter((transition) => !reopenBlocked || (transition.next !== 'active' && transition.next !== 'pending'))
+          .map((transition) => (
           <Button
             key={transition.next}
             label={transition.label}
@@ -113,6 +118,11 @@ export function OwnerPanel({
           />
         ))}
       </View>
+      {reopenBlocked && (status === 'closed' || status === 'archived') ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          {reopenBlocked}
+        </ThemedText>
+      ) : null}
     </Card>
   );
 }

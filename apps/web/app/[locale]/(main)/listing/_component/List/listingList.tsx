@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ListingListItem } from "@/lib/convexTypes";
+import { LISTING_RENTAL_KINDS } from "@hallomada/shared/listing-options";
 import { cn } from "@/lib/utils";
 import { api } from "@convex/_generated/api";
 import clsx from "clsx";
@@ -28,6 +29,7 @@ export function ListingList() {
     search: parseAsString.withDefault(""),
     type: parseAsString.withDefault(""),
     bedrooms: parseAsInteger.withDefault(0),
+    rental: parseAsString.withDefault(""),
     minPrice: parseAsInteger.withDefault(0),
     maxPrice: parseAsInteger.withDefault(0),
     mode: parseAsString.withDefault(""),
@@ -49,6 +51,7 @@ export function ListingList() {
         filters.mode === "rent" || filters.mode === "sale"
           ? filters.mode
           : undefined,
+      rentalKind: LISTING_RENTAL_KINDS.find((kind) => kind === filters.rental),
       bedrooms: filters.bedrooms,
       minPrice: filters.minPrice > 0 ? filters.minPrice : undefined,
       maxPrice: filters.maxPrice > 0 ? filters.maxPrice : undefined,
