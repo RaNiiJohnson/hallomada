@@ -28,6 +28,7 @@ import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { useEffect, useState, useTransition } from "react";
 import { useDebounce } from "use-debounce";
 import { listingTypeValues } from "./forms/listingForm";
+import { LISTING_RENTAL_KINDS } from "@hallomada/shared/listing-options";
 
 const BEDROOMS_OPTIONS = ["1", "2", "3", "4"] as const;
 
@@ -42,6 +43,7 @@ export function RealEstatesFilters() {
     search: parseAsString.withDefault(""),
     type: parseAsString.withDefault("all"),
     bedrooms: parseAsInteger.withDefault(0),
+    rental: parseAsString.withDefault("all"),
     minPrice: parseAsInteger.withDefault(0),
     maxPrice: parseAsInteger.withDefault(0),
     bookmarkedOnly: parseAsString.withDefault("false"),
@@ -98,6 +100,7 @@ export function RealEstatesFilters() {
       search: null,
       type: "all",
       bedrooms: 0,
+      rental: null,
       minPrice: null,
       maxPrice: null,
       bookmarkedOnly: "false",
@@ -180,6 +183,31 @@ export function RealEstatesFilters() {
                                     typeof t
                                   >[0],
                                 )}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-2 block">
+                          {t("filters.rentalKind")}
+                        </label>
+                        <Select
+                          value={filters.rental}
+                          onValueChange={(value) => {
+                            setFilters({ rental: value === "all" ? null : value });
+                          }}
+                        >
+                          <SelectTrigger>
+                            <SelectValue placeholder={t("filters.rentalKindAll")} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">
+                              {t("filters.rentalKindAll")}
+                            </SelectItem>
+                            {LISTING_RENTAL_KINDS.map((kind) => (
+                              <SelectItem key={kind} value={kind}>
+                                {t(`filters.rentalKinds.${kind}`)}
                               </SelectItem>
                             ))}
                           </SelectContent>

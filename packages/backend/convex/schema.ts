@@ -205,10 +205,15 @@ export default defineSchema({
     currency: v.literal("EUR"),
     period: v.optional(v.literal("month")),
 
+    // For a room or a shared flat, `area` is the room's own surface.
     area: v.number(),
-    bedrooms: v.number(),
-    bathrooms: v.number(),
-    floor: v.number(),
+    // Required for apartments, houses and studios; optional for a room or a
+    // shared flat (checked in listings/shape.ts).
+    bedrooms: v.optional(v.number()),
+    bathrooms: v.optional(v.number()),
+    floor: v.optional(v.number()),
+    // Rooms and shared flats only: how many people already live there.
+    flatmates: v.optional(v.number()),
     pets: v.boolean(),
 
     images: v.array(
@@ -224,6 +229,20 @@ export default defineSchema({
     extras: v.array(v.string()),
 
     availableFrom: v.optional(v.number()),
+    // Rentals only. Missing on older rentals = "regular".
+    rentalKind: v.optional(
+      v.union(
+        v.literal("regular"),
+        // Nachmieter: the tenant looks for someone to take over the lease.
+        v.literal("successor"),
+        // Zwischenmiete: a temporary sublet that ends on `availableUntil`.
+        v.literal("sublet"),
+      ),
+    ),
+    // Sublets only: last available day. The listing closes after it.
+    availableUntil: v.optional(v.number()),
+    // Successor and sublet only: the author confirms the landlord agrees.
+    landlordConsent: v.optional(v.boolean()),
 
     authorId: v.string(),
     authorName: v.optional(v.string()),
@@ -246,6 +265,7 @@ export default defineSchema({
   })
     .index("by_authorId", ["authorId"])
     .index("by_status", ["status"])
+    .index("by_status_and_availableUntil", ["status", "availableUntil"])
     .index("by_city", ["city"])
     .index("by_propertyType", ["propertyType"])
     .index("by_listedAt", ["listedAt"])

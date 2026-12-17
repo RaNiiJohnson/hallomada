@@ -20,4 +20,12 @@ crons.interval(
   {},
 );
 
+// Takes sublets offline once their last available day has passed.
+crons.interval(
+  "close ended sublets",
+  { hours: 1 },
+  internal.listings.mutations.closeEndedSublets,
+  {},
+);
+
 export default crons;

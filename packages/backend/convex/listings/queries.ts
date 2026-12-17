@@ -18,6 +18,7 @@ import { getPublicAuthorSlug } from "../posts/publicAuthorSlug";
 import { r2 } from "../integrations/r2";
 import { resolveListingImages } from "./imageUrls";
 import { redactSensitivePublicListingText } from "./privacy";
+import { rentalKindValidator } from "./shape";
 
 // Resolve R2 storageId keys to signed URLs.
 // Falls back to the old Cloudinary secureUrl for existing records.
@@ -235,6 +236,8 @@ export const getListing = query({
       ),
     ),
     listingMode: v.optional(v.union(v.literal("rent"), v.literal("sale"))),
+    // "regular" also matches older rentals saved without a rental kind.
+    rentalKind: v.optional(rentalKindValidator),
     bedrooms: v.optional(v.number()),
     minPrice: v.optional(v.number()),
     maxPrice: v.optional(v.number()),
@@ -245,6 +248,7 @@ export const getListing = query({
       searchTerm,
       propertyType,
       listingMode,
+      rentalKind,
       bedrooms,
       minPrice,
       maxPrice,
@@ -325,6 +329,19 @@ export const getListing = query({
       }
       if (listingMode) {
         expr = q.and(expr, q.eq(q.field("listingMode"), listingMode));
+      }
+      if (rentalKind) {
+        // A rental kind only exists on rentals.
+        expr = q.and(expr, q.eq(q.field("listingMode"), "rent"));
+        expr = q.and(
+          expr,
+          rentalKind === "regular"
+            ? q.or(
+                q.eq(q.field("rentalKind"), "regular"),
+                q.eq(q.field("rentalKind"), undefined),
+              )
+            : q.eq(q.field("rentalKind"), rentalKind),
+        );
       }
       if (!searchTerm && bedrooms && bedrooms > 0) {
         expr = q.and(expr, q.eq(q.field("bedrooms"), bedrooms));

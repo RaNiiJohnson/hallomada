@@ -40,6 +40,13 @@
     "bedrooms2": "2 chambres",
     "bedrooms3": "3 chambres",
     "bedrooms4": "4+ chambres",
+    "rentalKind": "Type de location",
+    "rentalKindAll": "Tous",
+    "rentalKinds": {
+      "regular": "Location classique",
+      "successor": "Nachmieter",
+      "sublet": "Sous-location"
+    },
     "minPrice": "Prix min (€)",
     "maxPrice": "Prix max (€)"
   },
@@ -60,7 +67,8 @@
       "restore": "Restaurer",
       "resubmit": "Renvoyer pour validation",
       "success": "Statut de l'annonce mis à jour.",
-      "error": "Impossible de mettre à jour le statut de l'annonce."
+      "error": "Impossible de mettre à jour le statut de l'annonce.",
+      "subletEnded": "Sous-location terminée : modifiez la date de fin pour relancer l'annonce."
     },
     "archive": {
       "trigger": "Archiver",
@@ -105,6 +113,7 @@
       "title": "Titre de l'annonce *",
       "propertyType": "Type de bien *",
       "listingMode": "Mode d'annonce *",
+      "rentalKind": "Type de location *",
       "city": "Ville / Localité *",
       "neighborhood": "Quartier ou code postal approximatif (optionnel)",
       "showMap": "Afficher un emplacement approximatif sur la carte",
@@ -113,13 +122,20 @@
       "priceRent": "Loyer mensuel total *",
       "priceSale": "Prix de vente *",
       "area": "Surface *",
+      "roomArea": "Surface de la chambre (m²) *",
       "bedrooms": "Chambres *",
       "bathrooms": "Salles de bain *",
       "floor": "Étage *",
+      "flatmates": "Nombre de colocataires (optionnel)",
+      "bedroomsOptional": "Chambres dans le logement (optionnel)",
+      "bathroomsOptional": "Salles de bain dans le logement (optionnel)",
+      "floorOptional": "Étage (optionnel)",
       "deposit": "Caution (optionnel)",
       "charges": "Charges (optionnel)",
       "pets": "Animaux de compagnie autorisés (optionnel)",
       "availableFrom": "Disponible à partir du *",
+      "availableUntil": "Disponible jusqu'au *",
+      "availableUntilHint": "Dernier jour de la sous-location. L'annonce se clôture automatiquement après cette date.",
       "contactMethods": "Moyen de contact *",
       "contactMethodsHint": "Indiquez WhatsApp, e-mail, ou les deux.",
       "contactPhone": "Numéro WhatsApp (optionnel)",
@@ -145,6 +161,7 @@
       "bedrooms": "Ex: 3",
       "bathrooms": "Ex: 1",
       "floor": "Ex: 2",
+      "flatmates": "Ex: 2",
       "deposit": "Ex: 1700",
       "charges": "Ex: 150",
       "selectDate": "Sélectionner une date",
@@ -163,6 +180,11 @@
       "bathroomsReq": "Le nombre de salles de bain est requis",
       "floorReq": "L'étage est requis",
       "availableFromReq": "La date de disponibilité est requise",
+      "rentalKindReq": "Choisissez le type de location",
+      "availableUntilReq": "La date de fin est requise pour une sous-location",
+      "availableUntilAfter": "La date de fin doit être après la date de disponibilité",
+      "availableUntilPast": "La date de fin est déjà passée",
+      "landlordConsentReq": "L'accord du propriétaire est requis",
       "contactReq": "Indiquez un e-mail ou un numéro WhatsApp",
       "descMin": "La description doit contenir au moins 10 caractères",
       "emailInvalid": "Saisissez une adresse email valide",
@@ -220,6 +242,24 @@
         "title": "Un simple contact",
         "text": "Les candidats vous écrivent directement par WhatsApp ou par e-mail, sans dossier."
       }
+    },
+    "rentalKind": {
+      "regular": {
+        "title": "Location classique",
+        "text": "Vous louez le logement en tant que propriétaire ou gestionnaire."
+      },
+      "successor": {
+        "title": "Reprise de bail (Nachmieter)",
+        "text": "Vous quittez votre logement et cherchez quelqu'un pour reprendre votre bail."
+      },
+      "sublet": {
+        "title": "Sous-location temporaire (Zwischenmiete)",
+        "text": "Vous sous-louez votre logement pendant votre absence."
+      }
+    },
+    "landlordConsent": {
+      "successor": "J'ai l'accord de mon propriétaire pour chercher un Nachmieter. Le propriétaire reste libre d'accepter ou non le candidat.",
+      "sublet": "J'ai l'autorisation de mon propriétaire pour sous-louer (Untervermietungserlaubnis)."
     }
   },
   "labels": {
@@ -253,6 +293,19 @@
     "petsAllowed": "Acceptés",
     "petsNotAllowed": "Animaux non acceptés",
     "availableFrom": "Disponible à partir du",
+    "roomArea": "Surface de la chambre",
+    "flatmates": "Colocataires",
+    "availableUntil": "Disponible jusqu'au :",
+    "rentalKinds": {
+      "successor": "Reprise de bail (Nachmieter)",
+      "sublet": "Sous-location"
+    },
+    "subletRange": "Sous-location · du {from} au {until}",
+    "subletUntil": "Sous-location · jusqu'au {until}",
+    "rentalKindNotice": {
+      "successor": "Le propriétaire doit valider le nouveau locataire.",
+      "sublet": "Location temporaire : vérifiez les dates avant de postuler."
+    },
     "description": "Description",
     "location": "Localisation",
     "contact": "Contacter le propriétaire",

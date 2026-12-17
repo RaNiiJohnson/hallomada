@@ -9,6 +9,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useMutation } from "convex/react";
 import type { PublicationStatus } from "@hallomada/shared/publication-lifecycle";
+import { hasSubletEnded } from "@hallomada/shared/listing-options";
 
 type ListingStatus = PublicationStatus;
 type MutableListingStatus = Exclude<ListingStatus, "rejected">;
@@ -16,14 +17,25 @@ type MutableListingStatus = Exclude<ListingStatus, "rejected">;
 export function ListingLifecycleActions({
   listingId,
   status = "active",
+  subletEndsAt,
 }: {
   listingId: Id<"RealestateListing">;
   status?: ListingStatus;
+  /** End date of a sublet; an ended sublet must get a new date before going live again. */
+  subletEndsAt?: number;
 }) {
   const setListingStatus = useMutation(api.listings.mutations.setListingStatus);
   const [pendingStatus, setPendingStatus] =
     useState<MutableListingStatus | null>(null);
   const t = useTranslations("listing.dialogs.lifecycle");
+  const [now] = useState(() => Date.now());
+  const subletEnded =
+    subletEndsAt !== undefined && hasSubletEnded(subletEndsAt, now);
+  const subletEndedHint = (
+    <span className="max-w-64 self-center text-xs text-muted-foreground">
+      {t("subletEnded")}
+    </span>
+  );
 
   async function changeStatus(nextStatus: MutableListingStatus) {
     setPendingStatus(nextStatus);
@@ -42,6 +54,7 @@ export function ListingLifecycleActions({
     pendingStatus === nextStatus ? <Loader2 className="size-4 animate-spin" /> : null;
 
   if (status === "archived") {
+    if (subletEnded) return subletEndedHint;
     return (
       <Button
         size="sm"
@@ -60,15 +73,19 @@ export function ListingLifecycleActions({
   if (status === "closed") {
     return (
       <>
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={isPending}
-          onClick={() => changeStatus("active")}
-        >
-          {iconFor("active") ?? <RotateCcw className="size-4" />}
-          {t("reopen")}
-        </Button>
+        {subletEnded ? (
+          subletEndedHint
+        ) : (
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={isPending}
+            onClick={() => changeStatus("active")}
+          >
+            {iconFor("active") ?? <RotateCcw className="size-4" />}
+            {t("reopen")}
+          </Button>
+        )}
         <Button
           size="sm"
           variant="destructive"

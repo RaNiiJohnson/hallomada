@@ -5,7 +5,7 @@ import { ThemedText } from './themed-text';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-export type BadgeTone = 'neutral' | 'primary' | 'solid' | 'secondary' | 'info' | 'warning' | 'danger';
+export type BadgeTone = 'neutral' | 'primary' | 'solid' | 'secondary' | 'info' | 'sky' | 'warning' | 'danger';
 
 /** Small pill label. */
 export function Badge({ label, tone = 'neutral', icon }: { label: string; tone?: BadgeTone; icon?: IconName }) {
@@ -17,6 +17,7 @@ export function Badge({ label, tone = 'neutral', icon }: { label: string; tone?:
     solid: { background: theme.primary, color: theme.primaryForeground },
     secondary: { background: theme.secondary, color: theme.text },
     info: { background: theme.infoSoft, color: theme.info },
+    sky: { background: theme.sky, color: theme.skyForeground },
     warning: { background: theme.warningSoft, color: theme.warning },
     danger: { background: theme.destructiveSoft, color: theme.destructive },
   }[tone];

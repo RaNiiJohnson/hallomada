@@ -40,6 +40,13 @@
     "bedrooms2": "2 Schlafzimmer",
     "bedrooms3": "3 Schlafzimmer",
     "bedrooms4": "4+ Schlafzimmer",
+    "rentalKind": "Mietart",
+    "rentalKindAll": "Alle",
+    "rentalKinds": {
+      "regular": "Reguläre Vermietung",
+      "successor": "Nachmieter",
+      "sublet": "Zwischenmiete"
+    },
     "minPrice": "Min. Preis (€)",
     "maxPrice": "Max. Preis (€)"
   },
@@ -60,7 +67,8 @@
       "restore": "Wiederherstellen",
       "resubmit": "Erneut zur Prüfung einreichen",
       "success": "Anzeigenstatus aktualisiert.",
-      "error": "Anzeigenstatus konnte nicht aktualisiert werden."
+      "error": "Anzeigenstatus konnte nicht aktualisiert werden.",
+      "subletEnded": "Zwischenmiete beendet: Ändern Sie das Enddatum, um die Anzeige wieder zu veröffentlichen."
     },
     "archive": {
       "trigger": "Archivieren",
@@ -105,6 +113,7 @@
       "title": "Titel der Anzeige *",
       "propertyType": "Immobilientyp *",
       "listingMode": "Angebotsart *",
+      "rentalKind": "Mietart *",
       "city": "Stadt / Ort *",
       "neighborhood": "Ungefähres Viertel oder Postleitzahl (optional)",
       "showMap": "Ungefähren Standort auf der Karte anzeigen",
@@ -113,13 +122,20 @@
       "priceRent": "Monatliche Gesamtmiete *",
       "priceSale": "Verkaufspreis *",
       "area": "Wohnfläche *",
+      "roomArea": "Zimmergröße (m²) *",
       "bedrooms": "Schlafzimmer *",
       "bathrooms": "Badezimmer *",
       "floor": "Etage *",
+      "flatmates": "Anzahl der Mitbewohner (optional)",
+      "bedroomsOptional": "Schlafzimmer in der Wohnung (optional)",
+      "bathroomsOptional": "Badezimmer in der Wohnung (optional)",
+      "floorOptional": "Etage (optional)",
       "deposit": "Kaution (optional)",
       "charges": "Nebenkosten (optional)",
       "pets": "Haustiere erlaubt (optional)",
       "availableFrom": "Verfügbar ab *",
+      "availableUntil": "Verfügbar bis *",
+      "availableUntilHint": "Letzter Tag der Zwischenmiete. Die Anzeige wird nach diesem Datum automatisch geschlossen.",
       "contactMethods": "Kontaktmethode *",
       "contactMethodsHint": "Gib WhatsApp, E-Mail oder beides an.",
       "contactPhone": "WhatsApp-Nummer (optional)",
@@ -145,6 +161,7 @@
       "bedrooms": "Z.B. 3",
       "bathrooms": "Z.B. 1",
       "floor": "Z.B. 2",
+      "flatmates": "Z.B. 2",
       "deposit": "Z.B. 1700",
       "charges": "Z.B. 150",
       "selectDate": "Datum auswählen",
@@ -163,6 +180,11 @@
       "bathroomsReq": "Die Anzahl der Badezimmer ist erforderlich",
       "floorReq": "Die Etage ist erforderlich",
       "availableFromReq": "Das Verfügbarkeitsdatum ist erforderlich",
+      "rentalKindReq": "Wählen Sie die Mietart",
+      "availableUntilReq": "Für eine Zwischenmiete ist ein Enddatum erforderlich",
+      "availableUntilAfter": "Das Enddatum muss nach dem Verfügbarkeitsdatum liegen",
+      "availableUntilPast": "Das Enddatum liegt bereits in der Vergangenheit",
+      "landlordConsentReq": "Die Zustimmung des Vermieters ist erforderlich",
       "contactReq": "Gib eine E-Mail-Adresse oder WhatsApp-Nummer an",
       "descMin": "Die Beschreibung muss mindestens 10 Zeichen lang sein",
       "emailInvalid": "Gib eine gültige E-Mail-Adresse ein",
@@ -220,6 +242,24 @@
         "title": "Nur Kontakt",
         "text": "Interessenten schreiben Ihnen direkt per WhatsApp oder E-Mail, ohne Mappe."
       }
+    },
+    "rentalKind": {
+      "regular": {
+        "title": "Reguläre Vermietung",
+        "text": "Sie vermieten die Wohnung als Eigentümer oder Verwalter."
+      },
+      "successor": {
+        "title": "Nachmieter gesucht",
+        "text": "Sie ziehen aus und suchen jemanden, der Ihren Mietvertrag übernimmt."
+      },
+      "sublet": {
+        "title": "Zwischenmiete",
+        "text": "Sie vermieten Ihre Wohnung unter, während Sie abwesend sind."
+      }
+    },
+    "landlordConsent": {
+      "successor": "Ich habe die Zustimmung meines Vermieters, einen Nachmieter zu suchen. Der Vermieter entscheidet frei, ob er den Interessenten akzeptiert.",
+      "sublet": "Ich habe die Erlaubnis meines Vermieters zur Untervermietung (Untervermietungserlaubnis)."
     }
   },
   "labels": {
@@ -253,6 +293,19 @@
     "petsAllowed": "Erlaubt",
     "petsNotAllowed": "Keine Haustiere",
     "availableFrom": "Verfügbar ab",
+    "roomArea": "Zimmergröße",
+    "flatmates": "Mitbewohner",
+    "availableUntil": "Verfügbar bis:",
+    "rentalKinds": {
+      "successor": "Nachmieter gesucht",
+      "sublet": "Zwischenmiete"
+    },
+    "subletRange": "Zwischenmiete · {from} bis {until}",
+    "subletUntil": "Zwischenmiete · bis {until}",
+    "rentalKindNotice": {
+      "successor": "Der Vermieter muss den neuen Mieter bestätigen.",
+      "sublet": "Befristete Miete: Prüfen Sie die Daten, bevor Sie sich bewerben."
+    },
     "description": "Beschreibung",
     "location": "Standort",
     "contact": "Eigentümer kontaktieren",

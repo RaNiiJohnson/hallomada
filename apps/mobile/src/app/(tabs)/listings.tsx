@@ -14,7 +14,13 @@ import { Chip, Segmented } from '@/components/segmented';
 import { TabList } from '@/components/tab-list';
 import { Spacing } from '@/constants/theme';
 import { useDebounced } from '@/hooks/use-debounced';
-import { type ListingMode, type PropertyType, propertyTypes } from '@/lib/listing-labels';
+import { LISTING_RENTAL_KINDS, type ListingRentalKind } from '@hallomada/shared/listing-options';
+import {
+  type ListingMode,
+  type PropertyType,
+  propertyTypes,
+  rentalKindFilterLabels,
+} from '@/lib/listing-labels';
 
 const PAGE_SIZE = 12;
 
@@ -39,6 +45,11 @@ const bedroomOptions: { value: string | undefined; label: string }[] = [
   { value: '4', label: '4+ chambres' },
 ];
 
+const rentalKindOptions: { value: ListingRentalKind | undefined; label: string }[] = [
+  { value: undefined, label: 'Tous' },
+  ...LISTING_RENTAL_KINDS.map((value) => ({ value, label: rentalKindFilterLabels[value] })),
+];
+
 /** Positive whole number typed in a price field, or undefined. */
 function parsePrice(text: string) {
   const value = Number.parseInt(text.replace(/\D/g, ''), 10);
@@ -52,6 +63,7 @@ export default function ListingsScreen() {
   const [listingMode, setListingMode] = useState<ListingMode>();
   const [propertyType, setPropertyType] = useState<PropertyType>();
   const [bedrooms, setBedrooms] = useState<string>();
+  const [rentalKind, setRentalKind] = useState<ListingRentalKind>();
   const [minInput, setMinInput] = useState('');
   const [maxInput, setMaxInput] = useState('');
   const [favorites, setFavorites] = useState(false);
@@ -60,10 +72,11 @@ export default function ListingsScreen() {
   const minPrice = parsePrice(useDebounced(minInput));
   const maxPrice = parsePrice(useDebounced(maxInput));
   const bookmarkedOnly = favorites && isAuthenticated;
-  const extraCount = (bedrooms ? 1 : 0) + (minPrice || maxPrice ? 1 : 0);
+  const extraCount = (bedrooms ? 1 : 0) + (rentalKind ? 1 : 0) + (minPrice || maxPrice ? 1 : 0);
   const filtered = Boolean(searchTerm || listingMode || propertyType || extraCount || bookmarkedOnly);
   const resetExtra = () => {
     setBedrooms(undefined);
+    setRentalKind(undefined);
     setMinInput('');
     setMaxInput('');
   };
@@ -76,6 +89,7 @@ export default function ListingsScreen() {
       ...(listingMode ? { listingMode } : {}),
       ...(propertyType ? { propertyType } : {}),
       ...(bedrooms ? { bedrooms: Number(bedrooms) } : {}),
+      ...(rentalKind ? { rentalKind } : {}),
       ...(minPrice ? { minPrice } : {}),
       ...(maxPrice ? { maxPrice } : {}),
       ...(bookmarkedOnly ? { bookmarkedOnly } : {}),
@@ -110,6 +124,9 @@ export default function ListingsScreen() {
               <FilterPanel onReset={extraCount ? resetExtra : undefined}>
                 <FilterGroup label="Chambres">
                   <Segmented scroll options={bedroomOptions} value={bedrooms} onChange={setBedrooms} />
+                </FilterGroup>
+                <FilterGroup label="Type de location">
+                  <Segmented scroll options={rentalKindOptions} value={rentalKind} onChange={setRentalKind} />
                 </FilterGroup>
                 <FilterGroup label="Prix (€)">
                   <View style={styles.searchRow}>

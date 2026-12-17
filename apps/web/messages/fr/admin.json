@@ -67,7 +67,18 @@
       "submittedBy": "Soumise par {name}, le {date}",
       "approve": "Valider",
       "reject": "Refuser",
-      "priority": "Prioritaire"
+      "priority": "Prioritaire",
+      "rental": {
+        "kinds": {
+          "successor": "Reprise de bail (Nachmieter)",
+          "sublet": "Sous-location (Zwischenmiete)"
+        },
+        "dates": "Du {from} au {until}",
+        "datesUntil": "Jusqu'au {until}",
+        "consentGiven": "Accord du propriétaire confirmé par l'auteur",
+        "consentMissing": "Accord du propriétaire non confirmé",
+        "ended": "Date de fin dépassée : cette annonce ne peut plus être validée."
+      }
     },
     "toast": {
       "approved": "Annonce validée et publiée.",

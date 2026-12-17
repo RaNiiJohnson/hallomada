@@ -67,7 +67,18 @@
       "submittedBy": "Submitted by {name} on {date}",
       "approve": "Approve",
       "reject": "Reject",
-      "priority": "Priority"
+      "priority": "Priority",
+      "rental": {
+        "kinds": {
+          "successor": "Lease takeover (Nachmieter)",
+          "sublet": "Sublet (Zwischenmiete)"
+        },
+        "dates": "From {from} to {until}",
+        "datesUntil": "Until {until}",
+        "consentGiven": "Landlord's agreement confirmed by the author",
+        "consentMissing": "Landlord's agreement not confirmed",
+        "ended": "End date has passed: this listing can no longer be approved."
+      }
     },
     "toast": {
       "approved": "Listing approved and published.",

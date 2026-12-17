@@ -10,6 +10,9 @@ import {
   MIN_LISTING_FLOOR,
 } from "@hallomada/shared/listing-limits";
 import { isAllowedPublicationTransition } from "@hallomada/shared/publication-lifecycle";
+import { endedSubletCutoff } from "@hallomada/shared/listing-options";
+import { internal } from "../_generated/api";
+import { internalMutation } from "../_generated/server";
 import { authMutation } from "../functions";
 import {
   assertVerifiedUpload,
@@ -29,6 +32,13 @@ import {
   MAX_LENGTH,
 } from "../utils/limits";
 import { containsSensitivePublicListingText } from "./privacy";
+import {
+  assertListingShape,
+  assertSubletNotEnded,
+  clearInapplicableFields,
+  isEndedSublet,
+  rentalKindValidator,
+} from "./shape";
 
 const imageValidator = v.object({
   storageId: v.optional(v.string()),
@@ -141,9 +151,10 @@ function assertListingNumbers(values: {
   charges?: number | null;
   deposit?: number | null;
   area?: number;
-  bedrooms?: number;
-  bathrooms?: number;
-  floor?: number;
+  bedrooms?: number | null;
+  bathrooms?: number | null;
+  floor?: number | null;
+  availableUntil?: number | null;
   images?: unknown[];
 }) {
   const amount = (value: number | null | undefined) =>
@@ -162,6 +173,7 @@ function assertListingNumbers(values: {
   for (const rooms of [values.bedrooms, values.bathrooms]) {
     if (
       rooms !== undefined &&
+      rooms !== null &&
       !(Number.isInteger(rooms) && rooms >= 0 && rooms <= MAX_LISTING_ROOMS)
     ) {
       throwValidationError("Bedrooms and bathrooms must be whole numbers");
@@ -169,6 +181,7 @@ function assertListingNumbers(values: {
   }
   if (
     values.floor !== undefined &&
+    values.floor !== null &&
     !(
       Number.isInteger(values.floor) &&
       values.floor >= MIN_LISTING_FLOOR &&
@@ -177,9 +190,22 @@ function assertListingNumbers(values: {
   ) {
     throwValidationError("Floor must be a whole number within a realistic range");
   }
+  if (
+    typeof values.availableUntil === "number" &&
+    !Number.isFinite(values.availableUntil)
+  ) {
+    throwValidationError("Invalid end date");
+  }
   if (values.images && values.images.length > MAX_LISTING_PHOTOS) {
     throwValidationError(`A listing cannot have more than ${MAX_LISTING_PHOTOS} photos`);
   }
+}
+
+/** A field the patch sets (value), clears (null) or leaves alone (undefined). */
+function setOrClear<K extends string, T>(key: K, value: T | null | undefined) {
+  return (value === undefined ? {} : { [key]: value ?? undefined }) as Partial<
+    Record<K, T | undefined>
+  >;
 }
 
 function assertListingCity(city: string) {
@@ -212,9 +238,11 @@ export const createListing = authMutation({
     charges: v.optional(v.number()),
     deposit: v.optional(v.number()),
     area: v.number(),
-    bedrooms: v.number(),
-    bathrooms: v.number(),
-    floor: v.number(),
+    // Required for apartments, houses and studios (see ./shape.ts).
+    bedrooms: v.optional(v.number()),
+    bathrooms: v.optional(v.number()),
+    floor: v.optional(v.number()),
+    flatmates: v.optional(v.number()),
     pets: v.boolean(),
     images: v.array(
       v.object({
@@ -227,6 +255,10 @@ export const createListing = authMutation({
     description: v.string(),
     extras: v.array(v.string()),
     availableFrom: v.optional(v.number()),
+    // Rentals only; defaults to "regular".
+    rentalKind: v.optional(rentalKindValidator),
+    availableUntil: v.optional(v.number()),
+    landlordConsent: v.optional(v.boolean()),
     // Required for rentals: dossier requested, or contact only.
     acceptsRentalFile: v.optional(v.boolean()),
     contact: v.optional(contactValidator),
@@ -234,7 +266,17 @@ export const createListing = authMutation({
   returns: v.id("RealestateListing"),
   handler: async (ctx, args) => {
     const user = ctx.user;
-    const { contact, charges, deposit, availableFrom, ...listingArgs } = args;
+    const {
+      contact,
+      charges,
+      deposit,
+      availableFrom,
+      rentalKind,
+      availableUntil,
+      landlordConsent,
+      flatmates,
+      ...listingArgs
+    } = args;
     const normalizedContact = normalizeContact(contact);
     if (args.listingMode === "rent" && availableFrom === undefined) {
       throwValidationError("Availability date is required");
@@ -243,6 +285,20 @@ export const createListing = authMutation({
       throwValidationError("Choose between a rental dossier and contact only");
     }
     assertListingNumbers({ ...args, charges, deposit });
+    const shapeFields = {
+      rentalKind:
+        args.listingMode === "rent" ? (rentalKind ?? "regular") : undefined,
+      availableUntil,
+      landlordConsent,
+      flatmates,
+    };
+    // Nothing is stored yet: this only rejects fields that do not apply.
+    clearInapplicableFields(
+      { ...args, ...shapeFields },
+      { rentalKind, availableUntil, landlordConsent, flatmates },
+    );
+    assertListingShape({ ...args, ...shapeFields });
+    assertSubletNotEnded({ ...args, ...shapeFields });
     if (!normalizedContact.email && !normalizedContact.phone) {
       throwValidationError("An email address or WhatsApp phone number is required");
     }
@@ -266,6 +322,7 @@ export const createListing = authMutation({
 
     const listingId = await ctx.db.insert("RealestateListing", {
       ...listingArgs,
+      ...shapeFields,
       acceptsRentalFile:
         args.listingMode === "rent" ? args.acceptsRentalFile : undefined,
       slug: generatedSlug(args.title),
@@ -349,6 +406,10 @@ export const setListingStatus = authMutation({
     if (!isAllowedPublicationTransition(listing.status, status)) {
       throwValidationError("Invalid listing status transition");
     }
+    // Reopening or resubmitting an ended sublet would only publish stale dates.
+    if ((status === "active" || status === "pending") && isEndedSublet(listing)) {
+      throwValidationError("This sublet has ended: change its end date first");
+    }
     await ctx.db.patch(listingId, { status, updatedAt: Date.now() });
     return null;
   },
@@ -380,14 +441,19 @@ export const updateListing = authMutation({
       deposit: v.optional(v.union(v.number(), v.null())),
       period: v.optional(v.literal("month")),
       area: v.optional(v.number()),
-      bedrooms: v.optional(v.number()),
-      bathrooms: v.optional(v.number()),
-      floor: v.optional(v.number()),
+      // null clears the value (allowed for a room or a shared flat only).
+      bedrooms: v.optional(v.union(v.number(), v.null())),
+      bathrooms: v.optional(v.union(v.number(), v.null())),
+      floor: v.optional(v.union(v.number(), v.null())),
+      flatmates: v.optional(v.union(v.number(), v.null())),
       pets: v.optional(v.boolean()),
       images: v.optional(v.array(imageValidator)),
       description: v.optional(v.string()),
       extras: v.optional(v.array(v.string())),
       availableFrom: v.optional(v.union(v.number(), v.null())),
+      rentalKind: v.optional(rentalKindValidator),
+      availableUntil: v.optional(v.union(v.number(), v.null())),
+      landlordConsent: v.optional(v.union(v.boolean(), v.null())),
       acceptsRentalFile: v.optional(v.boolean()),
     }),
   },
@@ -404,19 +470,49 @@ export const updateListing = authMutation({
 
     assertListingNumbers(patch);
 
-    const { location, charges, deposit, availableFrom, ...otherFields } = patch;
+    const {
+      location,
+      charges,
+      deposit,
+      availableFrom,
+      bedrooms,
+      bathrooms,
+      floor,
+      flatmates,
+      availableUntil,
+      landlordConsent,
+      ...otherFields
+    } = patch;
     const nextListingMode = otherFields.listingMode ?? listing.listingMode;
-    const normalizedPatch = {
+    const requestedPatch = {
       ...otherFields,
       // Only rentals ask for a dossier.
       ...(nextListingMode === "sale" ? { acceptsRentalFile: undefined } : {}),
       ...(location !== undefined ? { location: location ?? undefined } : {}),
+      ...setOrClear("bedrooms", bedrooms),
+      ...setOrClear("bathrooms", bathrooms),
+      ...setOrClear("floor", floor),
+      ...setOrClear("flatmates", flatmates),
+      ...setOrClear("availableUntil", availableUntil),
+      ...setOrClear("landlordConsent", landlordConsent),
       ...normalizeRentalTerms(nextListingMode, {
         charges,
         deposit,
         availableFrom,
       }),
     };
+    // Rules apply to the listing as it will be saved. Fields that no longer
+    // apply (a rental kind after switching to sale...) are cleared.
+    const normalizedPatch = {
+      ...requestedPatch,
+      ...clearInapplicableFields(
+        { ...listing, ...requestedPatch },
+        { rentalKind: patch.rentalKind, availableUntil, landlordConsent, flatmates },
+      ),
+    };
+    assertListingShape({ ...listing, ...normalizedPatch });
+    // An ended sublet can only be edited by moving its end date forward.
+    assertSubletNotEnded({ ...listing, ...normalizedPatch });
 
     if (normalizedPatch.images) {
       const oldKeys = new Set(
@@ -501,6 +597,37 @@ export const updateListing = authMutation({
         title: updatedListing.title,
         authorName: ctx.user.name,
       });
+    }
+    return null;
+  },
+});
+
+const CLOSE_ENDED_SUBLETS_BATCH = 100;
+
+/**
+ * Closes online sublets whose last day has passed. Run hourly by a cron; the
+ * author is not notified. Reopening needs a new end date (see setListingStatus).
+ */
+export const closeEndedSublets = internalMutation({
+  args: {},
+  returns: v.null(),
+  handler: async (ctx) => {
+    const ended = await ctx.db
+      .query("RealestateListing")
+      .withIndex("by_status_and_availableUntil", (q) =>
+        q
+          .eq("status", "active")
+          // Missing end dates sort first: the lower bound skips them.
+          .gte("availableUntil", 0)
+          .lte("availableUntil", endedSubletCutoff(Date.now())),
+      )
+      .take(CLOSE_ENDED_SUBLETS_BATCH);
+    const now = Date.now();
+    for (const listing of ended) {
+      await ctx.db.patch(listing._id, { status: "closed", updatedAt: now });
+    }
+    if (ended.length === CLOSE_ENDED_SUBLETS_BATCH) {
+      await ctx.scheduler.runAfter(0, internal.listings.mutations.closeEndedSublets, {});
     }
     return null;
   },

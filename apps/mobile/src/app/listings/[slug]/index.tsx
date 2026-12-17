@@ -25,12 +25,16 @@ import { freshTranslation, useContentTranslation } from '@/hooks/use-content-tra
 import { useRecordView } from '@/hooks/use-record-view';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDate } from '@/lib/job-labels';
+import { hasSubletEnded, isRoomPropertyType } from '@hallomada/shared/listing-options';
 import {
   areaLabel,
   formatEuro,
   listingModeLabel,
   placeLabel,
   propertyTypeLabel,
+  rentalKindBadgeLabel,
+  rentalKindNotices,
+  specialRentalKind,
 } from '@/lib/listing-labels';
 import { resendVerificationEmail } from '@/lib/verify-email';
 import { mailtoUrl, webUrl } from '@/lib/web';
@@ -75,6 +79,34 @@ export default function ListingDetailScreen() {
   const title = translation.data?.title ?? listing.title;
   const description = translation.data?.description ?? listing.description;
   const city = translation.data?.city ?? listing.city;
+  const rentalKind = specialRentalKind(listing);
+  const rentalBadge = rentalKindBadgeLabel(listing, now);
+  const isRoom = isRoomPropertyType(listing.propertyType);
+  const plural = (count: number, one: string, many: string) => (count > 1 ? many : one);
+  // Whole-home details are optional for a room or a shared flat: show only those given.
+  const tiles = [
+    listing.bedrooms !== undefined && {
+      icon: 'bed-outline' as const,
+      value: String(listing.bedrooms),
+      label: plural(listing.bedrooms, 'Chambre', 'Chambres'),
+    },
+    listing.bathrooms !== undefined && {
+      icon: 'water-outline' as const,
+      value: String(listing.bathrooms),
+      label: plural(listing.bathrooms, 'Salle de bain', 'Salles de bain'),
+    },
+    { icon: 'resize-outline' as const, value: areaLabel(listing.area), label: isRoom ? 'Surface de la chambre' : 'Surface' },
+    listing.floor !== undefined && {
+      icon: 'layers-outline' as const,
+      value: listing.floor === 0 ? 'RDC' : String(listing.floor),
+      label: 'Étage',
+    },
+    listing.flatmates !== undefined && {
+      icon: 'people-outline' as const,
+      value: String(listing.flatmates),
+      label: 'Colocataires',
+    },
+  ].filter((tile) => tile !== false);
   const rentRows: [string, string][] = isRent
     ? ([
         ['Charges mensuelles', listing.charges !== undefined ? `${formatEuro(listing.charges)} /mois` : undefined],
@@ -116,6 +148,7 @@ export default function ListingDetailScreen() {
             <View style={styles.badges}>
               <Badge label={propertyTypeLabel(listing.propertyType)} tone="secondary" />
               <Badge label={listingModeLabel(listing.listingMode)} tone="solid" />
+              {rentalBadge ? <Badge label={rentalBadge} tone="sky" /> : null}
               {listing.status === 'closed' ? <Badge label="Clôturée" icon="lock-closed-outline" /> : null}
             </View>
             <ThemedText style={styles.title}>{title}</ThemedText>
@@ -161,11 +194,13 @@ export default function ListingDetailScreen() {
           <View style={styles.section}>
             <ThemedText style={styles.sectionTitle}>Caractéristiques</ThemedText>
             <View style={styles.tiles}>
-              <Tile icon="bed-outline" value={String(listing.bedrooms)} label={listing.bedrooms > 1 ? 'Chambres' : 'Chambre'} />
-              <Tile icon="water-outline" value={String(listing.bathrooms)} label={listing.bathrooms > 1 ? 'Salles de bain' : 'Salle de bain'} />
-              <Tile icon="resize-outline" value={areaLabel(listing.area)} label="Surface" />
-              <Tile icon="layers-outline" value={listing.floor === 0 ? 'RDC' : String(listing.floor)} label="Étage" />
+              {tiles.map((tile) => (
+                <Tile key={tile.label} {...tile} />
+              ))}
             </View>
+            {rentalKind ? (
+              <Banner icon="information-circle-outline" title={rentalKindNotices[rentalKind]} />
+            ) : null}
             <View style={styles.perks}>
               <Perk
                 icon="calendar-outline"
@@ -175,6 +210,9 @@ export default function ListingDetailScreen() {
                     : 'Disponible immédiatement'
                 }
               />
+              {rentalKind === 'sublet' && listing.availableUntil !== undefined ? (
+                <Perk icon="calendar-clear-outline" label={`Disponible jusqu'au ${formatDate(listing.availableUntil)}`} />
+              ) : null}
               <Perk icon="paw-outline" label={listing.pets ? 'Animaux acceptés' : 'Animaux non acceptés'} />
             </View>
           </View>
@@ -262,7 +300,7 @@ function Tile({ icon, value, label }: { icon: IconName; value: string; label: st
         <ThemedText type="smallBold" numberOfLines={1}>
           {value}
         </ThemedText>
-        <ThemedText type="caption" themeColor="textSecondary" numberOfLines={1}>
+        <ThemedText type="caption" themeColor="textSecondary" numberOfLines={2}>
           {label}
         </ThemedText>
       </View>
@@ -284,6 +322,12 @@ function Perk({ icon, label }: { icon: IconName; label: string }) {
 
 function OwnerSection({ listing }: { listing: Listing }) {
   const router = useRouter();
+  const [now] = useState(() => Date.now());
+  // The server refuses to put an ended sublet back online with its old dates.
+  const subletEnded =
+    specialRentalKind(listing) === 'sublet' &&
+    listing.availableUntil !== undefined &&
+    hasSubletEnded(listing.availableUntil, now);
   const setStatus = useMutation(api.listings.mutations.setListingStatus);
   const archive = useMutation(api.listings.mutations.archiveListing);
   const dossiers = useQuery(
@@ -295,6 +339,9 @@ function OwnerSection({ listing }: { listing: Listing }) {
       <OwnerPanel
         noun="annonce"
         status={listing.status}
+        reopenBlocked={
+          subletEnded ? 'Sous-location terminée : modifiez la date de fin pour relancer l’annonce.' : undefined
+        }
         onEdit={() => router.push({ pathname: '/listings/[slug]/edit', params: { slug: listing.slug } })}
         onSetStatus={(next) =>
           next === 'archived'
