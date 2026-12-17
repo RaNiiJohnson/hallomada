@@ -259,4 +259,32 @@ describe("rental dossier", () => {
       t.query(api.rentalFiles.queries.viewByToken, { token: second.token }),
     ).resolves.toBeNull();
   });
+
+  it("keeps expiring dossiers once many revoked ones have piled up", async () => {
+    const listingId = await insertListing(t);
+    await addDocument(t, "tenant-1");
+    const { token } = await send(t, listingId);
+    const past = Date.now() - RENTAL_ACCESS_MS;
+    await t.run(async (ctx) => {
+      for (let i = 0; i < 150; i++) {
+        await ctx.db.insert("rentalApplications", {
+          listingId,
+          candidateId: `old-${i}`,
+          candidateName: "Old",
+          highlighted: false,
+          token: `old-token-${i}`.padEnd(40, "x"),
+          sentAt: past - 1000,
+          expiresAt: past,
+          revokedAt: past,
+        });
+      }
+    });
+
+    vi.useFakeTimers();
+    vi.setSystemTime(Date.now() + RENTAL_ACCESS_MS + 1000);
+    await t.mutation(internal.rentalFiles.send.expireAccess, {});
+    await expect(
+      t.query(api.rentalFiles.queries.viewByToken, { token }),
+    ).resolves.toBeNull();
+  });
 });

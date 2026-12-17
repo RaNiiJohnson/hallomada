@@ -25,7 +25,6 @@ export function ReplyItem({
     authorName?: string;
     authorImage?: string;
     content: string;
-    likes: { userId: string }[];
     likesCount: number;
     userHasLiked?: boolean;
   } | null;

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Locale } from "@/i18n/routing";
+import { requireAdmin } from "@/lib/require-admin";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AdminGuard } from "./AdminGuard";
 
@@ -22,6 +23,7 @@ export default async function AdminLayout({
 }>) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
+  await requireAdmin();
   const t = await getTranslations("admin");
 
   return (
