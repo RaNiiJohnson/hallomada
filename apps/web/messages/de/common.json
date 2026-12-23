@@ -73,5 +73,12 @@
     "date": "Datum",
     "views": "Aufrufe",
     "note": "Ein Aufruf zählt einmal alle 12 Stunden für angemeldete Mitglieder und Besucher, die der Reichweitenmessung zugestimmt haben. Ihre eigenen Besuche zählen nicht."
+  },
+  "profileBadges": {
+    "label": "Profil-Badges",
+    "service_provider": "Dienstleister",
+    "employer_hiring": "Mein Arbeitgeber stellt ein",
+    "family_hiring": "Meine Familie sucht",
+    "apartment_available": "Meine Wohnung ist frei"
   }
 }

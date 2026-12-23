@@ -19,6 +19,7 @@ import { BookmarkIcon } from '@/components/bookmark-button';
 import { Button, IconButton } from '@/components/button';
 import { CenteredMessage, LoadingScreen } from '@/components/detail';
 import { Icon, type IconName } from '@/components/icon';
+import { UserProfileBadges } from '@/components/profile-badges';
 import { ReportButton } from '@/components/report-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -136,6 +137,7 @@ export default function PostScreen() {
             ) : null}
             <Byline
               name={post.authorName ?? 'Anonyme'}
+              userId={post.authorId}
               time={post._creationTime}
               edited={Boolean(post.updatedAt && post.updatedAt - post._creationTime > 60_000)}
             />
@@ -209,7 +211,7 @@ function CommentItem({ comment, userId, divider }: { comment: Comment; userId?: 
         styles.comment,
         divider && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: theme.border },
       ]}>
-      <Byline name={comment.authorName} time={comment._creationTime} />
+      <Byline name={comment.authorName} userId={comment.authorId} time={comment._creationTime} />
       {editing ? (
         <InlineEditor
           initial={comment.content}
@@ -272,7 +274,7 @@ function ReplyItem({ reply, userId }: { reply: Reply; userId?: string }) {
 
   return (
     <View style={[styles.reply, { borderLeftColor: theme.border }]}>
-      <Byline name={reply.authorName} time={reply._creationTime} />
+      <Byline name={reply.authorName} userId={reply.authorId} time={reply._creationTime} />
       {editing ? (
         <InlineEditor
           initial={reply.content}
@@ -302,13 +304,24 @@ function ReplyItem({ reply, userId }: { reply: Reply; userId?: string }) {
 }
 
 /** Web byline: author name in green, then "· time". */
-function Byline({ name, time, edited }: { name: string; time: number; edited?: boolean }) {
+function Byline({
+  name,
+  userId,
+  time,
+  edited,
+}: {
+  name: string;
+  userId?: string;
+  time: number;
+  edited?: boolean;
+}) {
   const theme = useTheme();
   return (
     <View style={styles.byline}>
       <ThemedText type="small" numberOfLines={1} style={[styles.flexShrink, { color: theme.primary, fontWeight: 600 }]}>
         {name}
       </ThemedText>
+      <UserProfileBadges userId={userId} />
       <ThemedText type="small" themeColor="textSecondary">
         · {timeAgo(time)}
         {edited ? ' · modifiée' : ''}

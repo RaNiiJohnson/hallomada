@@ -79,4 +79,49 @@ describe("public user projection", () => {
       email: "ada@example.com",
     });
   });
+
+  describe("badges and contacts", () => {
+    const member = {
+      ...user,
+      badges: ["family_hiring", "apartment_available"],
+      contactWhatsapp: "+4915123456789",
+      contactLinkedin: "https://www.linkedin.com/in/ada",
+    } as Doc<"user">;
+
+    it("shows badges to everyone but contacts only to signed-in members", () => {
+      const anonymous = projectPublicUser(member);
+      expect(anonymous?.badges).toEqual(["family_hiring", "apartment_available"]);
+      expect(anonymous?.hasContacts).toBe(true);
+      expect(anonymous).not.toHaveProperty("contactWhatsapp");
+      expect(anonymous).not.toHaveProperty("contactLinkedin");
+
+      const signedIn = projectPublicUser(member, { viewerId: "user_2" });
+      expect(signedIn).toMatchObject({
+        contactWhatsapp: "+4915123456789",
+        contactLinkedin: "https://www.linkedin.com/in/ada",
+      });
+      expect(signedIn?.headline).toBeUndefined();
+    });
+
+    it("shares the email with signed-in members only when the member chose to", () => {
+      expect(projectPublicUser(member, { viewerId: "user_2" })?.email).toBeUndefined();
+
+      const shown = { ...member, showEmail: true } as Doc<"user">;
+      expect(projectPublicUser(shown)?.email).toBeUndefined();
+      expect(projectPublicUser(shown, { viewerId: "user_2" })?.email).toBe(
+        "ada@example.com",
+      );
+    });
+
+    it("keeps the provider badge of members who only have isServiceProvider", () => {
+      const legacy = { ...user, isServiceProvider: true } as Doc<"user">;
+      expect(projectPublicUser(legacy)?.badges).toEqual(["service_provider"]);
+      expect(projectPublicUser(legacy)?.hasContacts).toBe(false);
+    });
+
+    it("shows nothing of a private profile to other members", () => {
+      const hidden = { ...member, isPublic: false } as Doc<"user">;
+      expect(projectPublicUser(hidden, { viewerId: "user_2" })).toBeNull();
+    });
+  });
 });

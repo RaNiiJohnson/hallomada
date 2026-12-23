@@ -7,6 +7,7 @@ import { publicUserValidator } from "../betterAuth/publicUser";
 import { authMutation, internalQuery, query } from "../functions";
 import { authComponent } from "./auth";
 import { r2 } from "../integrations/r2";
+import { normalizeProfilePatch } from "./profilePatch";
 
 async function resolveProfileImages(user: UserType): Promise<UserType> {
   const [image, coverImage] = await Promise.all([
@@ -35,6 +36,11 @@ const editableUserFields = userValidator.pick(
   "journey",
   "status",
   "isServiceProvider",
+  "badges",
+  "contactWhatsapp",
+  "contactFacebook",
+  "contactInstagram",
+  "contactLinkedin",
   "isPublic",
   "showEmail",
 );
@@ -105,6 +111,22 @@ export const getAllUsers = query({
   },
 });
 
+/**
+ * Badges a member shows next to their name (community, job offers). Public,
+ * like the name; empty for a private profile or a deleted account.
+ */
+export const getPublicBadges = query({
+  args: { userId: v.string() },
+  returns: v.array(v.string()),
+  handler: async (ctx, { userId }) => {
+    const user: UserType | null = await ctx.runQuery(
+      components.betterAuth.users.getUserById,
+      { id: userId },
+    );
+    return user?.badges ?? [];
+  },
+});
+
 export const getContactEmailById = internalQuery({
   args: { id: v.string() },
   returns: v.union(v.string(), v.null()),
@@ -123,7 +145,7 @@ export const updateUser = authMutation({
     const user = ctx.user;
     await ctx.runMutation(components.betterAuth.users.updateUser, {
       id: user._id,
-      patch: args.patch,
+      patch: normalizeProfilePatch(args.patch, user),
     });
 
     // const distinctId = posthogDistinctId(user._id);

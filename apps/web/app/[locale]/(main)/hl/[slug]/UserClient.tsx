@@ -1,10 +1,12 @@
 "use client";
 
 import { FounderBadge } from "@/components/founder-badge";
+import { ProfileBadgeList } from "@/components/profile-badges";
 import { api } from "@convex/_generated/api";
 import { useQuery } from "convex-helpers/react/cache";
 import { Preloaded, usePreloadedQuery } from "convex/react";
-import { Briefcase, Building2, MapPin, Pencil, Sparkles } from "lucide-react";
+import { effectiveProfileBadges } from "@hallomada/shared/profile-badges";
+import { Briefcase, Building2, MapPin, Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -12,6 +14,7 @@ import { useState } from "react";
 import { CvUploadSection } from "./component/CvUploadSection";
 import { ImageUploadModal } from "./component/ImageUploadModal";
 import { ProfileEditForm } from "./component/ProfilEditForm";
+import { ProfileContacts } from "./component/ProfileContacts";
 import { ProfileView } from "./component/ProfilView";
 import { PublicActivity } from "./component/PublicActivity";
 
@@ -39,6 +42,7 @@ export default function UserClient({
         isPublic: currentUser.isPublic !== false,
         showEmail: currentUser.showEmail === true,
         hasCv: Boolean(currentUser.cv),
+        badges: effectiveProfileBadges(currentUser),
       }
     : null;
   const profile = isOwnProfile && ownerProfile ? ownerProfile : user;
@@ -150,12 +154,7 @@ export default function UserClient({
                 )}
               </div>
 
-              {profile.isServiceProvider && (
-                <span className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
-                  <Sparkles className="size-4" />
-                  {t("serviceProvider")}
-                </span>
-              )}
+              <ProfileBadgeList badges={profile.badges} className="mt-3" />
 
               {profile.company && (
                 <div className="mt-4 flex items-center gap-2 text-sm">
@@ -182,6 +181,13 @@ export default function UserClient({
       ) : (
         <>
           {isOwnProfile && <CvUploadSection user={profile} />}
+          {currentUser !== undefined && (
+            <ProfileContacts
+              profile={profile}
+              isSignedIn={currentUser !== null}
+              isOwnProfile={isOwnProfile}
+            />
+          )}
           <ProfileView user={profile} />
           <PublicActivity userId={user._id} />
         </>

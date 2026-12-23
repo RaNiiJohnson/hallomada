@@ -1,5 +1,6 @@
 "use client";
 
+import { UserProfileBadges } from "@/components/profile-badges";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useTimeTranslations } from "@/hooks/use-time-translations";
@@ -111,6 +112,7 @@ export function CommentItem({
           <span className="text-primary font-medium hover:underline cursor-pointer">
             {comment.authorName}
           </span>
+          <UserProfileBadges userId={comment.authorId} />
           <span className="text-muted-foreground">•</span>
           <span className="text-muted-foreground">
             {getRelativeTime(comment._creationTime, timeT)}

@@ -200,6 +200,36 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
           type: "boolean",
           required: false,
         },
+        // Badges the member ticks on their profile (PROFILE_BADGES in
+        // @hallomada/shared/profile-badges). Written only through
+        // api.auth.users.updateUser, which validates them.
+        badges: {
+          type: "string[]",
+          required: false,
+          input: false,
+        },
+
+        // === CONTACTS DU PROFIL (visibles par les membres connectés) ===
+        contactWhatsapp: {
+          type: "string",
+          required: false,
+          input: false,
+        },
+        contactFacebook: {
+          type: "string",
+          required: false,
+          input: false,
+        },
+        contactInstagram: {
+          type: "string",
+          required: false,
+          input: false,
+        },
+        contactLinkedin: {
+          type: "string",
+          required: false,
+          input: false,
+        },
 
         // === VISIBILITÉ ET CONFIDENTIALITÉ ===
         isPublic: {

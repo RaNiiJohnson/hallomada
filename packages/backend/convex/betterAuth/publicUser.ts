@@ -1,3 +1,7 @@
+import {
+  effectiveProfileBadges,
+  PROFILE_CONTACT_FIELDS,
+} from "@hallomada/shared/profile-badges";
 import { v, type Infer } from "convex/values";
 import type { Doc } from "./_generated/dataModel";
 
@@ -21,6 +25,12 @@ export const publicUserValidator = v.object({
   journey: v.optional(v.union(v.null(), v.array(v.string()))),
   status: v.optional(v.union(v.null(), v.string())),
   isServiceProvider: v.optional(v.union(v.null(), v.boolean())),
+  badges: v.optional(v.array(v.string())),
+  contactWhatsapp: v.optional(v.union(v.null(), v.string())),
+  contactFacebook: v.optional(v.union(v.null(), v.string())),
+  contactInstagram: v.optional(v.union(v.null(), v.string())),
+  contactLinkedin: v.optional(v.union(v.null(), v.string())),
+  hasContacts: v.optional(v.boolean()),
   isPublic: v.boolean(),
   showEmail: v.boolean(),
   email: v.optional(v.string()),
@@ -43,17 +53,36 @@ export function projectPublicUser(
   if (!isPublic && !isOwner) return null;
 
   // A public profile is intentionally a small identity card. Full biography,
-  // professional details, email and CV state belong only to its owner.
+  // professional details and CV state belong only to its owner.
   const canSeePrivateDetails = isOwner;
+  // Contact links (and the email, when the member chose to show it) are only
+  // for signed-in members, so bots cannot harvest WhatsApp numbers. Anyone
+  // learns whether there is something to see behind "Sign in".
+  const canSeeContacts = Boolean(options.viewerId);
+  const shownEmail = user.showEmail === true;
+  const hasContacts =
+    shownEmail || PROFILE_CONTACT_FIELDS.some((field) => Boolean(user[field]));
 
   return {
     _id: user._id,
     name: user.name,
     slug: user.slug,
     isPublic,
-    showEmail: isOwner && user.showEmail === true,
+    showEmail: isOwner && shownEmail,
     image: user.image,
     city: user.city,
+    // Self-declared badges are public, like the name.
+    badges: effectiveProfileBadges(user),
+    hasContacts,
+    ...(canSeeContacts
+      ? {
+          contactWhatsapp: user.contactWhatsapp,
+          contactFacebook: user.contactFacebook,
+          contactInstagram: user.contactInstagram,
+          contactLinkedin: user.contactLinkedin,
+          ...(shownEmail && !isOwner ? { email: user.email } : {}),
+        }
+      : {}),
     ...(canSeePrivateDetails
       ? {
           coverImage: user.coverImage,

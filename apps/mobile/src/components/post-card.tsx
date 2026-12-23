@@ -8,6 +8,7 @@ import { Alert, Pressable, Share, StyleSheet, View } from 'react-native';
 import { Avatar } from './avatar';
 import { BookmarkIcon } from './bookmark-button';
 import { Icon, type IconName } from './icon';
+import { ProfileBadgeList } from './profile-badges';
 import { ThemedText } from './themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -22,7 +23,7 @@ type PostSummary = Pick<
   commentsCount?: number;
   userHasLiked?: boolean;
   isBookmarked?: boolean;
-  author?: { image?: string | null; slug?: string | null } | null;
+  author?: { image?: string | null; slug?: string | null; badges?: string[] } | null;
 };
 
 /**
@@ -79,6 +80,7 @@ export function PostCard({
             {post.authorName}
           </ThemedText>
         </Pressable>
+        <ProfileBadgeList badges={post.author?.badges} compact />
         {showCommunity ? (
           <>
             <Icon name="chevron-forward" size={12} color={theme.textSecondary} />

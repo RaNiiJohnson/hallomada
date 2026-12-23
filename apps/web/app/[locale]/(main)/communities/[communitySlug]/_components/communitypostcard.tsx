@@ -1,5 +1,6 @@
 "use client";
 
+import { UserProfileBadges } from "@/components/profile-badges";
 import { ShareButton } from "@/components/ShareButton";
 import { TranslateMenu } from "@/components/translate-menu";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -26,6 +27,7 @@ type CommunityPost = {
   slug: string;
   title: string;
   content?: string;
+  authorId?: string;
   authorName?: string;
   _creationTime: number;
   commentsCount?: number;
@@ -107,6 +109,7 @@ export function CommunityPostCard({
           <span className="text-primary hover:underline">
             {post.authorName}
           </span>
+          <UserProfileBadges userId={post.authorId} />
           •<span>{getRelativeTime(post._creationTime, timeT)}</span>
         </p>
         <h2 className="font-bold text-foreground text-xl leading-snug mb-1">

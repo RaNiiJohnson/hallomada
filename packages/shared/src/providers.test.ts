@@ -63,6 +63,18 @@ describe("normalizeSocialLink", () => {
     expect(normalizeSocialLink("instagram", "https://instagram.com/")).toBeNull();
     expect(normalizeSocialLink("tiktok", "javascript:alert(1)")).toBeNull();
   });
+
+  it("builds and checks LinkedIn profile links", () => {
+    expect(normalizeSocialLink("linkedin", "rakoto-andry")).toBe(
+      "https://www.linkedin.com/in/rakoto-andry",
+    );
+    expect(
+      normalizeSocialLink("linkedin", "de.linkedin.com/in/rakoto-andry"),
+    ).toBe("https://de.linkedin.com/in/rakoto-andry");
+    expect(
+      normalizeSocialLink("linkedin", "https://linkedin.evil.com/in/x"),
+    ).toBeNull();
+  });
 });
 
 describe("normalizeWebsite", () => {

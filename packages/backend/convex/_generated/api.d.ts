@@ -16,6 +16,7 @@ import type * as auth_accountDeletion from "../auth/accountDeletion.js";
 import type * as auth_admin from "../auth/admin.js";
 import type * as auth_auth from "../auth/auth.js";
 import type * as auth_lastAdministrator from "../auth/lastAdministrator.js";
+import type * as auth_profilePatch from "../auth/profilePatch.js";
 import type * as auth_users from "../auth/users.js";
 import type * as bookmarks_migrations from "../bookmarks/migrations.js";
 import type * as bookmarks_mutations from "../bookmarks/mutations.js";
@@ -106,6 +107,7 @@ declare const fullApi: ApiFromModules<{
   "auth/admin": typeof auth_admin;
   "auth/auth": typeof auth_auth;
   "auth/lastAdministrator": typeof auth_lastAdministrator;
+  "auth/profilePatch": typeof auth_profilePatch;
   "auth/users": typeof auth_users;
   "bookmarks/migrations": typeof bookmarks_migrations;
   "bookmarks/mutations": typeof bookmarks_mutations;

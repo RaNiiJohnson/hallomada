@@ -18,6 +18,14 @@ import {
 } from "@/components/ui/field";
 
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  effectiveProfileBadges,
+  normalizeProfileContact,
+  PROFILE_BADGES,
+  PROFILE_CONTACT_FIELDS,
+  type ProfileContactField,
+} from "@hallomada/shared/profile-badges";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -63,9 +71,27 @@ function buildDefaultValues(user: UserType) {
         ? String(user.experienceYears)
         : "",
     status: (user.status ?? "active") as (typeof profileStatusValues)[number],
-    isServiceProvider: !!user.isServiceProvider,
+    badges: effectiveProfileBadges(user),
+    contactWhatsapp: user.contactWhatsapp ?? "",
+    contactFacebook: user.contactFacebook ?? "",
+    contactInstagram: user.contactInstagram ?? "",
+    contactLinkedin: user.contactLinkedin ?? "",
+    showEmail: user.showEmail === true,
     isPublic: user.isPublic ?? true,
   };
+}
+
+const CONTACT_PLACEHOLDER_KEYS: Record<ProfileContactField, string> = {
+  contactWhatsapp: "editForm.contactWhatsappPlaceholder",
+  contactFacebook: "editForm.socialPlaceholder",
+  contactInstagram: "editForm.socialPlaceholder",
+  contactLinkedin: "editForm.socialPlaceholder",
+};
+
+/** Normalized contact, or null to clear it. */
+function contactPatchValue(field: ProfileContactField, raw: string) {
+  const normalized = normalizeProfileContact(field, raw);
+  return normalized ? normalized : null;
 }
 
 interface ProfileEditFormProps {
@@ -75,6 +101,7 @@ interface ProfileEditFormProps {
 
 export function ProfileEditForm({ user, onSaved }: ProfileEditFormProps) {
   const t = useTranslations("profile");
+  const tBadges = useTranslations("common.profileBadges");
   const updateUser = useMutation(api.auth.users.updateUser);
 
   const formSchema = z.object({
@@ -91,7 +118,21 @@ export function ProfileEditForm({ user, onSaved }: ProfileEditFormProps) {
     journey: z.string().optional(),
     experienceYears: z.string().optional(),
     status: z.enum(profileStatusValues),
-    isServiceProvider: z.boolean(),
+    badges: z.array(z.enum(PROFILE_BADGES)),
+    ...Object.fromEntries(
+      PROFILE_CONTACT_FIELDS.map((name) => [
+        name,
+        z
+          .string()
+          .refine((value) => normalizeProfileContact(name, value) !== null, {
+            message:
+              name === "contactWhatsapp"
+                ? t("editForm.invalidPhone")
+                : t("editForm.invalidSocial"),
+          }),
+      ]),
+    ) as Record<ProfileContactField, z.ZodString>,
+    showEmail: z.boolean(),
     isPublic: z.boolean(),
   });
 
@@ -123,7 +164,24 @@ export function ProfileEditForm({ user, onSaved }: ProfileEditFormProps) {
             ? Number(data.experienceYears)
             : undefined,
           status: data.status,
-          isServiceProvider: data.isServiceProvider,
+          badges: data.badges,
+          contactWhatsapp: contactPatchValue(
+            "contactWhatsapp",
+            data.contactWhatsapp,
+          ),
+          contactFacebook: contactPatchValue(
+            "contactFacebook",
+            data.contactFacebook,
+          ),
+          contactInstagram: contactPatchValue(
+            "contactInstagram",
+            data.contactInstagram,
+          ),
+          contactLinkedin: contactPatchValue(
+            "contactLinkedin",
+            data.contactLinkedin,
+          ),
+          showEmail: data.showEmail,
           isPublic: data.isPublic,
         },
       });
@@ -482,18 +540,89 @@ export function ProfileEditForm({ user, onSaved }: ProfileEditFormProps) {
             />
           </div>
 
-          <FieldGroup className="gap-3 pt-2 border-t">
+          <section className="space-y-3 border-t pt-6">
+            <div>
+              <h3 className="font-medium">{t("editForm.badgesTitle")}</h3>
+              <FieldDescription>{t("editForm.badgesHint")}</FieldDescription>
+            </div>
             <Controller
-              name="isServiceProvider"
+              name="badges"
+              control={form.control}
+              render={({ field }) => (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {PROFILE_BADGES.map((badge) => {
+                    const checked = field.value.includes(badge);
+                    const id = `profile-badge-${badge}`;
+                    return (
+                      <label
+                        key={badge}
+                        htmlFor={id}
+                        className="flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 text-sm transition-colors hover:bg-accent has-[[data-state=checked]]:border-primary/50 has-[[data-state=checked]]:bg-primary/5"
+                      >
+                        <Checkbox
+                          id={id}
+                          checked={checked}
+                          onCheckedChange={(next) =>
+                            field.onChange(
+                              next
+                                ? [...field.value, badge]
+                                : field.value.filter((b) => b !== badge),
+                            )
+                          }
+                        />
+                        {tBadges(badge)}
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+            />
+          </section>
+
+          <section className="space-y-4 border-t pt-6">
+            <div>
+              <h3 className="font-medium">{t("editForm.contactTitle")}</h3>
+              <FieldDescription>{t("editForm.contactHint")}</FieldDescription>
+            </div>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+              {PROFILE_CONTACT_FIELDS.map((name) => (
+                <Controller
+                  key={name}
+                  name={name}
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor={`profile-${name}`}>
+                        {t(`editForm.${name}`)}
+                      </FieldLabel>
+                      <Input
+                        {...field}
+                        id={`profile-${name}`}
+                        type={name === "contactWhatsapp" ? "tel" : "text"}
+                        inputMode={name === "contactWhatsapp" ? "tel" : "url"}
+                        aria-invalid={fieldState.invalid}
+                        placeholder={t(CONTACT_PLACEHOLDER_KEYS[name])}
+                        autoComplete="off"
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  )}
+                />
+              ))}
+            </div>
+            <Controller
+              name="showEmail"
               control={form.control}
               render={({ field }) => (
                 <Field orientation="horizontal" className="py-2">
                   <div>
                     <p className="font-medium text-sm">
-                      {t("editForm.isServiceProvider")}
+                      {t("editForm.showEmail")}
                     </p>
                     <FieldDescription>
-                      {t("editForm.isServiceProviderHint")}
+                      {t("editForm.showEmailHint")}
                     </FieldDescription>
                   </div>
                   <Switch
@@ -503,7 +632,9 @@ export function ProfileEditForm({ user, onSaved }: ProfileEditFormProps) {
                 </Field>
               )}
             />
+          </section>
 
+          <FieldGroup className="gap-3 pt-2 border-t">
             <Controller
               name="isPublic"
               control={form.control}

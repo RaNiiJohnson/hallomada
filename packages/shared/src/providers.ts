@@ -68,6 +68,16 @@ export const providerSocialNetworks = {
     hosts: ["tiktok.com"],
     profileUrl: (handle: string) => `https://www.tiktok.com/@${handle}`,
   },
+  linkedin: {
+    hosts: [
+      "linkedin.com",
+      "de.linkedin.com",
+      "fr.linkedin.com",
+      "mg.linkedin.com",
+      "uk.linkedin.com",
+    ],
+    profileUrl: (handle: string) => `https://www.linkedin.com/in/${handle}`,
+  },
 } as const;
 
 export type ProviderSocialNetwork = keyof typeof providerSocialNetworks;

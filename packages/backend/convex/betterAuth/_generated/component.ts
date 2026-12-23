@@ -32,12 +32,17 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
             | {
                 data: {
                   arrivalDate?: null | number;
+                  badges?: null | Array<string>;
                   banExpires?: null | number;
                   banReason?: null | string;
                   banned?: null | boolean;
                   bio?: null | string;
                   city?: null | string;
                   company?: null | string;
+                  contactFacebook?: null | string;
+                  contactInstagram?: null | string;
+                  contactLinkedin?: null | string;
+                  contactWhatsapp?: null | string;
                   country?: null | string;
                   coverImage?: null | string;
                   createdAt: number;
@@ -159,6 +164,11 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "journey"
                     | "status"
                     | "isServiceProvider"
+                    | "badges"
+                    | "contactWhatsapp"
+                    | "contactFacebook"
+                    | "contactInstagram"
+                    | "contactLinkedin"
                     | "isPublic"
                     | "showEmail"
                     | "showPhone"
@@ -379,6 +389,11 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "journey"
                     | "status"
                     | "isServiceProvider"
+                    | "badges"
+                    | "contactWhatsapp"
+                    | "contactFacebook"
+                    | "contactInstagram"
+                    | "contactLinkedin"
                     | "isPublic"
                     | "showEmail"
                     | "showPhone"
@@ -634,12 +649,17 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                 model: "user";
                 update: {
                   arrivalDate?: null | number;
+                  badges?: null | Array<string>;
                   banExpires?: null | number;
                   banReason?: null | string;
                   banned?: null | boolean;
                   bio?: null | string;
                   city?: null | string;
                   company?: null | string;
+                  contactFacebook?: null | string;
+                  contactInstagram?: null | string;
+                  contactLinkedin?: null | string;
+                  contactWhatsapp?: null | string;
                   country?: null | string;
                   coverImage?: null | string;
                   createdAt?: number;
@@ -697,6 +717,11 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "journey"
                     | "status"
                     | "isServiceProvider"
+                    | "badges"
+                    | "contactWhatsapp"
+                    | "contactFacebook"
+                    | "contactInstagram"
+                    | "contactLinkedin"
                     | "isPublic"
                     | "showEmail"
                     | "showPhone"
@@ -926,12 +951,17 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                 model: "user";
                 update: {
                   arrivalDate?: null | number;
+                  badges?: null | Array<string>;
                   banExpires?: null | number;
                   banReason?: null | string;
                   banned?: null | boolean;
                   bio?: null | string;
                   city?: null | string;
                   company?: null | string;
+                  contactFacebook?: null | string;
+                  contactInstagram?: null | string;
+                  contactLinkedin?: null | string;
+                  contactWhatsapp?: null | string;
                   country?: null | string;
                   coverImage?: null | string;
                   createdAt?: number;
@@ -989,6 +1019,11 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "journey"
                     | "status"
                     | "isServiceProvider"
+                    | "badges"
+                    | "contactWhatsapp"
+                    | "contactFacebook"
+                    | "contactInstagram"
+                    | "contactLinkedin"
                     | "isPublic"
                     | "showEmail"
                     | "showPhone"
@@ -1217,14 +1252,20 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
         Array<{
           _id: string;
           arrivalDate?: null | number;
+          badges?: Array<string>;
           bio?: null | string;
           city?: null | string;
           company?: null | string;
+          contactFacebook?: null | string;
+          contactInstagram?: null | string;
+          contactLinkedin?: null | string;
+          contactWhatsapp?: null | string;
           country?: null | string;
           coverImage?: null | string;
           email?: string;
           experienceYears?: null | number;
           field?: null | string;
+          hasContacts?: boolean;
           hasCv?: boolean;
           headline?: null | string;
           image?: null | string;
@@ -1256,14 +1297,20 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
         {
           _id: string;
           arrivalDate?: null | number;
+          badges?: Array<string>;
           bio?: null | string;
           city?: null | string;
           company?: null | string;
+          contactFacebook?: null | string;
+          contactInstagram?: null | string;
+          contactLinkedin?: null | string;
+          contactWhatsapp?: null | string;
           country?: null | string;
           coverImage?: null | string;
           email?: string;
           experienceYears?: null | number;
           field?: null | string;
+          hasContacts?: boolean;
           hasCv?: boolean;
           headline?: null | string;
           image?: null | string;
@@ -1288,14 +1335,20 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
         {
           _id: string;
           arrivalDate?: null | number;
+          badges?: Array<string>;
           bio?: null | string;
           city?: null | string;
           company?: null | string;
+          contactFacebook?: null | string;
+          contactInstagram?: null | string;
+          contactLinkedin?: null | string;
+          contactWhatsapp?: null | string;
           country?: null | string;
           coverImage?: null | string;
           email?: string;
           experienceYears?: null | number;
           field?: null | string;
+          hasContacts?: boolean;
           hasCv?: boolean;
           headline?: null | string;
           image?: null | string;
@@ -1320,12 +1373,17 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
           id: string;
           patch: {
             arrivalDate?: null | number;
+            badges?: null | Array<string>;
             banExpires?: null | number;
             banReason?: null | string;
             banned?: null | boolean;
             bio?: null | string;
             city?: null | string;
             company?: null | string;
+            contactFacebook?: null | string;
+            contactInstagram?: null | string;
+            contactLinkedin?: null | string;
+            contactWhatsapp?: null | string;
             country?: null | string;
             coverImage?: null | string;
             createdAt?: number;
