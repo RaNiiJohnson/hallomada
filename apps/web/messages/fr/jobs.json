@@ -130,7 +130,7 @@
   "details": {
     "pendingTitle": "Offre en attente de validation",
     "pendingDescription": "Cette offre est visible uniquement par vous et les administrateurs jusqu’à sa validation.",
-    "youPosted": "Vous avez publié cette offre",
+    "youPosted": "<b>Vous</b> avez publié cette offre",
     "postedBy": "a publié cette offre",
     "anonymous": "Anonyme",
     "apply": "Postuler",

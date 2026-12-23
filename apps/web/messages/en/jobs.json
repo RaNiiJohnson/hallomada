@@ -130,7 +130,7 @@
   "details": {
     "pendingTitle": "Job offer awaiting review",
     "pendingDescription": "This offer is visible only to you and administrators until it is approved.",
-    "youPosted": "You posted this offer",
+    "youPosted": "<b>You</b> posted this offer",
     "postedBy": "posted this offer",
     "anonymous": "Anonymous",
     "apply": "Apply",

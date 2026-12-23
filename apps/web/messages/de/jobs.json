@@ -130,7 +130,7 @@
   "details": {
     "pendingTitle": "Stellenangebot wartet auf Freigabe",
     "pendingDescription": "Dieses Angebot ist bis zur Freigabe nur für Sie und Administratoren sichtbar.",
-    "youPosted": "Sie haben dieses Angebot veröffentlicht",
+    "youPosted": "<b>Sie</b> haben dieses Angebot veröffentlicht",
     "postedBy": "hat dieses Angebot veröffentlicht",
     "anonymous": "Anonym",
     "apply": "Bewerben",

@@ -374,12 +374,13 @@ export default function JobDetailsPage() {
                   <Skeleton className="w-[300px] h-[24px] rounded-full border border-muted select-none pointer-events-none" />
                 </div>
               ) : isAuthor ? (
-                <>
-                  <span className="font-semibold text-foreground">
-                    {t("details.you")}
-                  </span>{" "}
-                  {t("details.have")}
-                </>
+                t.rich("details.youPosted", {
+                  b: (chunks) => (
+                    <span className="font-semibold text-foreground">
+                      {chunks}
+                    </span>
+                  ),
+                })
               ) : (
                 <>
                   {jobOffer.authorSlug ? (
@@ -399,7 +400,7 @@ export default function JobDetailsPage() {
               )}{" "}
               {!isLoading && (
                 <>
-                  {t("details.postedBy")}{" "}
+                  {!isAuthor && t("details.postedBy")}{" "}
                   {getRelativeTime(jobOffer._creationTime, timeT)}
                 </>
               )}
