@@ -11,6 +11,8 @@ import { Card } from '@/components/card';
 import { ActionRow, Banner, CenteredMessage, FactList, LoadingScreen, Section, SectionTitle } from '@/components/detail';
 import type { IconName } from '@/components/icon';
 import { ListRow } from '@/components/list-row';
+import { ProfileBadgeList } from '@/components/profile-badges';
+import { ProfileContacts } from '@/components/profile-contacts';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
@@ -87,7 +89,7 @@ export default function ProfileScreen() {
                   icon="sparkles-outline"
                 />
               ) : null}
-              {profile.isServiceProvider ? <Badge label="Prestataire" tone="warning" icon="storefront-outline" /> : null}
+              <ProfileBadgeList badges={profile.badges} />
             </View>
           </Card>
 
@@ -107,6 +109,10 @@ export default function ProfileScreen() {
             <Button label="Partager" icon="share-outline" onPress={share} />
           </ActionRow>
 
+          {currentUser !== undefined ? (
+            <ProfileContacts profile={isOwn && currentUser ? currentUser : profile} isSignedIn={currentUser !== null} />
+          ) : null}
+
           {profile.bio ? <Section title="À propos" icon="person-circle-outline" body={profile.bio} /> : null}
 
           <FactList
@@ -115,7 +121,6 @@ export default function ProfileScreen() {
               ['Domaine', profile.field ?? profile.industry],
               ['Expérience', profile.experienceYears ? `${profile.experienceYears} ans` : undefined],
               ['En Allemagne depuis', profile.arrivalDate ? formatDate(profile.arrivalDate) : undefined],
-              ['E-mail', profile.showEmail ? profile.email : undefined],
             ]}
           />
 

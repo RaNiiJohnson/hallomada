@@ -73,5 +73,12 @@
     "date": "Date",
     "views": "Vues",
     "note": "Une vue est comptée une seule fois sur 12 heures pour les membres connectés et les visiteurs ayant accepté la mesure d'audience. Vos propres visites ne comptent pas."
+  },
+  "profileBadges": {
+    "label": "Badges du profil",
+    "service_provider": "Prestataire de services",
+    "employer_hiring": "Mon employeur recrute",
+    "family_hiring": "Ma famille recrute",
+    "apartment_available": "Mon appart est libre"
   }
 }

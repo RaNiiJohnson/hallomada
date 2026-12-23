@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Badge } from '@/components/badge';
 import { BookmarkIcon } from '@/components/bookmark-button';
 import { Button } from '@/components/button';
+import { UserProfileBadges } from '@/components/profile-badges';
 import { Banner, CenteredMessage, LoadingScreen, Panel, PendingBanner } from '@/components/detail';
 import { Icon, type IconName } from '@/components/icon';
 import { OwnerPanel, ReceivedList } from '@/components/owner-panel';
@@ -228,23 +229,26 @@ function Byline({ job, isOwner, now }: { job: Job; isOwner: boolean; now: number
   const when = timeAgo(job._creationTime, now);
   const name = job.authorName || 'Anonyme';
   return (
-    <ThemedText type="small" themeColor="textSecondary" style={styles.center}>
-      {isOwner ? (
-        <ThemedText type="smallBold">Vous</ThemedText>
-      ) : (
-        <ThemedText
-          type="smallBold"
-          onPress={
-            job.authorSlug
-              ? () => router.push({ pathname: '/profiles/[slug]', params: { slug: job.authorSlug! } })
-              : undefined
-          }>
-          {name}
-        </ThemedText>
-      )}
-      {isOwner ? ' avez publié cette offre ' : ' a publié cette offre '}
-      {when}
-    </ThemedText>
+    <View style={styles.bylineRow}>
+      <ThemedText type="small" themeColor="textSecondary" style={styles.center}>
+        {isOwner ? (
+          <ThemedText type="smallBold">Vous</ThemedText>
+        ) : (
+          <ThemedText
+            type="smallBold"
+            onPress={
+              job.authorSlug
+                ? () => router.push({ pathname: '/profiles/[slug]', params: { slug: job.authorSlug! } })
+                : undefined
+            }>
+            {name}
+          </ThemedText>
+        )}
+        {isOwner ? ' avez publié cette offre ' : ' a publié cette offre '}
+        {when}
+      </ThemedText>
+      <UserProfileBadges userId={job.authorId} />
+    </View>
   );
 }
 
@@ -458,7 +462,14 @@ const styles = StyleSheet.create({
   },
   scrollWithBar: { paddingBottom: 120 },
   flex: { flex: 1 },
-  center: { textAlign: 'center' },
+  center: { textAlign: 'center', flexShrink: 1 },
+  bylineRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
   bold: { fontWeight: 600 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
   iconButton: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },

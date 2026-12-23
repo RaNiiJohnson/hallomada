@@ -1,4 +1,5 @@
 import { ShareButton } from "@/components/ShareButton";
+import { ProfileBadgeList } from "@/components/profile-badges";
 import { TranslateMenu } from "@/components/translate-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
@@ -113,6 +114,7 @@ export function PostCard({
               {post.authorName}
             </span>
           )}
+          <ProfileBadgeList badges={post.author.badges} compact />
           <ChevronRight className="size-3 text-muted-foreground/50" />
           {post.communitySlug && post.communityName ? (
             <Link

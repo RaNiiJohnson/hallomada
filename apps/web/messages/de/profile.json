@@ -121,6 +121,29 @@
     },
     "bioMaxHint": "Max. 500 Zeichen",
     "separatedByComma": "Werte durch Kommas trennen",
-    "stepsSeparatedByComma": "Schritte durch Kommas getrennt"
+    "stepsSeparatedByComma": "Schritte durch Kommas getrennt",
+    "badgesTitle": "Meine Badges",
+    "badgesHint": "Werden auf Ihrem Profil und neben Ihrem Namen in der Community angezeigt. Wählen Sie so viele, wie Sie möchten.",
+    "contactTitle": "Kontakt",
+    "contactHint": "Nur für angemeldete Mitglieder sichtbar. Alle Felder sind optional.",
+    "contactWhatsapp": "WhatsApp",
+    "contactWhatsappPlaceholder": "0151 2345 6789 oder +261 34 12 345 67",
+    "contactFacebook": "Facebook",
+    "contactInstagram": "Instagram",
+    "contactLinkedin": "LinkedIn",
+    "socialPlaceholder": "Profil-Link oder Benutzername",
+    "showEmailHint": "Zeigt angemeldeten Mitgliedern die E-Mail Ihres Kontos",
+    "invalidPhone": "Ungültige WhatsApp-Nummer",
+    "invalidSocial": "Ungültiger Link oder Benutzername"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "signIn": "Melden Sie sich an, um die Kontaktdaten zu sehen",
+    "signInButton": "Anmelden",
+    "whatsapp": "WhatsApp",
+    "email": "E-Mail",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn"
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { UserProfileBadges } from "@/components/profile-badges";
 import { FounderBadge } from "@/components/founder-badge";
 import { ShareButton } from "@/components/ShareButton";
 import { MobileActionsMenu } from "@/components/mobile-actions-menu";
@@ -396,6 +397,7 @@ export default function JobDetailsPage() {
                     </span>
                   )}{" "}
                   <FounderBadge userId={jobOffer.authorId} compact />{" "}
+                  <UserProfileBadges userId={jobOffer.authorId} />{" "}
                 </>
               )}{" "}
               {!isLoading && (

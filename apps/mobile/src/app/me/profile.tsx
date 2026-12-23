@@ -1,5 +1,12 @@
 import { api } from '@convex/_generated/api';
 import type { Doc } from '@convex/betterAuth/_generated/dataModel';
+import {
+  effectiveProfileBadges,
+  normalizeProfileContact,
+  PROFILE_BADGES,
+  type ProfileBadge,
+  type ProfileContactField,
+} from '@hallomada/shared/profile-badges';
 import { useAction, useMutation, useQuery } from 'convex/react';
 import * as DocumentPicker from 'expo-document-picker';
 import { Image } from 'expo-image';
@@ -23,6 +30,7 @@ import { Card } from '@/components/card';
 import { CenteredMessage, LoadingScreen } from '@/components/detail';
 import { FormField } from '@/components/form-field';
 import { Icon, type IconName } from '@/components/icon';
+import { profileBadgeLabels } from '@/components/profile-badges';
 import { Segmented } from '@/components/segmented';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -44,6 +52,20 @@ const statusOptions = [
 ];
 
 type User = Doc<'user'>;
+
+const badgeHints: Record<ProfileBadge, string> = {
+  service_provider: 'Vous proposez vos services.',
+  employer_hiring: 'Votre employeur cherche des collègues.',
+  family_hiring: 'Votre famille cherche quelqu’un (garde, ménage…).',
+  apartment_available: 'Votre logement se libère.',
+};
+
+const contactFields: { field: ProfileContactField; label: string; placeholder: string; phone?: boolean }[] = [
+  { field: 'contactWhatsapp', label: 'WhatsApp', placeholder: '0151 2345 6789 ou +261 34 12 345 67', phone: true },
+  { field: 'contactFacebook', label: 'Facebook', placeholder: 'Lien du profil ou pseudo' },
+  { field: 'contactInstagram', label: 'Instagram', placeholder: 'Lien du profil ou pseudo' },
+  { field: 'contactLinkedin', label: 'LinkedIn', placeholder: 'Lien du profil ou pseudo' },
+];
 
 export default function MyProfileScreen() {
   const user = useQuery(api.auth.auth.getCurrentUser);
@@ -68,7 +90,13 @@ function ProfileEditor({ user }: { user: User }) {
   const [journey, setJourney] = useState((user.journey ?? []).join('\n'));
   const [experience, setExperience] = useState(user.experienceYears != null ? String(user.experienceYears) : '');
   const [status, setStatus] = useState(user.status ?? 'active');
-  const [isServiceProvider, setIsServiceProvider] = useState(Boolean(user.isServiceProvider));
+  const [badges, setBadges] = useState<ProfileBadge[]>(() => effectiveProfileBadges(user));
+  const [contacts, setContacts] = useState<Record<ProfileContactField, string>>({
+    contactWhatsapp: user.contactWhatsapp ?? '',
+    contactFacebook: user.contactFacebook ?? '',
+    contactInstagram: user.contactInstagram ?? '',
+    contactLinkedin: user.contactLinkedin ?? '',
+  });
   const [isPublic, setIsPublic] = useState(user.isPublic !== false);
   const [showEmail, setShowEmail] = useState(Boolean(user.showEmail));
   const [saving, setSaving] = useState(false);
@@ -90,6 +118,18 @@ function ProfileEditor({ user }: { user: User }) {
       Alert.alert('Expérience invalide', 'Indiquez un nombre d’années entre 0 et 70.');
       return;
     }
+    const normalizedContacts = {} as Record<ProfileContactField, string | null>;
+    for (const { field: contactField, label, phone } of contactFields) {
+      const normalized = normalizeProfileContact(contactField, contacts[contactField]);
+      if (normalized === null) {
+        Alert.alert(
+          `${label} invalide`,
+          phone ? 'Vérifiez le numéro WhatsApp.' : 'Indiquez un lien de profil ou un pseudo.',
+        );
+        return;
+      }
+      normalizedContacts[contactField] = normalized || null;
+    }
     setSaving(true);
     try {
       await updateUser({
@@ -105,7 +145,8 @@ function ProfileEditor({ user }: { user: User }) {
           journey: list(journey, /\n/),
           experienceYears: years,
           status,
-          isServiceProvider,
+          badges,
+          ...normalizedContacts,
           isPublic,
           showEmail,
         },
@@ -174,6 +215,50 @@ function ProfileEditor({ user }: { user: User }) {
             />
           </Group>
 
+          <Group title="Mes badges" icon="ribbon-outline">
+            <ThemedText type="small" themeColor="textSecondary">
+              Affichés sur votre profil et à côté de votre nom dans la communauté. Cochez-en autant que vous voulez.
+            </ThemedText>
+            {PROFILE_BADGES.map((badge) => (
+              <Toggle
+                key={badge}
+                label={profileBadgeLabels[badge]}
+                description={badgeHints[badge]}
+                value={badges.includes(badge)}
+                onChange={(on) =>
+                  setBadges((current) =>
+                    on ? [...current.filter((b) => b !== badge), badge] : current.filter((b) => b !== badge),
+                  )
+                }
+              />
+            ))}
+          </Group>
+
+          <Group title="Me contacter" icon="chatbubble-ellipses-outline">
+            <ThemedText type="small" themeColor="textSecondary">
+              Visible uniquement par les membres connectés. Chaque champ est facultatif.
+            </ThemedText>
+            {contactFields.map(({ field: contactField, label, placeholder, phone }) => (
+              <FormField
+                key={contactField}
+                label={label}
+                placeholder={placeholder}
+                value={contacts[contactField]}
+                onChangeText={(value) => setContacts((current) => ({ ...current, [contactField]: value }))}
+                keyboardType={phone ? 'phone-pad' : 'url'}
+                autoCapitalize="none"
+                autoCorrect={false}
+                maxLength={300}
+              />
+            ))}
+            <Toggle
+              label="Afficher mon e-mail"
+              description="Montre l'e-mail de votre compte aux membres connectés."
+              value={showEmail}
+              onChange={setShowEmail}
+            />
+          </Group>
+
           <CvSection hasCv={Boolean(user.cv)} />
 
           <Group title="Confidentialité" icon="shield-checkmark-outline">
@@ -182,18 +267,6 @@ function ProfileEditor({ user }: { user: User }) {
               description="Visible par les autres membres et dans les résultats."
               value={isPublic}
               onChange={setIsPublic}
-            />
-            <Toggle
-              label="Afficher mon e-mail"
-              description="Votre adresse apparaît sur votre profil public."
-              value={showEmail}
-              onChange={setShowEmail}
-            />
-            <Toggle
-              label="Je propose des services"
-              description="Affiche le badge Prestataire sur votre profil."
-              value={isServiceProvider}
-              onChange={setIsServiceProvider}
             />
           </Group>
 

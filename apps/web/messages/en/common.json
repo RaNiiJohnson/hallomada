@@ -73,5 +73,12 @@
     "date": "Date",
     "views": "Views",
     "note": "A view counts once every 12 hours for signed-in members and for visitors who accepted audience measurement. Your own visits don't count."
+  },
+  "profileBadges": {
+    "label": "Profile badges",
+    "service_provider": "Service provider",
+    "employer_hiring": "My employer is hiring",
+    "family_hiring": "My family is hiring",
+    "apartment_available": "My flat is available"
   }
 }

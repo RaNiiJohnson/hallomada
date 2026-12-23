@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.two,
     paddingVertical: 3,
     borderRadius: Radius.full,
+    maxWidth: '100%',
   },
-  label: { fontWeight: 600 },
+  label: { fontWeight: 600, flexShrink: 1 },
 });
