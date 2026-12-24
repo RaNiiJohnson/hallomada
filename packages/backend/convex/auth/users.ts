@@ -1,10 +1,15 @@
 import { partial } from "convex-helpers/validators";
 import { v } from "convex/values";
-import { components } from "../_generated/api";
+import { components, internal } from "../_generated/api";
 import type { Doc as BetterAuthDoc } from "../betterAuth/_generated/dataModel";
 import { UserType, userValidator } from "../betterAuth/users";
 import { publicUserValidator } from "../betterAuth/publicUser";
-import { authMutation, internalQuery, query } from "../functions";
+import {
+  authMutation,
+  internalMutation,
+  internalQuery,
+  query,
+} from "../functions";
 import { authComponent } from "./auth";
 import { r2 } from "../integrations/r2";
 import { normalizeProfilePatch } from "./profilePatch";
@@ -41,6 +46,9 @@ const editableUserFields = userValidator.pick(
   "contactFacebook",
   "contactInstagram",
   "contactLinkedin",
+  "contactOther",
+  // Retired: every profile is public and the email is never shown. Still
+  // accepted so app builds released before that can save, then ignored.
   "isPublic",
   "showEmail",
 );
@@ -113,7 +121,7 @@ export const getAllUsers = query({
 
 /**
  * Badges a member shows next to their name (community, job offers). Public,
- * like the name; empty for a private profile or a deleted account.
+ * like the name; empty for a deleted account.
  */
 export const getPublicBadges = query({
   args: { userId: v.string() },
@@ -143,9 +151,13 @@ export const updateUser = authMutation({
   },
   handler: async (ctx, args) => {
     const user = ctx.user;
+    // Retired flags from older app builds are dropped, never stored.
+    const patch = { ...args.patch };
+    delete patch.isPublic;
+    delete patch.showEmail;
     await ctx.runMutation(components.betterAuth.users.updateUser, {
       id: user._id,
-      patch: normalizeProfilePatch(args.patch, user),
+      patch: normalizeProfilePatch(patch, user),
     });
 
     // const distinctId = posthogDistinctId(user._id);
@@ -165,5 +177,30 @@ export const updateUser = authMutation({
     //     properties: { role: args.patch.userType },
     //   });
     // }
+  },
+});
+
+/**
+ * One-off cleanup before `isPublic` and `showEmail` leave the schema:
+ * `npx convex run auth/users:clearRetiredProfileFlags`. Walks every user in
+ * batches, rescheduling itself until the table is done.
+ */
+export const clearRetiredProfileFlags = internalMutation({
+  args: { cursor: v.optional(v.union(v.string(), v.null())) },
+  returns: v.null(),
+  handler: async (ctx, { cursor }) => {
+    const result = await ctx.runMutation(
+      components.betterAuth.users.clearRetiredProfileFlags,
+      { cursor: cursor ?? null },
+    );
+    console.log(`Cleared retired profile flags on ${result.cleared} users`);
+    if (!result.isDone) {
+      await ctx.scheduler.runAfter(
+        0,
+        internal.auth.users.clearRetiredProfileFlags,
+        { cursor: result.continueCursor },
+      );
+    }
+    return null;
   },
 });

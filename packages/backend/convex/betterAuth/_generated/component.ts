@@ -42,6 +42,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                   contactFacebook?: null | string;
                   contactInstagram?: null | string;
                   contactLinkedin?: null | string;
+                  contactOther?: null | string;
                   contactWhatsapp?: null | string;
                   country?: null | string;
                   coverImage?: null | string;
@@ -169,6 +170,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "contactFacebook"
                     | "contactInstagram"
                     | "contactLinkedin"
+                    | "contactOther"
                     | "isPublic"
                     | "showEmail"
                     | "showPhone"
@@ -394,6 +396,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "contactFacebook"
                     | "contactInstagram"
                     | "contactLinkedin"
+                    | "contactOther"
                     | "isPublic"
                     | "showEmail"
                     | "showPhone"
@@ -659,6 +662,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                   contactFacebook?: null | string;
                   contactInstagram?: null | string;
                   contactLinkedin?: null | string;
+                  contactOther?: null | string;
                   contactWhatsapp?: null | string;
                   country?: null | string;
                   coverImage?: null | string;
@@ -722,6 +726,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "contactFacebook"
                     | "contactInstagram"
                     | "contactLinkedin"
+                    | "contactOther"
                     | "isPublic"
                     | "showEmail"
                     | "showPhone"
@@ -961,6 +966,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                   contactFacebook?: null | string;
                   contactInstagram?: null | string;
                   contactLinkedin?: null | string;
+                  contactOther?: null | string;
                   contactWhatsapp?: null | string;
                   country?: null | string;
                   coverImage?: null | string;
@@ -1024,6 +1030,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "contactFacebook"
                     | "contactInstagram"
                     | "contactLinkedin"
+                    | "contactOther"
                     | "isPublic"
                     | "showEmail"
                     | "showPhone"
@@ -1238,6 +1245,13 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
       >;
     };
     users: {
+      clearRetiredProfileFlags: FunctionReference<
+        "mutation",
+        "internal",
+        { cursor: string | null },
+        { cleared: number; continueCursor: string; isDone: boolean },
+        Name
+      >;
       getAdministratorIds: FunctionReference<
         "query",
         "internal",
@@ -1259,6 +1273,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
           contactFacebook?: null | string;
           contactInstagram?: null | string;
           contactLinkedin?: null | string;
+          contactOther?: null | string;
           contactWhatsapp?: null | string;
           country?: null | string;
           coverImage?: null | string;
@@ -1270,12 +1285,11 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
           headline?: null | string;
           image?: null | string;
           industry?: null | string;
-          isPublic: boolean;
+          isPublic?: boolean;
           isServiceProvider?: null | boolean;
           journey?: null | Array<string>;
           name: string;
           roles?: null | Array<string>;
-          showEmail: boolean;
           skills?: null | Array<string>;
           slug?: null | string;
           status?: null | string;
@@ -1304,6 +1318,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
           contactFacebook?: null | string;
           contactInstagram?: null | string;
           contactLinkedin?: null | string;
+          contactOther?: null | string;
           contactWhatsapp?: null | string;
           country?: null | string;
           coverImage?: null | string;
@@ -1315,12 +1330,11 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
           headline?: null | string;
           image?: null | string;
           industry?: null | string;
-          isPublic: boolean;
+          isPublic?: boolean;
           isServiceProvider?: null | boolean;
           journey?: null | Array<string>;
           name: string;
           roles?: null | Array<string>;
-          showEmail: boolean;
           skills?: null | Array<string>;
           slug?: null | string;
           status?: null | string;
@@ -1342,6 +1356,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
           contactFacebook?: null | string;
           contactInstagram?: null | string;
           contactLinkedin?: null | string;
+          contactOther?: null | string;
           contactWhatsapp?: null | string;
           country?: null | string;
           coverImage?: null | string;
@@ -1353,12 +1368,11 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
           headline?: null | string;
           image?: null | string;
           industry?: null | string;
-          isPublic: boolean;
+          isPublic?: boolean;
           isServiceProvider?: null | boolean;
           journey?: null | Array<string>;
           name: string;
           roles?: null | Array<string>;
-          showEmail: boolean;
           skills?: null | Array<string>;
           slug?: null | string;
           status?: null | string;
@@ -1383,6 +1397,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
             contactFacebook?: null | string;
             contactInstagram?: null | string;
             contactLinkedin?: null | string;
+            contactOther?: null | string;
             contactWhatsapp?: null | string;
             country?: null | string;
             coverImage?: null | string;

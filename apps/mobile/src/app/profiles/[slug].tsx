@@ -8,7 +8,7 @@ import { Avatar } from '@/components/avatar';
 import { Badge } from '@/components/badge';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
-import { ActionRow, Banner, CenteredMessage, FactList, LoadingScreen, Section, SectionTitle } from '@/components/detail';
+import { ActionRow, CenteredMessage, FactList, LoadingScreen, Section, SectionTitle } from '@/components/detail';
 import type { IconName } from '@/components/icon';
 import { ListRow } from '@/components/list-row';
 import { ProfileBadgeList } from '@/components/profile-badges';
@@ -93,15 +93,6 @@ export default function ProfileScreen() {
               <ProfileBadgeList badges={profile.badges} />
             </View>
           </Card>
-
-          {isOwn && !profile.isPublic ? (
-            <Banner
-              tone="info"
-              icon="lock-closed-outline"
-              title="Profil privé"
-              description="Vous seul voyez cette page. Rendez-la publique depuis Modifier mon profil."
-            />
-          ) : null}
 
           <ActionRow>
             {isOwn ? (

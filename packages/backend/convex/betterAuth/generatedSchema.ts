@@ -47,6 +47,7 @@ export const tables = {
     contactFacebook: v.optional(v.union(v.null(), v.string())),
     contactInstagram: v.optional(v.union(v.null(), v.string())),
     contactLinkedin: v.optional(v.union(v.null(), v.string())),
+    contactOther: v.optional(v.union(v.null(), v.string())),
     isPublic: v.optional(v.union(v.null(), v.boolean())),
     showEmail: v.optional(v.union(v.null(), v.boolean())),
     showPhone: v.optional(v.union(v.null(), v.boolean())),

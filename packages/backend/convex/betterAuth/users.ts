@@ -13,10 +13,7 @@ export const getAllUsers = query({
   returns: v.array(publicUserValidator),
   handler: async (ctx) => {
     const users = await ctx.db.query("user").take(100);
-    return users
-      .filter((user) => user.isPublic !== false)
-      .map((user) => projectPublicUser(user))
-      .filter((user): user is PublicUser => user !== null);
+    return users.map((user) => projectPublicUser(user));
   },
 });
 
@@ -78,5 +75,35 @@ export const updateUser = mutation({
   },
   handler: async (ctx, { id, patch }) => {
     await ctx.db.patch(id, patch);
+  },
+});
+
+/**
+ * Removes the retired `isPublic` and `showEmail` flags from a batch of users,
+ * so a later release can drop them from the schema. Run through
+ * internal.auth.users.clearRetiredProfileFlags.
+ */
+export const clearRetiredProfileFlags = mutation({
+  args: { cursor: v.union(v.string(), v.null()) },
+  returns: v.object({
+    cleared: v.number(),
+    continueCursor: v.string(),
+    isDone: v.boolean(),
+  }),
+  handler: async (ctx, { cursor }) => {
+    const result = await ctx.db
+      .query("user")
+      .paginate({ cursor, numItems: 200 });
+    let cleared = 0;
+    for (const user of result.page) {
+      if (user.isPublic === undefined && user.showEmail === undefined) continue;
+      await ctx.db.patch(user._id, { isPublic: undefined, showEmail: undefined });
+      cleared += 1;
+    }
+    return {
+      cleared,
+      continueCursor: result.continueCursor,
+      isDone: result.isDone,
+    };
   },
 });

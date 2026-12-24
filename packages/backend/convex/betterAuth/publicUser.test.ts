@@ -13,8 +13,6 @@ const user = {
   slug: "ada",
   headline: "Engineer",
   bio: "Private biography",
-  isPublic: true,
-  showEmail: false,
   showPhone: true,
   cv: "cv/private-key.pdf",
   banned: true,
@@ -25,8 +23,6 @@ const user = {
 describe("public user projection", () => {
   it("never exposes Better Auth, moderation, phone or CV internals", () => {
     const result = projectPublicUser(user);
-    expect(result).not.toBeNull();
-    if (!result) throw new Error("Expected public profile projection");
 
     expect(result.email).toBeUndefined();
     expect(result).not.toHaveProperty("cv");
@@ -37,16 +33,25 @@ describe("public user projection", () => {
     expect(result).not.toHaveProperty("showPhone");
   });
 
-  it("keeps a public profile minimal even when the owner enabled email visibility", () => {
-    const result = projectPublicUser({ ...user, showEmail: true, city: "Berlin" });
-    expect(result).not.toBeNull();
-    if (!result) throw new Error("Expected public profile projection");
+  it("shows the full profile to everyone, whatever the old flags say", () => {
+    const result = projectPublicUser({
+      ...user,
+      isPublic: false,
+      showEmail: true,
+      city: "Berlin",
+      skills: ["React"],
+    });
 
-    expect(result).toMatchObject({ name: "Ada", city: "Berlin" });
+    expect(result).toMatchObject({
+      name: "Ada",
+      city: "Berlin",
+      headline: "Engineer",
+      bio: "Private biography",
+      skills: ["React"],
+      isPublic: true,
+    });
     expect(result.email).toBeUndefined();
-    expect(result.headline).toBeUndefined();
-    expect(result.bio).toBeUndefined();
-    expect(result.skills).toBeUndefined();
+    expect(result).not.toHaveProperty("hasCv");
   });
 
   it("shows the avatar and the cover to visitors", () => {
@@ -62,35 +67,12 @@ describe("public user projection", () => {
     });
   });
 
-  it("hides detailed fields for a private profile visitor", () => {
-    const result = projectPublicUser({ ...user, isPublic: false });
-
-    expect(result).toBeNull();
-  });
-
   it("returns editable profile data to the owner without revealing the CV key", () => {
     const result = projectPublicUser(user, { viewerId: "user_1" });
 
     expect(result?.email).toBe("ada@example.com");
     expect(result?.hasCv).toBe(true);
     expect(result).not.toHaveProperty("cv");
-  });
-
-  it("returns a private profile only to its owner", () => {
-    const result = projectPublicUser(
-      { ...user, isPublic: false },
-      { viewerId: "user_1" },
-    );
-
-    expect(result).toMatchObject({
-      _id: "user_1",
-      name: "Ada",
-      slug: "ada",
-      isPublic: false,
-      headline: "Engineer",
-      bio: "Private biography",
-      email: "ada@example.com",
-    });
   });
 
   describe("badges and contacts", () => {
@@ -113,16 +95,17 @@ describe("public user projection", () => {
         contactWhatsapp: "+4915123456789",
         contactLinkedin: "https://www.linkedin.com/in/ada",
       });
-      expect(signedIn?.headline).toBeUndefined();
+      expect(signedIn?.email).toBeUndefined();
     });
 
-    it("shares the email with signed-in members only when the member chose to", () => {
-      expect(projectPublicUser(member, { viewerId: "user_2" })?.email).toBeUndefined();
-
-      const shown = { ...member, showEmail: true } as Doc<"user">;
-      expect(projectPublicUser(shown)?.email).toBeUndefined();
-      expect(projectPublicUser(shown, { viewerId: "user_2" })?.email).toBe(
-        "ada@example.com",
+    it("counts the other link as a contact", () => {
+      const other = {
+        ...user,
+        contactOther: "https://x.com/ada",
+      } as Doc<"user">;
+      expect(projectPublicUser(other).hasContacts).toBe(true);
+      expect(projectPublicUser(other, { viewerId: "user_2" }).contactOther).toBe(
+        "https://x.com/ada",
       );
     });
 
@@ -130,11 +113,6 @@ describe("public user projection", () => {
       const legacy = { ...user, isServiceProvider: true } as Doc<"user">;
       expect(projectPublicUser(legacy)?.badges).toEqual(["service_provider"]);
       expect(projectPublicUser(legacy)?.hasContacts).toBe(false);
-    });
-
-    it("shows nothing of a private profile to other members", () => {
-      const hidden = { ...member, isPublic: false } as Doc<"user">;
-      expect(projectPublicUser(hidden, { viewerId: "user_2" })).toBeNull();
     });
   });
 });

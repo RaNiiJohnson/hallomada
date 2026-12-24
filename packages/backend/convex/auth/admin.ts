@@ -398,8 +398,6 @@ export const createUser = adminMutation({
           userType: args.userType,
           slug: generatedSlug(args.name),
           emailVerified: true,
-          isPublic: true,
-          showEmail: true,
           showPhone: false,
         },
       },

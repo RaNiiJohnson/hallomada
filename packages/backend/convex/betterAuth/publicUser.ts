@@ -30,9 +30,11 @@ export const publicUserValidator = v.object({
   contactFacebook: v.optional(v.union(v.null(), v.string())),
   contactInstagram: v.optional(v.union(v.null(), v.string())),
   contactLinkedin: v.optional(v.union(v.null(), v.string())),
+  contactOther: v.optional(v.union(v.null(), v.string())),
   hasContacts: v.optional(v.boolean()),
-  isPublic: v.boolean(),
-  showEmail: v.boolean(),
+  // Every profile is public now. Kept, always true, because app builds
+  // released before that still read it.
+  isPublic: v.optional(v.boolean()),
   email: v.optional(v.string()),
   userType: v.optional(v.union(v.null(), v.string())),
   hasCv: v.optional(v.boolean()),
@@ -43,37 +45,44 @@ export type PublicUser = Infer<typeof publicUserValidator>;
 /**
  * The only projection allowed to cross the Better Auth component boundary.
  * System, moderation, session and R2 object-key fields are deliberately absent.
+ * Every profile is public: anyone sees the full profile, except the contact
+ * links (signed-in members only) and the email and CV state (owner only).
  */
 export function projectPublicUser(
   user: Doc<"user">,
   options: { viewerId?: string | null } = {},
-): PublicUser | null {
+): PublicUser {
   const isOwner = options.viewerId === user._id;
-  const isPublic = user.isPublic !== false;
-  if (!isPublic && !isOwner) return null;
-
-  // A public profile is intentionally a small identity card. Full biography,
-  // professional details and CV state belong only to its owner.
-  const canSeePrivateDetails = isOwner;
-  // Contact links (and the email, when the member chose to show it) are only
-  // for signed-in members, so bots cannot harvest WhatsApp numbers. Anyone
-  // learns whether there is something to see behind "Sign in".
+  // Contact links are only for signed-in members, so bots cannot harvest
+  // WhatsApp numbers. Anyone learns whether there is something to see behind
+  // "Sign in".
   const canSeeContacts = Boolean(options.viewerId);
-  const shownEmail = user.showEmail === true;
-  const hasContacts =
-    shownEmail || PROFILE_CONTACT_FIELDS.some((field) => Boolean(user[field]));
+  const hasContacts = PROFILE_CONTACT_FIELDS.some((field) =>
+    Boolean(user[field]),
+  );
 
   return {
     _id: user._id,
     name: user.name,
     slug: user.slug,
-    isPublic,
-    showEmail: isOwner && shownEmail,
-    // The cover is part of the profile's look, like the avatar.
+    isPublic: true,
     image: user.image,
     coverImage: user.coverImage,
+    headline: user.headline,
+    bio: user.bio,
     city: user.city,
-    // Self-declared badges are public, like the name.
+    country: user.country,
+    industry: user.industry,
+    roles: user.roles,
+    company: user.company,
+    field: user.field,
+    skills: user.skills,
+    experienceYears: user.experienceYears,
+    arrivalDate: user.arrivalDate,
+    journey: user.journey,
+    status: user.status,
+    isServiceProvider: user.isServiceProvider,
+    userType: user.userType,
     badges: effectiveProfileBadges(user),
     hasContacts,
     ...(canSeeContacts
@@ -82,28 +91,9 @@ export function projectPublicUser(
           contactFacebook: user.contactFacebook,
           contactInstagram: user.contactInstagram,
           contactLinkedin: user.contactLinkedin,
-          ...(shownEmail && !isOwner ? { email: user.email } : {}),
+          contactOther: user.contactOther,
         }
       : {}),
-    ...(canSeePrivateDetails
-      ? {
-          headline: user.headline,
-          bio: user.bio,
-          country: user.country,
-          industry: user.industry,
-          roles: user.roles,
-          company: user.company,
-          field: user.field,
-          skills: user.skills,
-          experienceYears: user.experienceYears,
-          arrivalDate: user.arrivalDate,
-          journey: user.journey,
-          status: user.status,
-          isServiceProvider: user.isServiceProvider,
-          userType: user.userType,
-        }
-      : {}),
-    ...(isOwner ? { email: user.email } : {}),
-    ...(isOwner ? { hasCv: Boolean(user.cv) } : {}),
+    ...(isOwner ? { email: user.email, hasCv: Boolean(user.cv) } : {}),
   };
 }

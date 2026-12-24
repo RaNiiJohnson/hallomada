@@ -34,7 +34,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { UserType } from "@convex/betterAuth/users";
 
@@ -76,8 +75,7 @@ function buildDefaultValues(user: UserType) {
     contactFacebook: user.contactFacebook ?? "",
     contactInstagram: user.contactInstagram ?? "",
     contactLinkedin: user.contactLinkedin ?? "",
-    showEmail: user.showEmail === true,
-    isPublic: user.isPublic ?? true,
+    contactOther: user.contactOther ?? "",
   };
 }
 
@@ -86,6 +84,7 @@ const CONTACT_PLACEHOLDER_KEYS: Record<ProfileContactField, string> = {
   contactFacebook: "editForm.socialPlaceholder",
   contactInstagram: "editForm.socialPlaceholder",
   contactLinkedin: "editForm.socialPlaceholder",
+  contactOther: "editForm.otherLinkPlaceholder",
 };
 
 /** Normalized contact, or null to clear it. */
@@ -128,12 +127,12 @@ export function ProfileEditForm({ user, onSaved }: ProfileEditFormProps) {
             message:
               name === "contactWhatsapp"
                 ? t("editForm.invalidPhone")
-                : t("editForm.invalidSocial"),
+                : name === "contactOther"
+                  ? t("editForm.invalidLink")
+                  : t("editForm.invalidSocial"),
           }),
       ]),
     ) as Record<ProfileContactField, z.ZodString>,
-    showEmail: z.boolean(),
-    isPublic: z.boolean(),
   });
 
   type FormSchema = z.infer<typeof formSchema>;
@@ -181,8 +180,7 @@ export function ProfileEditForm({ user, onSaved }: ProfileEditFormProps) {
             "contactLinkedin",
             data.contactLinkedin,
           ),
-          showEmail: data.showEmail,
-          isPublic: data.isPublic,
+          contactOther: contactPatchValue("contactOther", data.contactOther),
         },
       });
       toast.success(t("saveSuccess"));
@@ -612,51 +610,7 @@ export function ProfileEditForm({ user, onSaved }: ProfileEditFormProps) {
                 />
               ))}
             </div>
-            <Controller
-              name="showEmail"
-              control={form.control}
-              render={({ field }) => (
-                <Field orientation="horizontal" className="py-2">
-                  <div>
-                    <p className="font-medium text-sm">
-                      {t("editForm.showEmail")}
-                    </p>
-                    <FieldDescription>
-                      {t("editForm.showEmailHint")}
-                    </FieldDescription>
-                  </div>
-                  <Switch
-                    checked={field.value}
-                    onCheckedChange={field.onChange}
-                  />
-                </Field>
-              )}
-            />
           </section>
-
-          <FieldGroup className="gap-3 pt-2 border-t">
-            <Controller
-              name="isPublic"
-              control={form.control}
-              render={({ field }) => (
-                <Field orientation="horizontal" className="py-2">
-                  <div>
-                    <p className="font-medium text-sm">
-                      {t("editForm.isPublic")}
-                    </p>
-                    <FieldDescription>
-                      {t("editForm.isPublicHint")}
-                    </FieldDescription>
-                  </div>
-                  <Switch
-                    checked={field.value}
-                    onCheckedChange={field.onChange}
-                  />
-                </Field>
-              )}
-            />
-
-          </FieldGroup>
         </FieldGroup>
       </form>
 

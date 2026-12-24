@@ -144,9 +144,7 @@ export const getPublicActivity = query({
       components.betterAuth.users.getUserById,
       { id: args.userId, viewerId: user?._id },
     );
-    if (!profile || !profile.isPublic && profile._id !== user?._id) {
-      return [];
-    }
+    if (!profile) return [];
 
     const [jobs, listings, posts] = await Promise.all([
       ctx.db

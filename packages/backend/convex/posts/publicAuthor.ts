@@ -9,8 +9,6 @@ export function publicAuthorOrFallback(
       _id: post.authorId,
       name: post.authorName ?? "Deleted user",
       slug: null,
-      isPublic: false,
-      showEmail: false,
     }
   );
 }

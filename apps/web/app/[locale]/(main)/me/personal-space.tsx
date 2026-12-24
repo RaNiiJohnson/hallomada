@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { NotificationRejection } from "@/components/notification-rejection";
-import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTimeTranslations } from "@/hooks/use-time-translations";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -482,7 +481,6 @@ function NotificationsPanel() {
 function ProfilePanel() {
   const t = useTranslations("me.profile");
   const user = useQuery(api.auth.auth.getCurrentUser);
-  const updateUser = useMutation(api.auth.users.updateUser);
   if (user === undefined) return <ListSkeleton rows={2} />;
   if (user === null) return null;
   return (
@@ -490,20 +488,6 @@ function ProfilePanel() {
       <div className="mb-5">
         <h2 className="text-lg font-semibold">{t("title")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("privateCv")}</p>
-      </div>
-      <div className="flex items-center justify-between gap-4 border-y py-5">
-        <div className="min-w-0">
-          <p className="font-medium">{t("profileVisibility")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t("profileVisibilityHint")}
-          </p>
-        </div>
-        <Switch
-          className="shrink-0"
-          aria-label={t("profileVisibility")}
-          checked={user.isPublic !== false}
-          onCheckedChange={(isPublic) => updateUser({ patch: { isPublic } })}
-        />
       </div>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <Button className="min-h-11 rounded-full" asChild>

@@ -26,8 +26,6 @@
   "hidden": "Hidden",
   "profileVisibility": "Profile visibility",
   "publicProfile": "Public profile",
-  "privateProfile": "Private profile",
-  "privateProfileDescription": "This member chose to keep their profile private.",
   "edit": "Edit",
   "viewProfile": "View profile",
   "status": {
@@ -114,9 +112,6 @@
     "journey": "Journey",
     "isServiceProvider": "Service provider",
     "isServiceProviderHint": "Shows a badge on your public profile",
-    "isPublic": "Public profile",
-    "isPublicHint": "Makes your profile visible to everyone",
-    "showEmail": "Show email",
     "showPhone": "Show phone number",
     "reset": "Reset",
     "save": "Save changes",
@@ -137,17 +132,18 @@
     "contactFacebook": "Facebook",
     "contactInstagram": "Instagram",
     "contactLinkedin": "LinkedIn",
+    "contactOther": "Other link",
     "socialPlaceholder": "Profile link or username",
-    "showEmailHint": "Shows your account email to signed-in members",
+    "otherLinkPlaceholder": "Link, e.g. x.com/username",
     "invalidPhone": "Invalid WhatsApp number",
-    "invalidSocial": "Invalid link or username"
+    "invalidSocial": "Invalid link or username",
+    "invalidLink": "Invalid link"
   },
   "contact": {
     "title": "Contact me",
     "signIn": "Sign in to see their contact details",
     "signInButton": "Sign in",
     "whatsapp": "WhatsApp",
-    "email": "Email",
     "facebook": "Facebook",
     "instagram": "Instagram",
     "linkedin": "LinkedIn"

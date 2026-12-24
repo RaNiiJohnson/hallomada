@@ -12,8 +12,6 @@ describe("publicAuthorOrFallback", () => {
       _id: "deleted-user-id",
       name: "Former member",
       slug: null,
-      isPublic: false,
-      showEmail: false,
     });
   });
 

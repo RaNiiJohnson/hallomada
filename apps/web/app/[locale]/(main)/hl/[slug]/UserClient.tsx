@@ -39,24 +39,12 @@ export default function UserClient({
   const ownerProfile = currentUser
     ? {
         ...currentUser,
-        isPublic: currentUser.isPublic !== false,
-        showEmail: currentUser.showEmail === true,
+        isPublic: true,
         hasCv: Boolean(currentUser.cv),
         badges: effectiveProfileBadges(currentUser),
       }
     : null;
   const profile = isOwnProfile && ownerProfile ? ownerProfile : user;
-
-  if (currentUser !== undefined && !isOwnProfile && !user.isPublic) {
-    return (
-      <div className="mx-auto my-12 max-w-lg rounded-xl border bg-card p-8 text-center">
-        <h1 className="text-xl font-semibold">{t("privateProfile")}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t("privateProfileDescription")}
-        </p>
-      </div>
-    );
-  }
 
   return (
     <div className="lg:max-w-4xl mx-auto my-4 lg:space-y-4 sm:space-y-2 space-y-1.5 sm:px-0">
@@ -185,7 +173,6 @@ export default function UserClient({
             <ProfileContacts
               profile={profile}
               isSignedIn={currentUser !== null}
-              isOwnProfile={isOwnProfile}
             />
           )}
           <ProfileView user={profile} />
