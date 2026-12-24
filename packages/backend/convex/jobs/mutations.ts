@@ -86,16 +86,14 @@ async function candidateHighlight(
     _id: string;
     slug?: string | null;
     city?: string | null;
-    isPublic?: boolean | null;
   },
   highlighted: boolean,
 ) {
-  const isPublic = candidate.isPublic !== false;
   return {
     highlighted,
     candidateCity: highlighted && candidate.city ? candidate.city : undefined,
     candidateProfileUrl:
-      highlighted && isPublic && candidate.slug
+      highlighted && candidate.slug
         ? `${SITE_URL}/de/hl/${candidate.slug}`
         : undefined,
     candidateIsFounder: highlighted && (await isFounderUser(ctx, candidate._id)),

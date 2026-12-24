@@ -62,8 +62,6 @@
     "publicProfile": "Mein öffentliches Profil ansehen",
     "privateCv": "Ihr Lebenslauf ist privat und erscheint nie in Ihrem öffentlichen Profil.",
     "editProfile": "Mein Profil bearbeiten",
-    "profileVisibility": "Öffentliches Profil",
-    "profileVisibilityHint": "Mein Profil mit aktiven Inhalten sichtbar machen.",
     "deleteAccount": {
       "heading": "Mein Konto löschen",
       "hint": "Die Löschung ist endgültig: Ihr Konto und Ihre Inhalte werden entfernt.",

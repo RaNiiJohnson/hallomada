@@ -53,6 +53,9 @@ describe("profile contacts", () => {
     expect(normalizeProfileContact("contactLinkedin", "rakoto-andry")).toBe(
       "https://www.linkedin.com/in/rakoto-andry",
     );
+    expect(normalizeProfileContact("contactOther", "x.com/rakoto")).toBe(
+      "https://x.com/rakoto",
+    );
   });
 
   it("keeps an empty value to clear the field and rejects invalid ones", () => {
@@ -64,5 +67,6 @@ describe("profile contacts", () => {
     expect(
       normalizeProfileContact("contactLinkedin", "x".repeat(400)),
     ).toBeNull();
+    expect(normalizeProfileContact("contactOther", "pas un lien")).toBeNull();
   });
 });

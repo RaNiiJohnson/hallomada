@@ -8,7 +8,7 @@ import { Avatar } from '@/components/avatar';
 import { Badge } from '@/components/badge';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
-import { ActionRow, Banner, CenteredMessage, FactList, LoadingScreen, Section, SectionTitle } from '@/components/detail';
+import { ActionRow, CenteredMessage, FactList, LoadingScreen, Section, SectionTitle } from '@/components/detail';
 import type { IconName } from '@/components/icon';
 import { ListRow } from '@/components/list-row';
 import { ProfileBadgeList } from '@/components/profile-badges';
@@ -18,6 +18,7 @@ import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDate } from '@/lib/job-labels';
+import { priceLabel } from '@/lib/listing-labels';
 import { openWebPath } from '@/lib/routes';
 import { webUrl } from '@/lib/web';
 
@@ -93,15 +94,6 @@ export default function ProfileScreen() {
             </View>
           </Card>
 
-          {isOwn && !profile.isPublic ? (
-            <Banner
-              tone="info"
-              icon="lock-closed-outline"
-              title="Profil privé"
-              description="Vous seul voyez cette page. Rendez-la publique depuis Modifier mon profil."
-            />
-          ) : null}
-
           <ActionRow>
             {isOwn ? (
               <Button label="Modifier" icon="create-outline" primary onPress={() => router.push('/me/profile')} />
@@ -152,8 +144,16 @@ export default function ProfileScreen() {
                 <ListRow
                   key={item.href}
                   icon={activityKinds[item.kind].icon}
+                  image={item.image}
                   title={item.title}
-                  subtitle={activityKinds[item.kind].label}
+                  subtitle={[
+                    activityKinds[item.kind].label,
+                    item.price !== undefined && item.listingMode ? priceLabel(item.price, item.listingMode) : null,
+                    item.subtitle,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                  meta={formatDate(item.createdAt)}
                   onPress={() => openWebPath(router, item.href)}
                 />
               ))}

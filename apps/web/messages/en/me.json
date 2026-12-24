@@ -62,8 +62,6 @@
     "publicProfile": "View my public profile",
     "privateCv": "Your CV is private and is never shown on your public profile.",
     "editProfile": "Edit my profile",
-    "profileVisibility": "Public profile",
-    "profileVisibilityHint": "Show my profile with my active content.",
     "deleteAccount": {
       "heading": "Delete my account",
       "hint": "Deletion is permanent: your account and your content will be erased.",

@@ -4,6 +4,8 @@ import { components } from "../_generated/api";
 import type { Doc } from "../_generated/dataModel";
 import { authComponent } from "../auth/auth";
 import { query } from "../functions";
+import { r2 } from "../integrations/r2";
+import { resolveListingImages } from "../listings/imageUrls";
 
 const emptyPage = () => ({
   page: [],
@@ -142,9 +144,7 @@ export const getPublicActivity = query({
       components.betterAuth.users.getUserById,
       { id: args.userId, viewerId: user?._id },
     );
-    if (!profile || !profile.isPublic && profile._id !== user?._id) {
-      return [];
-    }
+    if (!profile) return [];
 
     const [jobs, listings, posts] = await Promise.all([
       ctx.db
@@ -173,22 +173,57 @@ export const getPublicActivity = query({
       }),
     );
 
-    return [
+    const items = [
       ...jobs
         .filter((job) => job.status === undefined || job.status === "active")
-        .map((job) => ({ title: job.title, href: `/jobs/${job.slug}`, kind: "job" as const })),
+        .map((job) => ({
+          kind: "job" as const,
+          title: job.title,
+          href: `/jobs/${job.slug}`,
+          subtitle: [job.company, job.city].filter(Boolean).join(" · "),
+          createdAt: job._creationTime,
+          listingImage: undefined as Doc<"RealestateListing">["images"][number] | undefined,
+          price: undefined as number | undefined,
+          listingMode: undefined as "rent" | "sale" | undefined,
+        })),
       ...listings
         .filter((listing) => listing.status === undefined || listing.status === "active")
-        .map((listing) => ({ title: listing.title, href: `/listing/${listing.slug}`, kind: "listing" as const })),
+        .map((listing) => ({
+          kind: "listing" as const,
+          title: listing.title,
+          href: `/listing/${listing.slug}`,
+          subtitle: [listing.neighborhood, listing.city].filter(Boolean).join(", "),
+          createdAt: listing._creationTime,
+          listingImage: listing.images[0],
+          price: listing.price,
+          listingMode: listing.listingMode,
+        })),
       ...publicPosts
         .filter((post): post is NonNullable<typeof post> => post !== null)
         .map((post) => ({
-        title: post.title,
-        href: post.communitySlug
-          ? `/communities/${post.communitySlug}/${post.slug}`
-          : `/posts/${post.slug}`,
-        kind: "post" as const,
-      })),
-    ].slice(0, 8);
+          kind: "post" as const,
+          title: post.title,
+          href: post.communitySlug
+            ? `/communities/${post.communitySlug}/${post.slug}`
+            : `/posts/${post.slug}`,
+          subtitle: post.communityName ?? "",
+          createdAt: post._creationTime,
+          listingImage: undefined as Doc<"RealestateListing">["images"][number] | undefined,
+          price: undefined as number | undefined,
+          listingMode: undefined as "rent" | "sale" | undefined,
+        })),
+    ]
+      .sort((a, b) => b.createdAt - a.createdAt)
+      .slice(0, 8);
+
+    // Only the listing thumbnails shown on the profile are signed.
+    return await Promise.all(
+      items.map(async ({ listingImage, ...item }) => {
+        const [resolved] = listingImage
+          ? await resolveListingImages([listingImage], (key) => r2.getUrl(key))
+          : [];
+        return { ...item, image: resolved?.url || null };
+      }),
+    );
   },
 });

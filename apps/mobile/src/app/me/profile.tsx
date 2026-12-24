@@ -65,6 +65,7 @@ const contactFields: { field: ProfileContactField; label: string; placeholder: s
   { field: 'contactFacebook', label: 'Facebook', placeholder: 'Lien du profil ou pseudo' },
   { field: 'contactInstagram', label: 'Instagram', placeholder: 'Lien du profil ou pseudo' },
   { field: 'contactLinkedin', label: 'LinkedIn', placeholder: 'Lien du profil ou pseudo' },
+  { field: 'contactOther', label: 'Autre lien', placeholder: 'Lien, ex. x.com/pseudo' },
 ];
 
 export default function MyProfileScreen() {
@@ -96,9 +97,8 @@ function ProfileEditor({ user }: { user: User }) {
     contactFacebook: user.contactFacebook ?? '',
     contactInstagram: user.contactInstagram ?? '',
     contactLinkedin: user.contactLinkedin ?? '',
+    contactOther: user.contactOther ?? '',
   });
-  const [isPublic, setIsPublic] = useState(user.isPublic !== false);
-  const [showEmail, setShowEmail] = useState(Boolean(user.showEmail));
   const [saving, setSaving] = useState(false);
 
   const list = (value: string, separator: RegExp) =>
@@ -124,7 +124,11 @@ function ProfileEditor({ user }: { user: User }) {
       if (normalized === null) {
         Alert.alert(
           `${label} invalide`,
-          phone ? 'Vérifiez le numéro WhatsApp.' : 'Indiquez un lien de profil ou un pseudo.',
+          phone
+            ? 'Vérifiez le numéro WhatsApp.'
+            : contactField === 'contactOther'
+              ? 'Indiquez un lien complet, par exemple x.com/pseudo.'
+              : 'Indiquez un lien de profil ou un pseudo.',
         );
         return;
       }
@@ -147,8 +151,6 @@ function ProfileEditor({ user }: { user: User }) {
           status,
           badges,
           ...normalizedContacts,
-          isPublic,
-          showEmail,
         },
       });
       router.back();
@@ -251,24 +253,9 @@ function ProfileEditor({ user }: { user: User }) {
                 maxLength={300}
               />
             ))}
-            <Toggle
-              label="Afficher mon e-mail"
-              description="Montre l'e-mail de votre compte aux membres connectés."
-              value={showEmail}
-              onChange={setShowEmail}
-            />
           </Group>
 
           <CvSection hasCv={Boolean(user.cv)} />
-
-          <Group title="Confidentialité" icon="shield-checkmark-outline">
-            <Toggle
-              label="Profil public"
-              description="Visible par les autres membres et dans les résultats."
-              value={isPublic}
-              onChange={setIsPublic}
-            />
-          </Group>
 
           <Button label="Enregistrer" icon="checkmark" size="md" primary loading={saving} onPress={save} />
         </ScrollView>

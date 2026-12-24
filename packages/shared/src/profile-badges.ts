@@ -5,7 +5,11 @@
  * Badges are self-declared: no moderation, no expiry.
  */
 
-import { normalizePhoneNumber, normalizeSocialLink } from "./providers";
+import {
+  normalizePhoneNumber,
+  normalizeSocialLink,
+  normalizeWebsite,
+} from "./providers";
 
 export const PROFILE_BADGES = [
   "service_provider",
@@ -44,6 +48,8 @@ export const PROFILE_CONTACT_FIELDS = [
   "contactFacebook",
   "contactInstagram",
   "contactLinkedin",
+  // Any other link (X, TikTok, a personal site…).
+  "contactOther",
 ] as const;
 export type ProfileContactField = (typeof PROFILE_CONTACT_FIELDS)[number];
 
@@ -51,7 +57,7 @@ export const MAX_PROFILE_CONTACT_LENGTH = 300;
 
 /**
  * Normalizes what the member typed: E.164 for WhatsApp, an https profile URL
- * for the social networks. "" stays "" (the field is cleared). Returns null
+ * for the social networks, any https URL for the other link. "" stays "" (the field is cleared). Returns null
  * when the value is not valid.
  */
 export function normalizeProfileContact(
@@ -70,5 +76,7 @@ export function normalizeProfileContact(
       return normalizeSocialLink("instagram", value);
     case "contactLinkedin":
       return normalizeSocialLink("linkedin", value);
+    case "contactOther":
+      return normalizeWebsite(value);
   }
 }

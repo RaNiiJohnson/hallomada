@@ -89,8 +89,6 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
               data: {
                 ...user,
                 slug: generatedSlug(user.name),
-                isPublic: true,
-                showEmail: false,
                 showPhone: false,
               },
             };
@@ -230,17 +228,27 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
           required: false,
           input: false,
         },
+        // Any other link: X, TikTok, a personal site…
+        contactOther: {
+          type: "string",
+          required: false,
+          input: false,
+        },
 
         // === VISIBILITÉ ET CONFIDENTIALITÉ ===
+        // RETIRED: every profile is public and the email is never shown.
+        // Kept in the schema only until internal.auth.users
+        // .clearRetiredProfileFlags has run on every deployment; then remove
+        // both and regenerate generatedSchema.ts.
         isPublic: {
           type: "boolean",
           required: false,
-          // true si le profil est visible publiquement (sans connexion)
+          input: false,
         },
         showEmail: {
           type: "boolean",
           required: false,
-          // true si l'email est visible sur le profil public
+          input: false,
         },
         showPhone: {
           type: "boolean",
@@ -300,11 +308,17 @@ export const getCurrentUser = query({
 
     if (!user) return null;
 
-    // Uploaded avatars are stored as R2 keys, which are not loadable URLs.
-    if (user.image?.startsWith("profile/")) {
-      return { ...user, image: await r2Urls.getUrl(user.image) };
-    }
-    return user;
+    // Uploaded avatars and covers are stored as R2 keys, which are not
+    // loadable URLs.
+    const [image, coverImage] = await Promise.all([
+      user.image?.startsWith("profile/")
+        ? r2Urls.getUrl(user.image)
+        : user.image,
+      user.coverImage?.startsWith("cover/")
+        ? r2Urls.getUrl(user.coverImage)
+        : user.coverImage,
+    ]);
+    return { ...user, image, coverImage };
   },
 });
 

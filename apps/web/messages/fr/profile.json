@@ -14,14 +14,18 @@
   "skills": "Compétences",
   "journey": "Parcours",
   "activeContent": "Contenus actifs",
+  "activityKinds": {
+    "job": "Offre d'emploi",
+    "listing": "Annonce",
+    "post": "Publication"
+  },
+  "pricePerMonth": "{price} / mois",
   "contactInfo": "Informations de contact",
   "email": "Email",
   "visibleOnProfile": "Visible sur le profil",
   "hidden": "Masqué",
   "profileVisibility": "Visibilité du profil",
   "publicProfile": "Profil public",
-  "privateProfile": "Profil privé",
-  "privateProfileDescription": "Ce membre a choisi de garder son profil privé.",
   "edit": "Modifier",
   "viewProfile": "Voir le profil",
   "status": {
@@ -108,9 +112,6 @@
     "journey": "Parcours",
     "isServiceProvider": "Prestataire de services",
     "isServiceProviderHint": "Affiche un badge sur votre profil public",
-    "isPublic": "Profil public",
-    "isPublicHint": "Rend votre profil visible par tout le monde",
-    "showEmail": "Afficher l'email",
     "showPhone": "Afficher le téléphone",
     "reset": "Réinitialiser",
     "save": "Enregistrer les modifications",
@@ -131,17 +132,18 @@
     "contactFacebook": "Facebook",
     "contactInstagram": "Instagram",
     "contactLinkedin": "LinkedIn",
+    "contactOther": "Autre lien",
     "socialPlaceholder": "Lien du profil ou pseudo",
-    "showEmailHint": "Montre l'e-mail de votre compte aux membres connectés",
+    "otherLinkPlaceholder": "Lien, ex. x.com/pseudo",
     "invalidPhone": "Numéro WhatsApp invalide",
-    "invalidSocial": "Lien ou pseudo invalide"
+    "invalidSocial": "Lien ou pseudo invalide",
+    "invalidLink": "Lien invalide"
   },
   "contact": {
     "title": "Me contacter",
     "signIn": "Connectez-vous pour voir ses contacts",
     "signInButton": "Se connecter",
     "whatsapp": "WhatsApp",
-    "email": "E-mail",
     "facebook": "Facebook",
     "instagram": "Instagram",
     "linkedin": "LinkedIn"

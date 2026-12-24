@@ -3,9 +3,8 @@
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { getAuthHref, getCurrentReturnTo } from "@/lib/auth-return-to";
-import { mailtoHref } from "@hallomada/shared/email";
 import { whatsappLink } from "@hallomada/shared/providers";
-import { Lock, Mail } from "lucide-react";
+import { Link2, Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import {
@@ -16,34 +15,38 @@ import {
 } from "react-icons/fa";
 
 type ContactProfile = {
-  email?: string | null;
-  showEmail?: boolean | null;
   hasContacts?: boolean;
   contactWhatsapp?: string | null;
   contactFacebook?: string | null;
   contactInstagram?: string | null;
   contactLinkedin?: string | null;
+  contactOther?: string | null;
 };
 
+/** "x.com" for https://www.x.com/rakoto: short enough for a chip. */
+function linkLabel(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 /**
- * "Me contacter": the WhatsApp, e-mail and social links a member chose to
+ * "Me contacter": the WhatsApp number and the links a member chose to
  * share. The server only sends them to signed-in members; anonymous visitors
  * get a sign-in prompt when there is something to see.
  */
 export function ProfileContacts({
   profile,
   isSignedIn,
-  isOwnProfile,
 }: {
   profile: ContactProfile;
   isSignedIn: boolean;
-  isOwnProfile: boolean;
 }) {
   const t = useTranslations("profile.contact");
   const router = useRouter();
 
-  const email =
-    isOwnProfile && !profile.showEmail ? null : mailtoHref(profile.email);
   const links: { key: string; href: string; label: string; icon: ReactNode }[] =
     [];
   if (profile.contactWhatsapp) {
@@ -52,14 +55,6 @@ export function ProfileContacts({
       href: whatsappLink(profile.contactWhatsapp),
       label: t("whatsapp"),
       icon: <FaWhatsapp className="size-4 text-[#25D366]" />,
-    });
-  }
-  if (email) {
-    links.push({
-      key: "email",
-      href: email,
-      label: t("email"),
-      icon: <Mail className="size-4" />,
     });
   }
   if (profile.contactFacebook) {
@@ -84,6 +79,14 @@ export function ProfileContacts({
       href: profile.contactLinkedin,
       label: t("linkedin"),
       icon: <FaLinkedin className="size-4 text-[#0A66C2]" />,
+    });
+  }
+  if (profile.contactOther) {
+    links.push({
+      key: "other",
+      href: profile.contactOther,
+      label: linkLabel(profile.contactOther),
+      icon: <Link2 className="size-4" />,
     });
   }
 
@@ -122,7 +125,7 @@ export function ProfileContacts({
           <li key={link.key}>
             <a
               href={link.href}
-              target={link.key === "email" ? undefined : "_blank"}
+              target="_blank"
               rel="noopener noreferrer nofollow"
               className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
             >

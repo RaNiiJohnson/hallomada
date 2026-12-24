@@ -1,4 +1,3 @@
-import { mailtoHref } from '@hallomada/shared/email';
 import { whatsappLink } from '@hallomada/shared/providers';
 import { useRouter } from 'expo-router';
 import { Linking, StyleSheet, View } from 'react-native';
@@ -12,17 +11,25 @@ import { ThemedText } from './themed-text';
 import { Spacing } from '@/constants/theme';
 
 type ContactProfile = {
-  email?: string | null;
-  showEmail?: boolean | null;
   hasContacts?: boolean;
   contactWhatsapp?: string | null;
   contactFacebook?: string | null;
   contactInstagram?: string | null;
   contactLinkedin?: string | null;
+  contactOther?: string | null;
 };
 
+/** "x.com" for https://www.x.com/rakoto. */
+function linkLabel(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
 /**
- * "Me contacter": the WhatsApp, e-mail and social links a member shares. The
+ * "Me contacter": the WhatsApp number and the links a member shares. The
  * server only sends them to signed-in members; visitors get a sign-in prompt.
  */
 export function ProfileContacts({
@@ -49,7 +56,6 @@ export function ProfileContacts({
     );
   }
 
-  const email = profile.showEmail ? mailtoHref(profile.email) : null;
   const rows: { key: string; title: string; subtitle?: string; icon: IconName; url: string }[] = [];
   if (profile.contactWhatsapp) {
     rows.push({
@@ -60,9 +66,6 @@ export function ProfileContacts({
       url: whatsappLink(profile.contactWhatsapp),
     });
   }
-  if (email) {
-    rows.push({ key: 'email', title: 'E-mail', subtitle: profile.email ?? undefined, icon: 'mail-outline', url: email });
-  }
   if (profile.contactFacebook) {
     rows.push({ key: 'facebook', title: 'Facebook', icon: 'logo-facebook', url: profile.contactFacebook });
   }
@@ -71,6 +74,15 @@ export function ProfileContacts({
   }
   if (profile.contactLinkedin) {
     rows.push({ key: 'linkedin', title: 'LinkedIn', icon: 'logo-linkedin', url: profile.contactLinkedin });
+  }
+  if (profile.contactOther) {
+    rows.push({
+      key: 'other',
+      title: 'Autre lien',
+      subtitle: linkLabel(profile.contactOther),
+      icon: 'link-outline',
+      url: profile.contactOther,
+    });
   }
   if (rows.length === 0) return null;
 

@@ -14,14 +14,18 @@
   "skills": "Fähigkeiten",
   "journey": "Werdegang",
   "activeContent": "Aktive Inhalte",
+  "activityKinds": {
+    "job": "Stellenangebot",
+    "listing": "Anzeige",
+    "post": "Beitrag"
+  },
+  "pricePerMonth": "{price} / Monat",
   "contactInfo": "Kontaktinformationen",
   "email": "E-Mail",
   "visibleOnProfile": "Auf dem Profil sichtbar",
   "hidden": "Verborgen",
   "profileVisibility": "Profilsichtbarkeit",
   "publicProfile": "Öffentliches Profil",
-  "privateProfile": "Privates Profil",
-  "privateProfileDescription": "Dieses Mitglied hat sein Profil privat gehalten.",
   "edit": "Bearbeiten",
   "viewProfile": "Profil ansehen",
   "status": {
@@ -108,9 +112,6 @@
     "journey": "Werdegang",
     "isServiceProvider": "Dienstleister",
     "isServiceProviderHint": "Zeigt ein Abzeichen auf Ihrem öffentlichen Profil an",
-    "isPublic": "Öffentliches Profil",
-    "isPublicHint": "Macht Ihr Profil für alle sichtbar",
-    "showEmail": "E-Mail anzeigen",
     "showPhone": "Telefonnummer anzeigen",
     "reset": "Zurücksetzen",
     "save": "Änderungen speichern",
@@ -131,17 +132,18 @@
     "contactFacebook": "Facebook",
     "contactInstagram": "Instagram",
     "contactLinkedin": "LinkedIn",
+    "contactOther": "Anderer Link",
     "socialPlaceholder": "Profil-Link oder Benutzername",
-    "showEmailHint": "Zeigt angemeldeten Mitgliedern die E-Mail Ihres Kontos",
+    "otherLinkPlaceholder": "Link, z. B. x.com/name",
     "invalidPhone": "Ungültige WhatsApp-Nummer",
-    "invalidSocial": "Ungültiger Link oder Benutzername"
+    "invalidSocial": "Ungültiger Link oder Benutzername",
+    "invalidLink": "Ungültiger Link"
   },
   "contact": {
     "title": "Kontakt",
     "signIn": "Melden Sie sich an, um die Kontaktdaten zu sehen",
     "signInButton": "Anmelden",
     "whatsapp": "WhatsApp",
-    "email": "E-Mail",
     "facebook": "Facebook",
     "instagram": "Instagram",
     "linkedin": "LinkedIn"
