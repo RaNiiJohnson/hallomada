@@ -33,11 +33,9 @@ describe("public user projection", () => {
     expect(result).not.toHaveProperty("showPhone");
   });
 
-  it("shows the full profile to everyone, whatever the old flags say", () => {
+  it("shows the full profile to everyone", () => {
     const result = projectPublicUser({
       ...user,
-      isPublic: false,
-      showEmail: true,
       city: "Berlin",
       skills: ["React"],
     });

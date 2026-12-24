@@ -55,14 +55,12 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                   headline?: null | string;
                   image?: null | string;
                   industry?: null | string;
-                  isPublic?: null | boolean;
                   isServiceProvider?: null | boolean;
                   journey?: null | Array<string>;
                   lastActiveAt?: null | number;
                   name: string;
                   role?: null | string;
                   roles?: null | Array<string>;
-                  showEmail?: null | boolean;
                   showPhone?: null | boolean;
                   skills?: null | Array<string>;
                   slug?: null | string;
@@ -171,8 +169,6 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "contactInstagram"
                     | "contactLinkedin"
                     | "contactOther"
-                    | "isPublic"
-                    | "showEmail"
                     | "showPhone"
                     | "lastActiveAt"
                     | "cv"
@@ -397,8 +393,6 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "contactInstagram"
                     | "contactLinkedin"
                     | "contactOther"
-                    | "isPublic"
-                    | "showEmail"
                     | "showPhone"
                     | "lastActiveAt"
                     | "cv"
@@ -675,14 +669,12 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                   headline?: null | string;
                   image?: null | string;
                   industry?: null | string;
-                  isPublic?: null | boolean;
                   isServiceProvider?: null | boolean;
                   journey?: null | Array<string>;
                   lastActiveAt?: null | number;
                   name?: string;
                   role?: null | string;
                   roles?: null | Array<string>;
-                  showEmail?: null | boolean;
                   showPhone?: null | boolean;
                   skills?: null | Array<string>;
                   slug?: null | string;
@@ -727,8 +719,6 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "contactInstagram"
                     | "contactLinkedin"
                     | "contactOther"
-                    | "isPublic"
-                    | "showEmail"
                     | "showPhone"
                     | "lastActiveAt"
                     | "cv"
@@ -979,14 +969,12 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                   headline?: null | string;
                   image?: null | string;
                   industry?: null | string;
-                  isPublic?: null | boolean;
                   isServiceProvider?: null | boolean;
                   journey?: null | Array<string>;
                   lastActiveAt?: null | number;
                   name?: string;
                   role?: null | string;
                   roles?: null | Array<string>;
-                  showEmail?: null | boolean;
                   showPhone?: null | boolean;
                   skills?: null | Array<string>;
                   slug?: null | string;
@@ -1031,8 +1019,6 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
                     | "contactInstagram"
                     | "contactLinkedin"
                     | "contactOther"
-                    | "isPublic"
-                    | "showEmail"
                     | "showPhone"
                     | "lastActiveAt"
                     | "cv"
@@ -1245,13 +1231,6 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
       >;
     };
     users: {
-      clearRetiredProfileFlags: FunctionReference<
-        "mutation",
-        "internal",
-        { cursor: string | null },
-        { cleared: number; continueCursor: string; isDone: boolean },
-        Name
-      >;
       getAdministratorIds: FunctionReference<
         "query",
         "internal",
@@ -1410,14 +1389,12 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
             headline?: null | string;
             image?: null | string;
             industry?: null | string;
-            isPublic?: null | boolean;
             isServiceProvider?: null | boolean;
             journey?: null | Array<string>;
             lastActiveAt?: null | number;
             name?: string;
             role?: null | string;
             roles?: null | Array<string>;
-            showEmail?: null | boolean;
             showPhone?: null | boolean;
             skills?: null | Array<string>;
             slug?: null | string;
