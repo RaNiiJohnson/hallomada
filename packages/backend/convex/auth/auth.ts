@@ -236,20 +236,6 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
         },
 
         // === VISIBILITÉ ET CONFIDENTIALITÉ ===
-        // RETIRED: every profile is public and the email is never shown.
-        // Kept in the schema only until internal.auth.users
-        // .clearRetiredProfileFlags has run on every deployment; then remove
-        // both and regenerate generatedSchema.ts.
-        isPublic: {
-          type: "boolean",
-          required: false,
-          input: false,
-        },
-        showEmail: {
-          type: "boolean",
-          required: false,
-          input: false,
-        },
         showPhone: {
           type: "boolean",
           required: false,
