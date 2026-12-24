@@ -69,7 +69,9 @@ export function projectPublicUser(
     slug: user.slug,
     isPublic,
     showEmail: isOwner && shownEmail,
+    // The cover is part of the profile's look, like the avatar.
     image: user.image,
+    coverImage: user.coverImage,
     city: user.city,
     // Self-declared badges are public, like the name.
     badges: effectiveProfileBadges(user),
@@ -85,7 +87,6 @@ export function projectPublicUser(
       : {}),
     ...(canSeePrivateDetails
       ? {
-          coverImage: user.coverImage,
           headline: user.headline,
           bio: user.bio,
           country: user.country,

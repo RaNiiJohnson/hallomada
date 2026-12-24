@@ -49,6 +49,19 @@ describe("public user projection", () => {
     expect(result.skills).toBeUndefined();
   });
 
+  it("shows the avatar and the cover to visitors", () => {
+    const result = projectPublicUser({
+      ...user,
+      image: "profile/avatar.jpg",
+      coverImage: "cover/cover.jpg",
+    });
+
+    expect(result).toMatchObject({
+      image: "profile/avatar.jpg",
+      coverImage: "cover/cover.jpg",
+    });
+  });
+
   it("hides detailed fields for a private profile visitor", () => {
     const result = projectPublicUser({ ...user, isPublic: false });
 
