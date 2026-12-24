@@ -7,6 +7,7 @@ import type {
   AdminAuditMetadata,
 } from "../adminAuditValues";
 import { adminAction, adminMutation, adminQuery } from "../functions";
+import { r2 } from "../integrations/r2";
 import { throwForbidden } from "../utils/errors";
 import { authComponent, createAuth } from "./auth";
 import { assertAnotherAdministratorRemains } from "./lastAdministrator";
@@ -122,6 +123,14 @@ function projectAdminUser(user: Record<string, unknown>): AdminUser {
   };
 }
 
+/** Uploaded avatars are stored as R2 keys, which are not loadable URLs. */
+async function projectAdminUserWithImage(user: unknown): Promise<AdminUser> {
+  const projected = projectAdminUser(user as Record<string, unknown>);
+  return projected.image?.startsWith("profile/")
+    ? { ...projected, image: await r2.getUrl(projected.image) }
+    : projected;
+}
+
 async function assertNotLastAdministrator(
   auth: ReturnType<typeof createAuth>,
   headers: Headers,
@@ -184,9 +193,7 @@ export const listUsers = adminQuery({
     });
 
     return {
-      users: result.users.map((user) =>
-        projectAdminUser(user as unknown as Record<string, unknown>),
-      ),
+      users: await Promise.all(result.users.map(projectAdminUserWithImage)),
       total: result.total,
       limit,
       offset,
@@ -256,11 +263,9 @@ export const getDashboard = adminQuery({
       totalMembers: members.total,
       newMembers: newMembers.total,
       bannedMembers: bannedMembers.total,
-      recentMembers: members.users
-        .slice(0, 5)
-        .map((user) =>
-          projectAdminUser(user as unknown as Record<string, unknown>),
-        ),
+      recentMembers: await Promise.all(
+        members.users.slice(0, 5).map(projectAdminUserWithImage),
+      ),
       windowStart: args.windowStart,
       asOf: args.asOf,
     };
