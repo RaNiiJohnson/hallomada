@@ -18,6 +18,7 @@ import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDate } from '@/lib/job-labels';
+import { priceLabel } from '@/lib/listing-labels';
 import { openWebPath } from '@/lib/routes';
 import { webUrl } from '@/lib/web';
 
@@ -152,8 +153,16 @@ export default function ProfileScreen() {
                 <ListRow
                   key={item.href}
                   icon={activityKinds[item.kind].icon}
+                  image={item.image}
                   title={item.title}
-                  subtitle={activityKinds[item.kind].label}
+                  subtitle={[
+                    activityKinds[item.kind].label,
+                    item.price !== undefined && item.listingMode ? priceLabel(item.price, item.listingMode) : null,
+                    item.subtitle,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                  meta={formatDate(item.createdAt)}
                   onPress={() => openWebPath(router, item.href)}
                 />
               ))}

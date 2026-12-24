@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Icon, type IconName } from './icon';
@@ -13,6 +14,7 @@ export function ListRow({
   meta,
   highlighted,
   icon,
+  image,
   trailing,
   destructive,
   onPress,
@@ -24,6 +26,8 @@ export function ListRow({
   meta?: string;
   highlighted?: boolean;
   icon?: IconName;
+  /** A thumbnail shown in place of the icon. */
+  image?: string | null;
   trailing?: React.ReactNode;
   destructive?: boolean;
   onPress?: () => void;
@@ -42,7 +46,9 @@ export function ListRow({
         },
         pressed && styles.pressed,
       ]}>
-      {icon ? (
+      {image ? (
+        <Image source={image} style={[styles.thumbnail, { backgroundColor: theme.muted }]} contentFit="cover" />
+      ) : icon ? (
         <View style={[styles.icon, { backgroundColor: destructive ? theme.destructiveSoft : theme.muted }]}>
           <Icon name={icon} size={18} color={destructive ? theme.destructive : theme.text} />
         </View>
@@ -82,6 +88,7 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
   },
   icon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  thumbnail: { width: 48, height: 48, borderRadius: Radius.md },
   text: { flex: 1, gap: Spacing.half },
   dot: { width: 8, height: 8, borderRadius: 4 },
   pressed: { opacity: 0.7 },

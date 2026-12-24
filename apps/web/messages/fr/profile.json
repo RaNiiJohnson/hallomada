@@ -14,6 +14,12 @@
   "skills": "Compétences",
   "journey": "Parcours",
   "activeContent": "Contenus actifs",
+  "activityKinds": {
+    "job": "Offre d'emploi",
+    "listing": "Annonce",
+    "post": "Publication"
+  },
+  "pricePerMonth": "{price} / mois",
   "contactInfo": "Informations de contact",
   "email": "Email",
   "visibleOnProfile": "Visible sur le profil",

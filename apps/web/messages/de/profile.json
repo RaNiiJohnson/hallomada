@@ -14,6 +14,12 @@
   "skills": "Fähigkeiten",
   "journey": "Werdegang",
   "activeContent": "Aktive Inhalte",
+  "activityKinds": {
+    "job": "Stellenangebot",
+    "listing": "Anzeige",
+    "post": "Beitrag"
+  },
+  "pricePerMonth": "{price} / Monat",
   "contactInfo": "Kontaktinformationen",
   "email": "E-Mail",
   "visibleOnProfile": "Auf dem Profil sichtbar",
