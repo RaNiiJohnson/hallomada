@@ -300,11 +300,17 @@ export const getCurrentUser = query({
 
     if (!user) return null;
 
-    // Uploaded avatars are stored as R2 keys, which are not loadable URLs.
-    if (user.image?.startsWith("profile/")) {
-      return { ...user, image: await r2Urls.getUrl(user.image) };
-    }
-    return user;
+    // Uploaded avatars and covers are stored as R2 keys, which are not
+    // loadable URLs.
+    const [image, coverImage] = await Promise.all([
+      user.image?.startsWith("profile/")
+        ? r2Urls.getUrl(user.image)
+        : user.image,
+      user.coverImage?.startsWith("cover/")
+        ? r2Urls.getUrl(user.coverImage)
+        : user.coverImage,
+    ]);
+    return { ...user, image, coverImage };
   },
 });
 
