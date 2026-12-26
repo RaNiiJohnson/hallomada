@@ -40,11 +40,6 @@
   "errorHome": "Retour à l'accueil",
   "limitReached": "Limite de publication atteinte. Réessayez plus tard.",
   "rateLimited": "Trop de requêtes, réessayez dans un instant.",
-  "founderBadge": {
-    "label": "Membre fondateur",
-    "labelNumber": "Fondateur n° {number}",
-    "tooltip": "Fait partie des 100 premiers membres à avoir publié une annonce ou une offre sur Hallomada."
-  },
   "bump": {
     "start": "Remonter en tête",
     "waiting": "Remontée possible le {date}",

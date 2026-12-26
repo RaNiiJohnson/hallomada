@@ -100,12 +100,10 @@ describe("job application emails", () => {
         highlight={{
           city: "Berlin",
           profileUrl: "https://hallomada.de/de/hl/ada",
-          isFounder: true,
         }}
       />,
     );
     expect(html).toContain("Hervorgehobene Bewerbung");
-    expect(html).toContain("Gründungsmitglied");
     expect(html).toContain("Berlin");
     expect(html).toContain("https://hallomada.de/de/hl/ada");
   });

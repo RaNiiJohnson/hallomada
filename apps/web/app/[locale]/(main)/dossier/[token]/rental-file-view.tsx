@@ -1,6 +1,5 @@
 "use client";
 
-import { FounderBadge } from "@/components/founder-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -74,7 +73,6 @@ export function RentalFileView({ token }: { token: string }) {
         </p>
         <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold sm:text-3xl">
           {dossier.candidateName}
-          <FounderBadge userId={dossier.candidateId} />
           {dossier.highlighted && (
             <Badge className="gap-1 bg-amber-500 text-white hover:bg-amber-500">
               <Star className="h-3 w-3" />

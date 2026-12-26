@@ -40,11 +40,6 @@
   "errorHome": "Back to home",
   "limitReached": "Publication limit reached. Please try again later.",
   "rateLimited": "Too many requests, please try again shortly.",
-  "founderBadge": {
-    "label": "Founding member",
-    "labelNumber": "Founder no. {number}",
-    "tooltip": "One of the first 100 members to publish a listing or job offer on Hallomada."
-  },
   "bump": {
     "start": "Bump to top",
     "waiting": "Bump available on {date}",

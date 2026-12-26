@@ -1,5 +1,4 @@
 import { v, type Infer } from "convex/values";
-import { grantFounderIfEligible } from "./founders";
 import { adminMutation, adminQuery } from "./functions";
 import { hasPremium } from "./premium";
 import { isEndedSublet } from "./listings/shape";
@@ -187,9 +186,6 @@ export const decide = adminMutation({
           ? { approvedAt: Date.now(), listedAt: Date.now() }
           : {}),
       });
-      if (decision === "approved") {
-        await grantFounderIfEligible(ctx, job.authorId);
-      }
       await ctx.db.insert("notifications", {
         userId: job.authorId,
         type: decision === "approved" ? "job_approved" : "job_rejected",
@@ -238,9 +234,6 @@ export const decide = adminMutation({
         ? { approvedAt: Date.now(), listedAt: Date.now() }
         : {}),
     });
-    if (decision === "approved") {
-      await grantFounderIfEligible(ctx, listing.authorId);
-    }
     await ctx.db.insert("notifications", {
       userId: listing.authorId,
       type:

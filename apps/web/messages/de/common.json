@@ -40,11 +40,6 @@
   "errorHome": "Zur Startseite",
   "limitReached": "Veröffentlichungslimit erreicht. Bitte versuche es später erneut.",
   "rateLimited": "Zu viele Anfragen, bitte versuche es gleich erneut.",
-  "founderBadge": {
-    "label": "Gründungsmitglied",
-    "labelNumber": "Gründer Nr. {number}",
-    "tooltip": "Gehört zu den ersten 100 Mitgliedern, die auf Hallomada ein Inserat oder Stellenangebot veröffentlicht haben."
-  },
   "bump": {
     "start": "Nach oben schieben",
     "waiting": "Wieder möglich am {date}",

@@ -658,13 +658,14 @@ export default defineSchema({
     views: v.number(),
   }).index("by_resourceKey_and_day", ["resourceKey", "day"]),
 
-  // "Founding member" badge holders, one row per user (see convex/founders.ts
-  // for the rules: first 100 approved publishers, plus manual grants).
+  // Retired "Founding member" badge: no longer read or written, apart from
+  // the account-deletion cascade. Kept so existing rows still validate; drop
+  // this table and `founderProgram` (and convex/founders.ts) once their data
+  // has been cleared.
   founders: defineTable({
     userId: v.string(),
     since: v.number(),
-    // "Fondateur n° 23". Optional for rows created before numbering;
-    // `founders:rebuildFounders` assigns them.
+    // "Fondateur n° 23". Optional for rows created before numbering.
     number: v.optional(v.number()),
     source: v.optional(v.union(v.literal("auto"), v.literal("manual"))),
     grantedBy: v.optional(v.string()),
@@ -672,8 +673,7 @@ export default defineSchema({
     .index("by_userId", ["userId"])
     .index("by_number", ["number"]),
 
-  // Singleton row edited from the admin dashboard. Absent or `closesAt: null`
-  // means the founder program is still open.
+  // Retired founder program settings (singleton row), see `founders` above.
   founderProgram: defineTable({
     closesAt: v.union(v.number(), v.null()),
     updatedAt: v.number(),

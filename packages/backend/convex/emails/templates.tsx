@@ -71,7 +71,7 @@ export function NewApplicationEmail({
   coverLetter?: string;
   cvUrl: string;
   /** Present for Premium candidates: the application is highlighted. */
-  highlight?: { city?: string; profileUrl?: string; isFounder: boolean };
+  highlight?: { city?: string; profileUrl?: string };
 }) {
   return (
     <EmailLayout
@@ -94,7 +94,6 @@ export function NewApplicationEmail({
           </Text>
           <Text style={{ margin: "4px 0 0", fontSize: "13px", color: "#78350f" }}>
             {candidateName} ist Premium-Mitglied von Hallomada
-            {highlight.isFounder ? " und Gründungsmitglied" : ""}
             {highlight.city ? ` · ${highlight.city}` : ""}.
             {highlight.profileUrl ? (
               <>

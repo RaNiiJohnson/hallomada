@@ -1,6 +1,5 @@
 "use client";
 
-import { FounderBadge } from "@/components/founder-badge";
 import { ProfileBadgeList } from "@/components/profile-badges";
 import { api } from "@convex/_generated/api";
 import { useQuery } from "convex-helpers/react/cache";
@@ -99,7 +98,6 @@ export default function UserClient({
             <div className="flex-1">
               <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold sm:text-3xl">
                 {profile.name}
-                <FounderBadge userId={profile._id} />
               </h1>
               {!isEditing && profile.headline && (
                 <p className="text-muted-foreground mt-1 text-base sm:text-lg">

@@ -12,9 +12,6 @@ Le composant Stripe est installé (`convex/integrations/stripe.ts`, webhook `/st
 <Step title="Lire l'abonnement">
 Dans `convex/premium.ts`, passer `PREMIUM_OFFERED_TO_ALL` à `false` et faire lire à `hasPremium` l'abonnement actif. Toutes les fonctionnalités Premium passent par cette fonction.
 </Step>
-<Step title="Fermer le programme fondateur">
-Fixer la date de fin dans [Quotas](/admin/quotas), si les 100 places ne sont pas déjà prises.
-</Step>
 <Step title="Mettre à jour la page des tarifs">
 Afficher le vrai prix et retirer « Vous êtes ici » pour les membres gratuits ; activer le badge Premium (`soon: false`).
 </Step>

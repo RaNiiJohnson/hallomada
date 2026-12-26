@@ -1,6 +1,5 @@
 "use client";
 
-import { FounderBadge } from "@/components/founder-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -62,7 +61,6 @@ export function ReceivedRentalFiles({
                     ) : (
                       <span className="font-medium">{row.candidateName}</span>
                     )}
-                    <FounderBadge userId={row.candidateId} compact />
                     {row.highlighted && (
                       <Badge className="gap-1 bg-amber-500 text-white hover:bg-amber-500">
                         <Star className="h-3 w-3" />

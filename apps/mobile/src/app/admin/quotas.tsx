@@ -11,10 +11,9 @@ import { FormField } from '@/components/form-field';
 import { Chip } from '@/components/segmented';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { SkeletonItem, SkeletonList } from '@/components/skeleton';
+import { SkeletonList } from '@/components/skeleton';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
-import { longDate } from '@/lib/admin-labels';
-import { errorMessage, parseDateOnly } from '@/lib/errors';
+import { errorMessage } from '@/lib/errors';
 
 type QuotaKey = keyof PlanQuotas;
 
@@ -40,7 +39,6 @@ export default function QuotasScreen() {
 
 function Quotas() {
   const quotas = useQuery(api.publicationQuotas.get, {});
-  const program = useQuery(api.founders.getProgram, {});
 
   return (
     <ThemedView style={styles.container}>
@@ -57,7 +55,6 @@ function Quotas() {
             <QuotaForm plan="premium" initial={quotas.premium} />
           </>
         )}
-        {program === undefined ? <SkeletonItem variant="card" /> : <FounderProgramForm {...program} />}
       </ScrollView>
     </ThemedView>
   );
@@ -147,79 +144,6 @@ function QuotaForm({ plan, initial }: { plan: QuotaPlan; initial: PlanQuotas }) 
   );
 }
 
-function toDateInput(timestamp: number | null) {
-  return timestamp === null ? '' : new Date(timestamp).toISOString().slice(0, 10);
-}
-
-function FounderProgramForm({ closesAt, count, max }: { closesAt: number | null; count: number; max: number }) {
-  const setClosesAt = useMutation(api.founders.setProgramClosesAt);
-  const [date, setDate] = useState(toDateInput(closesAt));
-  const [saving, setSaving] = useState(false);
-  const parsed = parseDateOnly(date);
-
-  const save = async (value: number | null) => {
-    setSaving(true);
-    try {
-      await setClosesAt({ closesAt: value });
-      Alert.alert('Programme fondateur mis à jour');
-    } catch (error) {
-      Alert.alert('Mise à jour impossible', errorMessage(error, 'Impossible de mettre à jour le programme fondateur.'));
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <Card style={styles.card}>
-      <View style={styles.cardHeader}>
-        <ThemedText type="heading">Programme Membre fondateur</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          Les {max} premiers membres dont une annonce ou une offre est validée reçoivent le badge, avec un numéro.
-          Fixez une date de fin pour fermer le programme plus tôt. Le badge se donne ou se retire aussi depuis Membres.
-        </ThemedText>
-      </View>
-      <ThemedText type="smallBold">
-        {count} / {max} places attribuées
-      </ThemedText>
-      <ThemedText type="small">
-        {closesAt === null ? 'Statut : ouvert, sans date de fin.' : `Statut : se termine le ${longDate(closesAt)}.`}
-      </ThemedText>
-      <FormField
-        label="Date de fin"
-        value={date}
-        onChangeText={setDate}
-        placeholder="AAAA-MM-JJ"
-        keyboardType="numbers-and-punctuation"
-        autoCorrect={false}
-        error={parsed === null ? 'Format attendu : AAAA-MM-JJ.' : undefined}
-      />
-      <View style={styles.buttons}>
-        <Button
-          label="Enregistrer la date"
-          primary
-          loading={saving}
-          disabled={!parsed}
-          // The program closes at midnight UTC at the start of the chosen day, as on the web.
-          onPress={() => parsed && void save(Date.parse(`${parsed}T00:00:00Z`))}
-          style={styles.flex}
-        />
-        {closesAt !== null ? (
-          <Button
-            label="Retirer la date"
-            variant="outline"
-            disabled={saving}
-            onPress={() => {
-              setDate('');
-              void save(null);
-            }}
-            style={styles.flex}
-          />
-        ) : null}
-      </View>
-    </Card>
-  );
-}
-
 const styles = StyleSheet.create({
   container: { flex: 1, flexDirection: 'row', justifyContent: 'center' },
   scroll: { flex: 1, maxWidth: MaxContentWidth },
@@ -228,6 +152,4 @@ const styles = StyleSheet.create({
   cardHeader: { gap: Spacing.one },
   field: { gap: Spacing.two },
   chip: { flexDirection: 'row' },
-  buttons: { flexDirection: 'row', gap: Spacing.two },
-  flex: { flex: 1 },
 });

@@ -1,6 +1,5 @@
 "use client";
 
-import { FounderBadge } from "@/components/founder-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -63,7 +62,6 @@ export function ReceivedApplications({ jobId }: { jobId: Id<"JobOffer"> }) {
                       ) : (
                         <span className="font-medium">{name}</span>
                       )}
-                      <FounderBadge userId={application.candidateId} compact />
                       {application.highlighted && (
                         <Badge className="gap-1 bg-amber-500 text-white hover:bg-amber-500">
                           <Star className="h-3 w-3" />
