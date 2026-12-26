@@ -24,7 +24,7 @@
     "@posthog/convex": "^2.1.0",
     "@sholajegede/convex-cascading-deletes": "^0.1.2",
     "better-auth": "1.6.34",
-    "convex": "^1.49.0",
+    "convex": "^1.52.0",
     "convex-helpers": "^0.1.118",
     "openai": "^7.18.0",
     "rand-seed": "^3.0.0",
@@ -40,7 +40,7 @@
     "@types/react": "~19.3.0",
     "convex-test": "^0.0.53",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "typescript": "^6.0.3",
     "vite": "^8.0.16",
     "vitest": "^4.1.8"
