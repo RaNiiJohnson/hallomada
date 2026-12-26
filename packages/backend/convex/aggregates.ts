@@ -10,6 +10,7 @@ export const postLikesCount = new TableAggregate<{
   DataModel: DataModel;
   TableName: "postLikes";
 }>(components.aggregateByLikesPosts, {
+  name: undefined,
   namespace: (doc) => doc.postId,
   sortKey: () => null,
 });
@@ -20,6 +21,7 @@ export const postCommentsCount = new TableAggregate<{
   DataModel: DataModel;
   TableName: "postComments";
 }>(components.aggregateByComments, {
+  name: undefined,
   namespace: (doc) => doc.postId,
   sortKey: () => null,
 });
@@ -30,6 +32,7 @@ export const communityPostsCount = new TableAggregate<{
   DataModel: DataModel;
   TableName: "posts";
 }>(components.aggregateByCommunityPosts, {
+  name: undefined,
   namespace: (doc) => doc.communityId,
   sortKey: () => null,
 });
@@ -39,6 +42,7 @@ export const postShuffle = new TableAggregate<{
   TableName: "posts";
   Key: null;
 }>(components.postShuffle, {
+  name: undefined,
   sortKey: () => null,
 });
 
@@ -47,6 +51,7 @@ export const postSortedByDate = new TableAggregate<{
   TableName: "posts";
   Key: number;
 }>(components.postSortedByDate, {
+  name: undefined,
   sortKey: (doc) => doc._creationTime,
 });
 
@@ -55,6 +60,7 @@ export const postSortedByLikes = new TableAggregate<{
   TableName: "posts";
   Key: number;
 }>(components.postSortedByLikes, {
+  name: undefined,
   sortKey: (doc) => doc.likesCount ?? 0,
 });
 
@@ -64,6 +70,7 @@ export const communityMembersCount = new TableAggregate<{
   DataModel: DataModel;
   TableName: "communityMembers";
 }>(components.aggregateByCommunityMembers, {
+  name: undefined,
   namespace: (doc) => doc.communityId,
   sortKey: () => null,
 });

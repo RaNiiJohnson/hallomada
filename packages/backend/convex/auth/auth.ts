@@ -268,12 +268,6 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
         adminRoles: ["admin"],
       }),
     ],
-    session: {
-      cookieCache: {
-        enabled: true,
-        maxAge: 5 * 60,
-      },
-    },
   } satisfies BetterAuthOptions;
 };
 
