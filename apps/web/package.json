@@ -17,7 +17,7 @@
   "dependencies": {
     "@cloudinary/react": "^1.14.4",
     "@cloudinary/url-gen": "^1.22.0",
-    "@convex-dev/better-auth": "^0.12.3",
+    "@convex-dev/better-auth": "^0.13.1",
     "@faker-js/faker": "^10.4.0",
     "@hallomada/backend": "workspace:*",
     "@hallomada/shared": "workspace:*",
@@ -36,7 +36,7 @@
     "@radix-ui/react-slot": "^1.2.4",
     "@stripe/stripe-js": "^9.7.0",
     "@vercel/analytics": "^2.0.1",
-    "better-auth": "1.6.34",
+    "better-auth": "1.7.32",
     "browser-image-compression": "^2.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
