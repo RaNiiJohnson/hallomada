@@ -123,7 +123,10 @@ export const submit = internalMutation({
   },
 });
 
-/** Ends access to dossiers whose access window has passed. */
+/**
+ * Ends access to dossiers whose access window has passed. Reads only rows that
+ * are still open, so already revoked rows can never fill the batch.
+ */
 export const expireAccess = internalMutation({
   args: {},
   returns: v.null(),
@@ -131,15 +134,14 @@ export const expireAccess = internalMutation({
     const now = Date.now();
     const expired = await ctx.db
       .query("rentalApplications")
-      .withIndex("by_expiresAt", (q) => q.lt("expiresAt", now))
+      .withIndex("by_revokedAt_and_expiresAt", (q) =>
+        q.eq("revokedAt", undefined).lt("expiresAt", now),
+      )
       .take(EXPIRE_BATCH);
-    let changed = 0;
     for (const application of expired) {
-      if (application.revokedAt !== undefined) continue;
       await ctx.db.patch(application._id, { revokedAt: application.expiresAt });
-      changed++;
     }
-    if (changed > 0 && expired.length === EXPIRE_BATCH) {
+    if (expired.length === EXPIRE_BATCH) {
       await ctx.scheduler.runAfter(0, internal.rentalFiles.send.expireAccess, {});
     }
     return null;
