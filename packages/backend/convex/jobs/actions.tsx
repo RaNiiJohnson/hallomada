@@ -31,7 +31,6 @@ type ApplicationEmailPayload = {
   highlighted: boolean;
   candidateCity?: string;
   candidateProfileUrl?: string;
-  candidateIsFounder: boolean;
 };
 
 type Candidate = { name: string; email: string };
@@ -81,7 +80,6 @@ async function deliverApplicationEmail(
               ? {
                   city: application.candidateCity,
                   profileUrl: application.candidateProfileUrl,
-                  isFounder: application.candidateIsFounder,
                 }
               : undefined
           }

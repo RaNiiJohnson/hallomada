@@ -98,7 +98,7 @@ function Dashboard() {
           />
           <ListRow
             icon="speedometer-outline"
-            title="Quotas & programme fondateur"
+            title="Quotas de publication"
             subtitle="Limites mensuelles Gratuit et Premium"
             onPress={go('/admin/quotas')}
           />

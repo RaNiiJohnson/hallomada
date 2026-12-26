@@ -22,15 +22,14 @@ Dans un deuxième terminal, **dans cet ordre** :
 ```bash
 npx convex run aggregates:run '{"fn": "bump:backfillListedAtListings"}'
 npx convex run aggregates:run '{"fn": "bump:backfillListedAtJobs"}'
-npx convex run founders:rebuildFounders
 ```
-Les deux premières remettent les anciennes annonces et offres à leur place dans les listes. La troisième recalcule les badges fondateur avec les nouvelles règles (les 100 premières annonces ou offres validées) et garde les badges donnés à la main. Toutes peuvent être relancées sans risque.
+Elles remettent les anciennes annonces et offres à leur place dans les listes. Toutes deux peuvent être relancées sans risque.
 </Step>
 <Step title="Tester">
 Suivez la page [À vérifier](/admin/docs/a-verifier).
 </Step>
 <Step title="Production">
-Déployez le backend (`npx convex deploy`), puis relancez les mêmes commandes avec `--prod`, par exemple `npx convex run --prod founders:rebuildFounders`.
+Déployez le backend (`npx convex deploy`), puis relancez les mêmes commandes avec `--prod`, par exemple `npx convex run --prod aggregates:run '{"fn": "bump:backfillListedAtJobs"}'`.
 </Step>
 </Steps>
 
@@ -54,7 +53,6 @@ Définies dans `convex/crons.ts`.
 ## Réglages dans l'admin
 
 - [Quotas](/admin/quotas) : vérifier les chiffres des deux plans (départ : Gratuit 3 / 3 / 3, Premium 10 / 10 / 10). Les anciens quotas enregistrés ne sont pas repris : la table a changé.
-- [Quotas](/admin/quotas), bloc « Programme Membre fondateur » : places prises et date de fin.
 
 ## Bon à savoir
 

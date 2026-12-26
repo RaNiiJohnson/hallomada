@@ -220,9 +220,6 @@ function UserActions({
   const setType = useMutation(api.auth.admin.setUserType);
   const ban = useMutation(api.auth.admin.banUser);
   const unban = useMutation(api.auth.admin.unbanUser);
-  const founder = useQuery(api.founders.getFounder, { userId: user.id });
-  const grantFounder = useMutation(api.founders.grantFounder);
-  const revokeFounder = useMutation(api.founders.revokeFounder);
   const [busy, setBusy] = useState(false);
 
   const run = async (action: () => Promise<unknown>) => {
@@ -301,22 +298,6 @@ function UserActions({
       {user.slug ? (
         <ListRow icon="eye-outline" title="Voir le profil public" onPress={() => onOpenProfile(user.slug!)} />
       ) : null}
-      <ListRow
-        icon="ribbon-outline"
-        title={founder ? 'Retirer le badge fondateur' : 'Donner le badge fondateur'}
-        subtitle={
-          founder === undefined
-            ? undefined
-            : founder
-              ? `Membre fondateur${founder.number ? ` n° ${founder.number}` : ''}`
-              : 'Ce membre n’a pas le badge'
-        }
-        onPress={
-          founder === undefined || busy
-            ? undefined
-            : () => void run(() => (founder ? revokeFounder({ userId: user.id }) : grantFounder({ userId: user.id })))
-        }
-      />
       {isSelf ? null : (
         <ListRow
           icon={user.banned ? 'checkmark-circle-outline' : 'ban-outline'}

@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
-import { Award, Check, Gift, Megaphone, Search, Sparkles, X } from "lucide-react";
+import { Check, Gift, Megaphone, Search, Sparkles, X } from "lucide-react";
 import { api } from "@convex/_generated/api";
 import { useQuery } from "convex-helpers/react/cache";
 import { useTranslations } from "next-intl";
@@ -203,16 +203,6 @@ export default function PricingPage({
                 ))}
               </FeatureGroup>
             ))}
-          </div>
-        </div>
-
-        <div className="mt-8 flex flex-col gap-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-6 sm:flex-row sm:items-start">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400">
-            <Award className="h-5 w-5" />
-          </span>
-          <div className="space-y-1">
-            <h2 className="font-semibold">{t("founder.title")}</h2>
-            <p className="text-sm text-muted-foreground">{t("founder.text")}</p>
           </div>
         </div>
 

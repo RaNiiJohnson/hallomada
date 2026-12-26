@@ -17,10 +17,8 @@ import {
   isPublicPublicationStatus,
   type PublicationStatus,
 } from "@hallomada/shared/publication-lifecycle";
-import type { QueryCtx } from "../_generated/server";
 import { authComponent } from "../auth/auth";
 import { SITE_URL } from "../emails/layout";
-import { isFounderUser } from "../founders";
 import { hasHighlight } from "../premium";
 import {
   APPLICATION_CV_RETENTION_MS,
@@ -76,14 +74,11 @@ const applicationEmailPayloadValidator = v.object({
   highlighted: v.boolean(),
   candidateCity: v.optional(v.string()),
   candidateProfileUrl: v.optional(v.string()),
-  candidateIsFounder: v.boolean(),
 });
 
 /** Public details shown to the recruiter on a highlighted application. */
-async function candidateHighlight(
-  ctx: QueryCtx,
+function candidateHighlight(
   candidate: {
-    _id: string;
     slug?: string | null;
     city?: string | null;
   },
@@ -96,7 +91,6 @@ async function candidateHighlight(
       highlighted && candidate.slug
         ? `${SITE_URL}/de/hl/${candidate.slug}`
         : undefined,
-    candidateIsFounder: highlighted && (await isFounderUser(ctx, candidate._id)),
   };
 }
 
@@ -536,7 +530,7 @@ export const submitApplication = internalMutation({
       contactEmail: contact?.email,
       cvToken,
       coverLetter,
-      ...(await candidateHighlight(ctx, candidate, highlighted)),
+      ...candidateHighlight(candidate, highlighted),
     };
   },
 });
@@ -587,11 +581,7 @@ export const prepareApplicationEmailRetry = internalMutation({
       contactEmail: contact?.email,
       cvToken,
       coverLetter: application.coverLetter,
-      ...(await candidateHighlight(
-        ctx,
-        candidate,
-        application.highlighted === true,
-      )),
+      ...candidateHighlight(candidate, application.highlighted === true),
     };
   },
 });

@@ -562,7 +562,6 @@ describe("Jobs", () => {
     authState.user.name = "Candidate A";
     const payload = await submitApplication({ jobId, coverLetter: "Bonjour" });
     expect(payload.highlighted).toBe(true);
-    expect(payload.candidateIsFounder).toBe(false);
 
     authState.user._id = "candidate-b";
     authState.user.id = "candidate-b";

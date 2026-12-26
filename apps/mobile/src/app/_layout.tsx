@@ -126,7 +126,7 @@ export default function RootLayout() {
               options={{ title: 'Créer un compte', presentation: 'modal' }}
             />
             <Stack.Screen name="admin/moderation" options={{ title: 'Modération' }} />
-            <Stack.Screen name="admin/quotas" options={{ title: 'Quotas & fondateurs' }} />
+            <Stack.Screen name="admin/quotas" options={{ title: 'Quotas de publication' }} />
             <Stack.Screen name="admin/audit" options={{ title: 'Journal d’audit' }} />
           </Stack>
         </ConvexBetterAuthProvider>

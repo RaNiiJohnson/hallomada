@@ -53,10 +53,6 @@
     },
     "regularPrice": "Prix normal :"
   },
-  "founder": {
-    "title": "Devenez Membre fondateur",
-    "text": "Les 100 premiers membres dont une annonce ou une offre d'emploi est validée par la modération reçoivent à vie le badge numéroté « Fondateur n° … » à côté de leur nom."
-  },
   "faq": {
     "question": "Des questions sur Premium ?",
     "link": "Consultez la FAQ"
