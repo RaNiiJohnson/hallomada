@@ -24,13 +24,6 @@ npx convex run aggregates:run '{"fn": "bump:backfillListedAtListings"}'
 npx convex run aggregates:run '{"fn": "bump:backfillListedAtJobs"}'
 ```
 Elles remettent les anciennes annonces et offres à leur place dans les listes. Toutes deux peuvent être relancées sans risque.
-
-Une fois, pour effacer les données de l'ancien badge « Membre fondateur » (tables `founders` et `founderProgram`) :
-```bash
-npx convex run founders:runClearFounderData '{"dryRun": true}'
-npx convex run founders:runClearFounderData
-```
-La première ligne teste un lot sans rien effacer. La seconde efface **définitivement** : ces lignes ne peuvent pas être restaurées.
 </Step>
 <Step title="Tester">
 Suivez la page [À vérifier](/admin/docs/a-verifier).

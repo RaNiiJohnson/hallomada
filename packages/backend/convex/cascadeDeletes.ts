@@ -9,7 +9,7 @@ import { ActionCtx } from "./_generated/server";
  * auth/accountDeletion.ts) : tout ce qu'un membre possède ou a écrit.
  *   user
  *   ├── communities, posts, JobOffer, RealestateListing, providers (auteur)
- *   ├── service_provider, founders, rentalFiles, rentalDocuments
+ *   ├── service_provider, rentalFiles, rentalDocuments
  *   ├── communityMembers, communityMessages
  *   ├── postLikes, postComments, postCommentLikes,
  *   │   postCommentReplies, postCommentReplyLikes
@@ -68,12 +68,6 @@ export const cascadeRelationships = [
   },
   {
     sourceTable: "service_provider",
-    targetTable: "user",
-    indexName: "by_userId",
-    fieldName: "userId",
-  },
-  {
-    sourceTable: "founders",
     targetTable: "user",
     indexName: "by_userId",
     fieldName: "userId",
