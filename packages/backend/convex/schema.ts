@@ -658,28 +658,6 @@ export default defineSchema({
     views: v.number(),
   }).index("by_resourceKey_and_day", ["resourceKey", "day"]),
 
-  // Retired "Founding member" badge: no longer read or written, apart from
-  // the account-deletion cascade. Kept so existing rows still validate; drop
-  // this table and `founderProgram` (and convex/founders.ts) once their data
-  // has been cleared.
-  founders: defineTable({
-    userId: v.string(),
-    since: v.number(),
-    // "Fondateur n° 23". Optional for rows created before numbering.
-    number: v.optional(v.number()),
-    source: v.optional(v.union(v.literal("auto"), v.literal("manual"))),
-    grantedBy: v.optional(v.string()),
-  })
-    .index("by_userId", ["userId"])
-    .index("by_number", ["number"]),
-
-  // Retired founder program settings (singleton row), see `founders` above.
-  founderProgram: defineTable({
-    closesAt: v.union(v.number(), v.null()),
-    updatedAt: v.number(),
-    updatedBy: v.string(),
-  }),
-
   // One row per plan ("free" / "premium"), edited from the admin dashboard;
   // a missing row means the defaults in publicationQuotaValues.ts.
   // `null` = illimité. A missing field falls back to the default.
